@@ -448,6 +448,14 @@ A playlist [Data Modeling - Jornada Engenheiro de Dados](https://www.youtube.com
 - [SQL Básico 21 - Usando GROUP BY e HAVING](https://www.youtube.com/watch?v=OqJ2-qvVWQk&list=PLD3-a_5KsN3nuXukrq8kCYtxnZR4FD2nJ) (6 min) — para os agregados da etapa 7 e os gráficos da etapa 8  
 - [A História do Bit, capítulo 4 - Da Tábua de Argila ao Data Vault](https://www.youtube.com/watch?v=N4nfVag-UWY&list=PLN6BLxkzCZuM) (2 min) — por curiosidade: como a humanidade organiza o conhecimento  
 
+**📖 Artigos**
+
+Para ler com calma, no Medium, ou assistir na playlist
+[A História do Bit](https://www.youtube.com/playlist?list=PLN6BLxkzCZuM) (opcional):
+
+- [A importância da modelagem](https://medium.com/@aquino.vale/a-import%C3%A2ncia-da-modelagem-359a7df80d80): Star Schema, Snowflake e Data Vault
+- [Da Tábua de Argila ao Data Vault](https://medium.com/@aquino.vale/cap%C3%ADtulo-4-a-forma-do-conhecimento-da-t%C3%A1bua-de-argila-ao-data-vault-7ab29ea18c50): do registro transacional ao dimensional · [📺 vídeo](https://www.youtube.com/watch?v=N4nfVag-UWY&list=PLN6BLxkzCZuM)
+
 Deixe seu like e comentário nos vídeos do YouTube, isso ajuda e incentiva nosso trabalho.
 
 ---
