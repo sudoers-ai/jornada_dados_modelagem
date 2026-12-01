@@ -206,7 +206,9 @@ verá o Docker criando a rede, os volumes e os containers, e no fim:
 ...
   ✅ modelagem_metabase pronto
 
-  Tudo no ar. Continue em modelagem/01_legado/README.md
+  Tudo no ar.
+  Primeira vez? Continue em modelagem/01_legado/README.md
+  Voltando?     make status mostra onde voce parou
 ```
 
 O Metabase é o último a ficar pronto (de 15 segundos a 2 minutos, conforme a
@@ -220,15 +222,61 @@ make status
 ```
 
 ```
-NAME                    SERVICE         STATUS
-modelagem_dw            postgres_dw     Up 2 minutes (healthy)
-modelagem_metabase      metabase        Up 2 minutes (healthy)
-modelagem_metabase_db   metabase_db     Up 2 minutes (healthy)
-modelagem_oltp          postgres_oltp   Up 2 minutes (healthy)
+  serviços  4 de 4 prontos
+   ● postgres_oltp   ● postgres_dw   ● metabase_db   ● metabase
+
+  0 ambiente      ✅ transacional responde   ✅ dimensional responde   ✅ Metabase responde
+  1 legado        exploração: não deixa rastro (confira pelo fim do roteiro)
+  2 demandas      leitura: não deixa rastro (confira pelo fim do roteiro)
+  3 transacional  ⬜ modelagem igual ao modelo (15 pendências)
+  4 histórico     ⬜ histórico   ⬜ streaming
+  5 DW de hoje    ⬜ ETL antigo carregou o DW   ⬜ produto duplicado (Problema 2)
+  6 dimensional   ⬜ modelagem igual ao modelo (31 pendências)
+  7 ETL novo      ⬜ ponte   ⬜ staging   ⬜ 7 dimensões   ⬜ 4 fatos
+  8 dashboards    ⬜ Metabase sincronizado   ⬜ antigos consertados   ⬜ Antifraude   ⬜ Logística   ⬜ Ciclo do pedido
+
+  ➡️  Você está no começo da trilha. As etapas 1 e 2 são de leitura e não deixam rastro:
+     se ainda não fez, comece por modelagem/01_legado/README.md
+     se já fez, a próxima é a etapa 3 - Evoluir o transacional: modelagem/03_evolucao_oltp/README.md
+  O detalhe de uma etapa, item por item: make conferir e=3   (de 0 a 8)
 ```
 
-Os quatro precisam estar `healthy`. Se algum não estiver, veja o
-[❓ FAQ](./docs/faq.md).
+Leia assim:
+
+* **serviços** — tem que dizer `4 de 4 prontos`, com as quatro bolinhas
+  verdes. Bolinha amarela é serviço ainda iniciando (o Metabase demora):
+  espere um minuto e rode de novo. Vermelha é serviço parado: veja o
+  [❓ FAQ](./docs/faq.md).
+* **as linhas numeradas** são as etapas da trilha. ✅ é o que já está feito e
+  ⬜ o que ainda falta. Agora está quase tudo em ⬜: você ainda não começou.
+* **a linha com ➡️** diz qual é a próxima etapa e qual roteiro abrir.
+
+Guarde este comando: é com ele que você começa toda aula.
+
+### 6. Confira a etapa
+
+Toda etapa da trilha termina do mesmo jeito: com `make conferir e=N`, em que
+`N` é o número da etapa. Ele confere, item por item, se a etapa está
+completa. A preparação do ambiente é a etapa 0:
+
+<!-- rodar: shell -->
+```bash
+make conferir e=0
+```
+
+```
+Conferindo a etapa 0 - Ambiente (README.md)
+
+  ✅ os 4 serviços estão prontos (healthy): postgres_oltp, postgres_dw, metabase_db, metabase
+  ✅ PostgreSQL transacional (OLTP) responde, com o cadastro carregado: 12 categorias, 200 produtos, 500 pessoas
+  ✅ PostgreSQL dimensional (DW) responde, com as tabelas dim_pessoas, dim_produtos e fato_pedidos
+  ✅ Metabase responde e aceita o usuário padrão (contato@sudoers.com.br)
+
+✅ Etapa 0 conferida. Roteiro seguinte: modelagem/01_legado/README.md
+```
+
+Quatro ✅ e a frase **Etapa 0 conferida**: o ambiente está pronto. Se aparecer
+um ❌, o texto entre parênteses diz o que fazer.
 
 ---
 
@@ -276,6 +324,103 @@ termina dizendo para onde ir.
 Tempo estimado: 6 a 8 horas, que podem ser divididas em várias aulas. O
 ambiente guarda o seu progresso entre uma aula e outra.
 
+Toda etapa termina com o mesmo comando, `make conferir e=N` (o `N` é o número
+da etapa na tabela acima), e `make status` mostra a qualquer momento onde
+você está. Os dois estão explicados logo abaixo.
+
+---
+
+## 🧭 Onde eu parei? Fiz certo?
+
+Dois comandos acompanham você pela trilha inteira. Eles olham o **estado** do
+ambiente (as tabelas, as linhas, os dashboards), e não o que você digitou. E
+só **leem**: nada é alterado, então pode rodar quantas vezes quiser.
+
+```bash
+make status          # onde eu parei?  os serviços e o resumo de cada etapa
+make conferir e=4    # fiz certo?      uma etapa (aqui, a 4), item por item
+```
+
+### `make status` — onde eu parei?
+
+É o comando do começo de cada aula. Este é o de quem terminou a etapa 5:
+
+```
+  serviços  4 de 4 prontos
+   ● postgres_oltp   ● postgres_dw   ● metabase_db   ● metabase
+
+  0 ambiente      ✅ transacional responde   ✅ dimensional responde   ✅ Metabase responde
+  1 legado        exploração: não deixa rastro (confira pelo fim do roteiro)
+  2 demandas      leitura: não deixa rastro (confira pelo fim do roteiro)
+  3 transacional  ✅ modelagem igual ao modelo (13 tabelas)
+  4 histórico     ✅ histórico (5002 pedidos)   ✅ streaming
+  5 DW de hoje    ✅ ETL antigo carregou o DW   ✅ produto duplicado (Problema 2)
+  6 dimensional   ⬜ modelagem igual ao modelo (31 pendências)
+  7 ETL novo      ⬜ ponte   ⬜ staging   ⬜ 7 dimensões   ⬜ 4 fatos
+  8 dashboards    ⬜ Metabase sincronizado   ⬜ antigos consertados   ⬜ Antifraude   ⬜ Logística   ⬜ Ciclo do pedido
+
+  ➡️  Continue na etapa 6 - Evoluir o dimensional: modelagem/05_evolucao_dw/README.md
+  O detalhe de uma etapa, item por item: make conferir e=6   (de 0 a 8)
+```
+
+✅ é o que já está feito, ⬜ o que falta, e a linha com ➡️ diz qual roteiro
+abrir. As etapas 1 e 2 são de leitura: não mudam nada no ambiente, então não
+têm ✅ nem ⬜.
+
+### `make conferir e=N` — fiz certo?
+
+É o comando do **fim** de cada etapa (o roteiro lembra você). Ele mostra um
+item por linha:
+
+| Símbolo | Quer dizer | O que fazer |
+|---|---|---|
+| ✅ | Está feito e está certo | Nada |
+| ❌ | Falta fazer, ou ficou diferente do esperado | O texto entre parênteses diz qual seção do roteiro resolve. Corrija e confira de novo |
+| ⚠️ | Um lembrete (um passo opcional, um dado que ainda não chegou) | Leia; não impede de seguir |
+
+Por exemplo, quem chega à etapa 4 e ainda não gerou o histórico vê:
+
+```
+Conferindo a etapa 4 - Histórico e streaming (data_simulator/README.md)
+
+  ❌ o transacional ainda não tem pedidos (4.1 O histórico: make historico)
+
+1 item a corrigir. O texto entre parênteses diz como resolver. Roteiro desta etapa: data_simulator/README.md
+
+make: *** [Makefile:61: conferir] Error 1
+```
+
+O ❌ diz o que falta (`o transacional ainda não tem pedidos`) e onde está a
+solução (seção `4.1 O histórico` do roteiro, comando `make historico`).
+
+> A última linha, `make: *** [...] Error 1`, aparece sempre que há um ❌. Não é
+> um erro novo: é só o `make` avisando que a conferência não passou.
+
+O que cada conferência olha:
+
+| Comando | Roteiro | O que é conferido |
+|---|---|---|
+| `make conferir e=0` | este README | os 4 serviços prontos, os dois bancos e o Metabase respondendo |
+| `make conferir e=1` | [Conhecer o legado](./modelagem/01_legado/README.md) | o ponto de partida está inteiro (a etapa é de exploração) |
+| `make conferir e=2` | [As três demandas](./modelagem/02_demandas/README.md) | nada: a etapa é de leitura |
+| `make conferir e=3` | [Evoluir o transacional](./modelagem/03_evolucao_oltp/README.md) | o transacional igual ao modelo: tabelas, colunas, chaves e triggers |
+| `make conferir e=4` | [Histórico e streaming](./data_simulator/README.md) | o histórico carregado, os dados coerentes, o streaming rodado |
+| `make conferir e=5` | [O DW de hoje](./modelagem/04_dw_legado/README.md) | o DW antigo carregado e o produto duplicado (só até começar a etapa 6) |
+| `make conferir e=6` | [Evoluir o dimensional](./modelagem/05_evolucao_dw/README.md) | o dimensional igual ao modelo |
+| `make conferir e=7` | [O ETL novo](./etl/README.md) | a ponte, a staging, as 7 dimensões e os 4 fatos com linhas, e o DW fechando com o transacional |
+| `make conferir e=8` | [Dashboards](./dashboard/README.md) | todos os gráficos rodando, os antigos consertados e os 3 dashboards novos |
+
+### Voltando para a aula seguinte
+
+1. Na pasta do repositório, suba o ambiente: `make subir`. Os seus dados
+   continuam onde você deixou.
+2. Rode `make status` e leia a linha com ➡️.
+3. Abra o roteiro que ela indica e continue de onde parou. Na dúvida sobre o
+   que já fez dentro da etapa, `make conferir e=N` mostra item por item.
+4. Ao terminar a etapa, rode o `make conferir e=N` dela.
+5. Ao fim da aula, `make derruba` para os containers e **mantém** o seu
+   progresso.
+
 ---
 
 ## 📺 Recursos complementares
@@ -316,7 +461,8 @@ Deixe seu like e comentário nos vídeos do YouTube, isso ajuda e incentiva noss
 
 ```bash
 make ajuda          # lista todos os comandos
-make status         # os containers estão no ar?
+make status         # onde eu parei? os serviços e o resumo de cada etapa
+make conferir e=3   # fiz certo? confere uma etapa (aqui, a 3), item por item
 make validar        # o que está nos bancos está coerente?
 make derruba        # para tudo, MANTENDO os dados (use ao fim da aula)
 make subir          # volta de onde parou

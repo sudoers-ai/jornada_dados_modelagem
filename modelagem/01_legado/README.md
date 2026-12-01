@@ -303,8 +303,46 @@ resolver.
 
 ---
 
+## ✔️ Confira a etapa 1
+
+Toda etapa da trilha termina com o mesmo comando: `make conferir e=N`, em que
+`N` é o número da etapa. Ele olha o ambiente e diz o que já está certo.
+
+No terminal, **fora do `psql`** (se ainda estiver nele, saia com `\q`) e na pasta
+do repositório:
+
+<!-- rodar: shell -->
+```bash
+make conferir e=1
+```
+
+```
+Conferindo a etapa 1 - Conhecer o legado (modelagem/01_legado/README.md)
+
+  ✅ transacional: as 6 tabelas do legado estão lá (pessoas, categorias, produtos, pedidos, itens_pedidos, auditoria_pedidos)
+  ✅ cadastro carregado: 12 categorias, 200 produtos, 500 pessoas
+  ✅ dimensional: dim_pessoas, dim_produtos e fato_pedidos estão lá
+  ✅ Metabase: os dois dashboards da empresa estão lá (Transacional, Datawehoure)
+
+  Esta etapa é de exploração: você só consulta, então ela não deixa rastro no ambiente.
+  O que foi conferido acima é que o ponto de partida está no lugar. O resto é com você:
+  a lista "✅ Antes de seguir", no fim do roteiro.
+
+✅ Etapa 1 conferida. Roteiro seguinte: modelagem/02_demandas/README.md
+```
+
+Como nesta etapa você só **consultou**, não há trabalho seu para conferir: o
+comando só confirma que o ponto de partida está inteiro. O que vale aqui é a
+lista abaixo, que só você pode marcar.
+
+Apareceu um ❌? Alguma coisa do ponto de partida foi apagada. O texto entre
+parênteses diz como voltar.
+
+---
+
 ## ✅ Antes de seguir
 
+* [ ] `make conferir e=1` termina com **✅ Etapa 1 conferida**
 * [ ] Listei as 6 tabelas do transacional e sei o que cada uma guarda
 * [ ] Vi que o cadastro está carregado (12 categorias, 200 produtos, 500 pessoas) e que não há pedidos
 * [ ] Listei as 6 tabelas do DW e vi que `dim_produtos` tem `sk_produto` e `cat_desc`

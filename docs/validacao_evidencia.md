@@ -11,7 +11,7 @@ termina com ✅ ou diz o que falta.
 
 | Etapa | Comando de prova | Evidência de sucesso |
 |---|---|---|
-| 0 | `make status` | 4 containers `healthy` |
+| 0 | `make status` | `serviços  4 de 4 prontos` |
 | 3 | `make conferir-oltp` | `13 tabelas, 90 colunas, 13 FKs, 0 pendências` |
 | 4 | `make historico` | `✅ Histórico carregado com sucesso` |
 | 4 | `make streaming ciclos=5` | `✅ Streaming concluído: 5 ciclos sem erro` |
@@ -21,6 +21,34 @@ termina com ✅ ou diz o que falta.
 | 7 | `make validar` | `41 passaram, 0 falharam` |
 | 8 | `make conferir-dashboards` | `✅ Dashboards conferidos` |
 
+## Conferência automática da trilha
+
+Além dos comandos de prova acima, dois atalhos juntam tudo num lugar só. Eles
+só leem o ambiente (nada é alterado):
+
+```bash
+make status          # os serviços e o resumo de cada etapa (onde eu parei?)
+make conferir e=7    # uma etapa, item por item, de 0 a 8 (fiz certo?)
+```
+
+| Etapa | `make conferir` | Reaproveita | Evidência de sucesso |
+|---|---|---|---|
+| 0 | `e=0` | estado dos containers, conexão com os bancos e com o Metabase | `✅ Etapa 0 conferida` |
+| 1 | `e=1` | as tabelas e os dashboards do legado | `✅ Etapa 1 conferida` |
+| 3 | `e=3` | `make conferir-oltp` | `✅ Etapa 3 conferida` |
+| 4 | `e=4` | `make validar` (parte do transacional) e a contagem de pedidos | `✅ Etapa 4 conferida` |
+| 5 | `e=5` | as linhas do DW antigo | `✅ Etapa 5 conferida` |
+| 6 | `e=6` | `make conferir-dw` | `✅ Etapa 6 conferida` |
+| 7 | `e=7` | `make validar` (parte do dimensional) e as linhas de cada tabela | `✅ Etapa 7 conferida` |
+| 8 | `e=8` | `make conferir-dashboards` | `✅ Etapa 8 conferida` |
+
+O `make conferir` olha o **rastro** que a etapa deixa: a tabela criada, a
+linha carregada, o gráfico rodando. Ele não substitui o que só você consegue
+provar. A etapa 2 é de leitura e não deixa rastro; nas etapas 1 e 5, saber
+explicar o que o modelo antigo não responde e por que o faturamento sai em
+dobro continua sendo com você. E a etapa 5 só pode ser conferida **antes** da
+etapa 6, que apaga o DW antigo.
+
 ---
 
 ## 0) Ambiente
@@ -29,8 +57,16 @@ termina com ✅ ou diz o que falta.
 make status
 ```
 
-Os quatro containers com `(healthy)`. Se o Metabase estiver `(health:
-starting)`, espere um minuto e rode de novo.
+A primeira linha tem que dizer `serviços  4 de 4 prontos`, com as quatro
+bolinhas verdes. Se a do Metabase estiver amarela (iniciando), espere um
+minuto e rode de novo.
+
+```bash
+make conferir e=0
+```
+
+Termina com `✅ Etapa 0 conferida`: os quatro serviços prontos, os dois bancos
+respondendo e o Metabase aceitando o usuário padrão.
 
 Evidência complementar: http://localhost:3020 abre a tela de login.
 

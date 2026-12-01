@@ -173,7 +173,7 @@ progresso. Na próxima aula: abra o Docker Desktop, abra o Ubuntu,
 | Tudo muito lento | O repositório está em `/mnt/c/...` | Rode `pwd`. Se o caminho começar com `/mnt/`, clone de novo dentro de `~` (passo 4) |
 | `$'\r': command not found` ou `bad interpreter` | Os arquivos foram baixados com final de linha do Windows | Clone de novo **pelo terminal do Ubuntu**, dentro de `~` |
 | O computador fica sem memória | O WSL usa, por padrão, até metade da RAM | Feche o que não estiver usando. Com 8 GB de RAM a trilha roda, mas o Metabase demora a abrir |
-| `http://localhost:3020` não abre no navegador | O Metabase ainda está subindo, ou o Docker foi fechado | `make status`. Espere os 4 containers ficarem `healthy` |
+| `http://localhost:3020` não abre no navegador | O Metabase ainda está subindo, ou o Docker foi fechado | `make status`. Espere aparecer `4 de 4 prontos` |
 
 Não resolveu? Rode `make diagnostico` no terminal do Ubuntu, copie a saída e
 mande ao instrutor. Veja também o [FAQ geral](./faq.md).

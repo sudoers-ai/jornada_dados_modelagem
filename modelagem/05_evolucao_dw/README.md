@@ -646,6 +646,37 @@ Saia do `psql` com `\q`.
 
 ---
 
+## ✔️ Confira a etapa 6
+
+No terminal, **fora do `psql`** (se ainda estiver nele, saia com `\q`) e na pasta
+do repositório:
+
+<!-- rodar: shell -->
+```bash
+make conferir e=6
+```
+
+```
+Conferindo a etapa 6 - Evoluir o dimensional (modelagem/05_evolucao_dw/README.md)
+
+  ✅ modelagem igual ao modelo (modelagem/dbml/04_dw_evoluido.dbml): 11 tabelas, 110 colunas, 15 chaves estrangeiras
+
+✅ Etapa 6 conferida. Roteiro seguinte: etl/README.md
+```
+
+Como na etapa 3, ela olha o seu banco contra o modelo: é a mesma comparação
+do `make conferir-dw`. Se ainda faltar algo, a lista de pendências aparece
+logo abaixo do ❌.
+
+> A partir de agora, `make conferir e=5` responde que **não há mais o que
+> conferir**: o DW antigo foi esvaziado no bloco 6.1. É o esperado.
+
+Saiu algum ❌? Ele diz, entre parênteses, qual trecho deste roteiro resolve.
+Corrija e rode o comando de novo: ele só **lê** o ambiente, então pode ser
+repetido quantas vezes você quiser.
+
+---
+
 ## 🆘 Se algo deu errado
 
 | O que apareceu | O que é | O que fazer |
@@ -664,6 +695,7 @@ Mais em [docs/faq.md](../../docs/faq.md).
 ## ✅ Antes de seguir
 
 * [ ] `make conferir-dw` mostra **0 pendências**
+* [ ] `make conferir e=6` termina com **✅ Etapa 6 conferida**
 * [ ] `\dt` lista 7 dimensões e 4 fatos
 * [ ] Sei dizer, em uma frase, o **grão** de cada uma das 4 fatos
 * [ ] Sei por que o preço fica na fato e a categoria fica na dimensão

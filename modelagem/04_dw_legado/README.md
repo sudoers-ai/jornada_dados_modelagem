@@ -397,8 +397,57 @@ que você vai fazer.
 
 ---
 
+## ✔️ Confira a etapa 5
+
+**Rode esta conferência agora, antes de abrir a etapa 6.** A próxima etapa
+começa esvaziando o DW antigo, e com isso o rastro desta aqui some: depois, o
+`make conferir e=5` só consegue responder que não há mais o que conferir.
+
+No terminal, **fora do `psql`** (se ainda estiver nele, saia com `\q`) e na pasta
+do repositório:
+
+<!-- rodar: shell -->
+```bash
+make conferir e=5
+```
+
+```
+Conferindo a etapa 5 - O DW de hoje (modelagem/04_dw_legado/README.md)
+
+  ✅ ETL antigo rodou: fato_pedidos com 15066 linhas, dim_pessoas com 501, dim_produtos com 201
+  ✅ fato_pedidos tem pelo menos uma linha por item vendido (14981 itens no transacional)
+  ✅ Problema 2 reproduzido: 1 produto com mais de uma linha em dim_produtos
+
+  O faturamento em dobro (Problema 1) e a pizza de regiões (Problema 3) são observações:
+  confira pela lista "✅ Antes de seguir", no fim do roteiro.
+
+✅ Etapa 5 conferida. Roteiro seguinte: modelagem/05_evolucao_dw/README.md
+```
+
+(Os seus números podem ser outros: eles dependem de quantos pedidos e
+pessoas o streaming gerou na etapa 4.)
+
+O que cada linha quer dizer:
+
+* **ETL antigo rodou** — o `make etl-legado` carregou as dimensões e a fato;
+* **uma linha por item vendido** — a fato tem, no mínimo, uma linha para cada
+  item de pedido do transacional (ela tem **mais**, e você já sabe por quê);
+* **Problema 2 reproduzido** — o produto 1 aparece duas vezes em
+  `dim_produtos`. Se você pulou o reajuste da seção 5.4, esta linha vem como
+  ⚠️.
+
+Os problemas 1 e 3 são observações suas (uma consulta e um gráfico): eles
+estão na lista abaixo.
+
+Saiu algum ❌? Ele diz, entre parênteses, qual trecho deste roteiro resolve.
+Corrija e rode o comando de novo: ele só **lê** o ambiente, então pode ser
+repetido quantas vezes você quiser.
+
+---
+
 ## ✅ Antes de seguir
 
+* [ ] `make conferir e=5` termina com **✅ Etapa 5 conferida**
 * [ ] `make etl-legado` carregou `fato_pedidos` com uma linha por item
 * [ ] Vi o dashboard **Datawehoure** com dados
 * [ ] Reproduzi o faturamento em dobro e sei explicar o que é **grão**

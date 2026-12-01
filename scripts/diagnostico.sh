@@ -18,6 +18,9 @@ linha "arquivo .env"
 linha "containers"
 docker ps -a --filter "name=modelagem_" --format 'table {{.Names}}\t{{.Status}}\t{{.Ports}}'
 
+linha "onde o aluno esta na trilha (make status)"
+bash scripts/status.sh 2>&1 | sed 's/\x1b\[[0-9;]*m//g'
+
 linha "tabelas do OLTP"
 docker exec modelagem_oltp psql -U sudoers -d liga_sudoers -c '\dt public.*' 2>&1 | head -30
 

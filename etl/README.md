@@ -889,6 +889,48 @@ decide.
 
 ---
 
+## ✔️ Confira a etapa 7
+
+No terminal, na pasta do repositório:
+
+<!-- rodar: shell -->
+```bash
+make conferir e=7
+```
+
+```
+Conferindo a etapa 7 - O ETL novo (etl/README.md)
+
+  ✅ ponte entre os bancos: o DW enxerga as 13 tabelas do transacional (schema oltp)
+  ✅ staging: a fotografia tem as 13 tabelas do transacional (schema stg)
+  ✅ 7 dimensões com linhas: dim_tempo 730, dim_localidade 27, dim_produtos 200, dim_transportadora 5, dim_forma_pagamento 4, dim_dispositivo 584, dim_pessoas 583
+  ✅ 4 fatos com linhas: fato_pedidos 14986, fato_entregas 4641, fato_ciclo_pedido 5003, fato_peso_diario 449
+  ✅ o DW fecha com a fotografia do transacional: as 17 conferências do dimensional no make validar passaram (nada perdido, nada em dobro)
+  ✅ DW em dia com o transacional: 5003 pedidos nos dois
+
+✅ Etapa 7 conferida. Roteiro seguinte: dashboard/README.md
+```
+
+(Os seus números serão outros: eles dependem de quanto o streaming gerou.)
+
+O que cada linha quer dizer:
+
+* **ponte** e **staging** — os passos 00 e 01: o DW enxerga o transacional e
+  tirou a fotografia dele;
+* **7 dimensões** e **4 fatos com linhas** — os passos 02 a 12. Se uma tabela
+  estiver vazia, o ❌ diz qual passo rodar (`make etl-passo p=NN`);
+* **o DW fecha com a fotografia** — as conferências do `make validar` para o
+  dimensional passaram;
+* **DW em dia** — o transacional não tem pedido que o DW ainda não viu. Com o
+  streaming ligado, esta linha costuma vir como ⚠️: entraram pedidos depois da
+  última carga. É um lembrete, não um erro; `make etl` traz o que falta.
+
+Saiu algum ❌? Ele diz, entre parênteses, qual trecho deste roteiro resolve.
+Corrija e rode o comando de novo: ele só **lê** o ambiente, então pode ser
+repetido quantas vezes você quiser.
+
+---
+
 ## 🆘 Se algo deu errado
 
 | O que apareceu | O que é | O que fazer |
@@ -912,6 +954,7 @@ Mais em [docs/faq.md](../docs/faq.md).
 * [ ] `make etl` pela segunda vez mostrou `MERGE 0`
 * [ ] Com o streaming ligado, o ETL atualizou só o que mudou
 * [ ] `make validar` mostra **0 falharam**
+* [ ] `make conferir e=7` termina com **✅ Etapa 7 conferida**
 
 ---
 

@@ -213,6 +213,11 @@ transacional é quase sempre **acrescentar**, raramente trocar.
 * [ ] Sei por que o status aparece em `pedidos` **e** em `status_pedidos`
 * [ ] Sei ler `pk`, `not null`, `default` e `Ref:` no arquivo de modelo
 
+> Esta etapa é só de leitura: nenhum comando mudou o ambiente. Por isso ela é
+> a única sem conferência automática (`make conferir e=2` só avisa que não há
+> o que conferir). A prova é a lista acima. A partir da etapa 3, cada etapa
+> termina com um `make conferir e=N`.
+
 ---
 
 # ➡️ Continue em [modelagem/03_evolucao_oltp/README.md](../03_evolucao_oltp/README.md)
