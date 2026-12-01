@@ -29,8 +29,8 @@ raiz** do repositório.
 
 | `make` | Comando equivalente |
 |---|---|
-| `make psql-oltp` | `docker exec -it modelagem_oltp psql -U sudoers -d liga_sudoers` |
-| `make psql-dw` | `docker exec -it modelagem_dw psql -U sudoers -d liga_sudoers_dw` |
+| `make psql-oltp` | `docker exec -it modelagem_oltp psql -P pager=off -U sudoers -d liga_sudoers` |
+| `make psql-dw` | `docker exec -it modelagem_dw psql -P pager=off -U sudoers -d liga_sudoers_dw` |
 | `make sql-oltp f=arquivo.sql` | `docker exec -i modelagem_oltp psql -v ON_ERROR_STOP=1 -U sudoers -d liga_sudoers -f /repo/arquivo.sql` |
 | `make sql-dw f=arquivo.sql` | `docker exec -i modelagem_dw psql -v ON_ERROR_STOP=1 -U sudoers -d liga_sudoers_dw -f /repo/arquivo.sql` |
 
