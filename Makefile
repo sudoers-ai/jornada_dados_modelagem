@@ -64,7 +64,7 @@ derruba:     ## para os containers (MANTEM os dados)
 	$(DC) --profile streaming --profile ferramentas down
 
 limpar:      ## para tudo e APAGA os dados (recomeca do zero)
-	$(DC) --profile streaming --profile ferramentas down -v
+	@SIM=$(SIM) bash scripts/limpar.sh
 
 logs:        ## segue os logs de um servico (make logs s=metabase)
 	$(DC) logs -f $(s)

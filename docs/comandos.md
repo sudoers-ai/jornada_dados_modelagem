@@ -20,7 +20,7 @@ raiz** do repositório.
 | `make subir` | `docker compose up -d --build` e `docker compose build ferramentas` |
 | `make status` | `bash scripts/status.sh` (o estado dos containers vem de `docker inspect`; para a lista crua: `docker compose ps -a`) |
 | `make derruba` | `docker compose --profile streaming --profile ferramentas down` |
-| `make limpar` | `docker compose --profile streaming --profile ferramentas down -v` |
+| `make limpar` | `bash scripts/limpar.sh`: mostra o que vai apagar, pede `APAGAR` e roda `docker compose --profile streaming --profile ferramentas down -v` |
 | `make logs s=metabase` | `docker compose logs -f metabase` |
 | `make consertar` | `docker compose up -d --force-recreate` |
 | `make diagnostico` | `bash scripts/diagnostico.sh` |
