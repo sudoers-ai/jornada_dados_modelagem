@@ -439,6 +439,15 @@ A playlist [Data Modeling - Jornada Engenheiro de Dados](https://www.youtube.com
 - [Data Modeling 09 - Brincando com as ferramentas de BI](https://www.youtube.com/watch?v=BgMohyMNDxo&list=PLD3-a_5KsN3mBrcfHfB8i3erZf_9eqfw8&index=10)  
 - [Data Modeling 10 - Fazendo dashboards analíticos](https://www.youtube.com/watch?v=pW93kToeiUE&list=PLD3-a_5KsN3mBrcfHfB8i3erZf_9eqfw8&index=11)  
 
+**Para reforçar a base** (opcional)
+- [OLTP vs OLAP](https://www.youtube.com/watch?v=gELwHl7hJEM&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT) (7 min) — por que existem dois bancos (antes da etapa 5)  
+- [Dimensional](https://www.youtube.com/watch?v=xNRn1fO6GHY&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT) (4 min) — como a modelagem transforma dado em informação (antes da etapa 6)  
+- [SQL Básico 15 - Fazendo DDL's](https://www.youtube.com/watch?v=BRz-hU7FLr0&list=PLD3-a_5KsN3nuXukrq8kCYtxnZR4FD2nJ) (14 min) — `CREATE`, `ALTER` e `DROP`, o que você mais usa nas etapas 3 e 6  
+- [SQL Básico 17 - Usando SEQUENCES](https://www.youtube.com/watch?v=5Eu1-3-GqdM&list=PLD3-a_5KsN3nuXukrq8kCYtxnZR4FD2nJ) (6 min) — o que há por trás do `serial` das chaves `sk_` (antes da etapa 6)  
+- [SQL Básico 19 - Fazendo Join's](https://www.youtube.com/watch?v=HuS5hTzjzTI&list=PLD3-a_5KsN3nuXukrq8kCYtxnZR4FD2nJ) (10 min) — o ETL inteiro é feito de junções (antes da etapa 7)  
+- [SQL Básico 21 - Usando GROUP BY e HAVING](https://www.youtube.com/watch?v=OqJ2-qvVWQk&list=PLD3-a_5KsN3nuXukrq8kCYtxnZR4FD2nJ) (6 min) — para os agregados da etapa 7 e os gráficos da etapa 8  
+- [A História do Bit, capítulo 4 - Da Tábua de Argila ao Data Vault](https://www.youtube.com/watch?v=N4nfVag-UWY&list=PLN6BLxkzCZuM) (2 min) — por curiosidade: como a humanidade organiza o conhecimento  
+
 Deixe seu like e comentário nos vídeos do YouTube, isso ajuda e incentiva nosso trabalho.
 
 ---
