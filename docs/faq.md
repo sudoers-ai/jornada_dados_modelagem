@@ -33,7 +33,8 @@ Rode `make verificar` de novo e depois `make subir`. Se você trocar a
 Você tem o Compose antigo (v1). Instale o plugin novo:
 
 ```bash
-sudo apt update && sudo apt install docker-compose-plugin
+sudo apt update && sudo apt install docker-compose-v2       # Docker do Ubuntu
+# Docker instalado pelo site da Docker?  sudo apt install docker-compose-plugin
 docker compose version
 ```
 
