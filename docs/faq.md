@@ -6,7 +6,8 @@ Antes de qualquer coisa, dois comandos resolvem ou explicam a maioria dos
 problemas:
 
 ```bash
-make status         # os 4 containers estão healthy?
+make status         # os 4 serviços estão prontos? em que etapa eu parei?
+make conferir e=3   # o que falta na etapa 3? (troque o 3 pela sua etapa)
 make diagnostico    # relatório completo para mandar ao instrutor
 ```
 
@@ -326,6 +327,56 @@ e atualize a página. O dashboard **Transacional** é o único que muda sozinho.
 `make gabarito-dashboards` conserta os gráficos antigos e recria os novos.
 Para voltar o Metabase inteiro ao estado inicial, só com `make limpar` (que
 apaga também os bancos).
+
+---
+
+## Onde eu parei? Fiz certo?
+
+### Voltei depois de uns dias e não lembro onde parei
+
+```bash
+make subir
+make status
+```
+
+O `make status` mostra, etapa por etapa, o que já está feito (✅) e o que
+falta (⬜). A linha com ➡️ diz qual roteiro abrir. O passo a passo está no
+[README](../README.md#-onde-eu-parei-fiz-certo).
+
+### O `make conferir` termina com `make: *** [...] Error 1`
+
+Não é um erro novo. Essa linha aparece sempre que a conferência acha um ❌: é
+o `make` avisando que o comando não passou. O que importa são as linhas com
+❌ acima dela: cada uma diz, entre parênteses, qual trecho do roteiro resolve.
+
+### O `make status` mostra uma bolinha amarela ou vermelha
+
+* **Amarela:** o serviço ainda está iniciando. O Metabase leva de 1 a 2
+  minutos. Espere e rode `make status` de novo.
+* **Vermelha:** o serviço está parado. Rode `make subir`. Se ele não subir,
+  `make logs s=NOME` mostra o motivo (o `NOME` é o que aparece ao lado da
+  bolinha, por exemplo `make logs s=metabase`).
+* **Cinza (○):** o serviço nunca foi criado. Rode `make subir`.
+
+### O `make conferir e=5` diz que não há mais o que conferir
+
+É o esperado para quem já começou a etapa 6. Ela começa esvaziando o DW
+antigo (bloco 6.1), e com isso o que o ETL antigo carregou deixa de existir.
+Por isso o roteiro da etapa 5 pede a conferência **antes** de seguir. Se você
+seguiu a trilha na ordem, não precisa voltar.
+
+### As etapas 1 e 2 não têm ✅ no `make status`
+
+Elas são de exploração e de leitura: nenhum comando delas muda o ambiente,
+então não há o que o `make status` olhar. A prova dessas duas é a lista
+"✅ Antes de seguir", no fim de cada roteiro.
+
+### O `make conferir e=4` (ou `e=7`) mostra um ⚠️
+
+⚠️ é lembrete, não erro, e não impede de seguir. Na etapa 4 ele avisa que o
+streaming ainda não rodou (`make streaming ciclos=5`). Na etapa 7 ele avisa
+que entraram pedidos no transacional depois da última carga do DW, o que é
+normal com o streaming ligado (`make etl` traz o que falta).
 
 ---
 

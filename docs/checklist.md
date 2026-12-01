@@ -6,6 +6,9 @@ Use este checklist para não se perder entre as etapas. Marque cada item
 **somente depois de ver a evidência** correspondente. O detalhe de cada
 evidência está em [validacao_evidencia.md](./validacao_evidencia.md).
 
+Dois comandos ajudam a preencher esta lista: `make status` mostra onde você
+parou, e `make conferir e=N` confere a etapa `N`, item por item.
+
 ### 0) Preparação do ambiente
 
 * [ ] **Windows:** segui o guia [Preparando o Windows](./windows.md) e estou no terminal do Ubuntu (WSL)
@@ -13,7 +16,8 @@ evidência está em [validacao_evidencia.md](./validacao_evidencia.md).
 * [ ] `make --version` mostra a versão do `make`
 * [ ] `make verificar` terminou com **Tudo certo**
 * [ ] `make subir` terminou com **Tudo no ar**
-* [ ] `make status` mostra os 4 containers `healthy`
+* [ ] `make status` mostra **4 de 4 prontos**
+* [ ] `make conferir e=0`: **Etapa 0 conferida**
 
 ### 1) Conhecer o legado
 
@@ -22,6 +26,7 @@ evidência está em [validacao_evidencia.md](./validacao_evidencia.md).
 * [ ] Listei as 6 tabelas do DW
 * [ ] Entrei no Metabase e abri os dashboards **Transacional** e **Datawehoure**
 * [ ] Sei dizer por que nenhuma das três demandas tem resposta hoje
+* [ ] `make conferir e=1`: **Etapa 1 conferida**
 
 ### 2) As três demandas
 
@@ -37,6 +42,7 @@ evidência está em [validacao_evidencia.md](./validacao_evidencia.md).
 * [ ] Demanda 3 aplicada: **0 pendências**
 * [ ] `\dt` lista 13 tabelas
 * [ ] Vi a chave estrangeira recusar um `INSERT` inválido
+* [ ] `make conferir e=3`: **Etapa 3 conferida**
 
 ### 4) Histórico e streaming
 
@@ -46,6 +52,7 @@ evidência está em [validacao_evidencia.md](./validacao_evidencia.md).
 * [ ] `make streaming ciclos=5` terminou com **Streaming concluído**
 * [ ] Vi o pedido 1 por inteiro e os 6 anéis de fraude
 * [ ] Anotei "Qtde vendas" e "Ticket médio" do dashboard Transacional
+* [ ] `make conferir e=4`: **Etapa 4 conferida**
 
 ### 5) O DW de hoje
 
@@ -54,6 +61,7 @@ evidência está em [validacao_evidencia.md](./validacao_evidencia.md).
 * [ ] Reproduzi o faturamento em dobro (quase 4× o real)
 * [ ] Reproduzi a duplicação de vendas do produto 1
 * [ ] Sei explicar o que é **grão**
+* [ ] `make conferir e=5`: **Etapa 5 conferida** (rode **antes** de começar a etapa 6)
 
 ### 6) Evoluir o dimensional
 
@@ -62,6 +70,7 @@ evidência está em [validacao_evidencia.md](./validacao_evidencia.md).
 * [ ] 4 fatos criadas ou evoluídas: **0 pendências**
 * [ ] Sei dizer o grão de cada uma das 4 fatos
 * [ ] Sei por que o preço fica na fato
+* [ ] `make conferir e=6`: **Etapa 6 conferida**
 
 ### 7) O ETL novo
 
@@ -71,6 +80,7 @@ evidência está em [validacao_evidencia.md](./validacao_evidencia.md).
 * [ ] Segunda rodada do `make etl`: `MERGE 0`
 * [ ] Com o streaming ligado, o ETL atualizou só o que mudou
 * [ ] `make validar`: **41 passaram, 0 falharam**
+* [ ] `make conferir e=7`: **Etapa 7 conferida**
 
 ### 8) Dashboards
 
@@ -81,6 +91,8 @@ evidência está em [validacao_evidencia.md](./validacao_evidencia.md).
 * [ ] Gráfico novo "Pedidos por situação" no Transacional
 * [ ] Dashboards **Antifraude**, **Logística** e **Ciclo do pedido** criados
 * [ ] `make conferir-dashboards`: **Dashboards conferidos**
+* [ ] `make conferir e=8`: **Etapa 8 conferida**
+* [ ] `make status` termina com **🏁 Trilha guiada concluída**
 
 ### 9) Desafios
 

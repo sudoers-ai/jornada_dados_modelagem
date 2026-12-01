@@ -622,6 +622,35 @@ Saia do `psql` com `\q`.
 
 ---
 
+## ✔️ Confira a etapa 3
+
+Feche a etapa com a conferência que vale para a trilha inteira. No terminal, **fora do `psql`** (se ainda estiver nele, saia com `\q`) e na pasta
+do repositório:
+
+<!-- rodar: shell -->
+```bash
+make conferir e=3
+```
+
+```
+Conferindo a etapa 3 - Evoluir o transacional (modelagem/03_evolucao_oltp/README.md)
+
+  ✅ modelagem igual ao modelo (modelagem/dbml/02_oltp_evoluido.dbml): 13 tabelas, 90 colunas, 13 chaves estrangeiras
+
+✅ Etapa 3 conferida. Roteiro seguinte: data_simulator/README.md
+```
+
+Nesta etapa ela olha a mesma coisa que o `make conferir-oltp` (o seu banco
+contra o modelo), no formato que você vai ver em todas as etapas. Se ainda
+faltar algo, a lista de pendências aparece logo abaixo do ❌, igual à da sua
+lista de tarefas.
+
+Saiu algum ❌? Ele diz, entre parênteses, qual trecho deste roteiro resolve.
+Corrija e rode o comando de novo: ele só **lê** o ambiente, então pode ser
+repetido quantas vezes você quiser.
+
+---
+
 ## 🆘 Se algo deu errado
 
 | O que apareceu | O que é | O que fazer |
@@ -640,6 +669,7 @@ Mais em [docs/faq.md](../../docs/faq.md).
 ## ✅ Antes de seguir
 
 * [ ] `make conferir-oltp` mostra **0 pendências**
+* [ ] `make conferir e=3` termina com **✅ Etapa 3 conferida**
 * [ ] `\dt` lista 13 tabelas
 * [ ] Sei explicar por que `peso_gramas` nasceu aceitando nulo e `is_fraude` não
 * [ ] Sei por que `carga_pedidos` tem chave primária composta

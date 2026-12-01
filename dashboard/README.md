@@ -1003,6 +1003,28 @@ Se ainda houver pendências, a lista diz qual gráfico e por quê.
 > três dashboards. Os SQLs são os mesmos deste roteiro e estão em
 > [`dashboard/cards/`](./cards/).
 
+E, como em toda etapa, feche com a conferência da trilha:
+
+<!-- rodar: shell -->
+```bash
+make conferir e=8
+```
+
+```
+Conferindo a etapa 8 - Dashboards (dashboard/README.md)
+
+  ✅ Metabase enxerga todas as tabelas e colunas dos dois bancos
+  ✅ todos os gráficos dos dashboards rodam sem erro (30 gráficos)
+  ✅ gráficos antigos consertados: nenhum carrega mais o erro de antes
+  ✅ dashboard renomeado para Data Warehouse, gráfico novo no Transacional e os 3 dashboards novos no ar (Antifraude, Logística, Ciclo do pedido)
+
+✅ Etapa 8 conferida. Roteiro seguinte: desafios/desafios.md
+```
+
+Ela roda os mesmos gráficos do `make conferir-dashboards` e resume o
+resultado em quatro linhas. Enquanto houver algo a fazer, cada ❌ diz em qual
+seção deste roteiro está a solução (8.2, 8.4, 8.5...).
+
 ---
 
 ## 8.13 Veja tudo se mexer
@@ -1060,6 +1082,7 @@ Mais em [docs/faq.md](../docs/faq.md).
 * [ ] O dashboard **Transacional** mostra os últimos 7 dias de verdade
 * [ ] Criei **Antifraude**, **Logística** e **Ciclo do pedido**
 * [ ] `make conferir-dashboards` mostra **✅ Dashboards conferidos**
+* [ ] `make conferir e=8` termina com **✅ Etapa 8 conferida**
 * [ ] Sei dizer qual conceito de modelagem está por trás de cada conserto
 
 Você terminou a trilha guiada. As três demandas estão respondidas, do banco

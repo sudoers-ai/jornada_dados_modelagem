@@ -250,39 +250,66 @@ def cmd_sync():
 # --------------------------------------------------------------------------
 # conferir
 # --------------------------------------------------------------------------
-def cmd_conferir():
-    sessao = entrar()
-    pend, avisos, ok = [], [], 0
+def dashboards_ativos(sessao):
+    return [d for d in api("GET", "/api/dashboard", sessao=sessao) if not d.get("archived")]
 
-    dashboards = [d for d in api("GET", "/api/dashboard", sessao=sessao) if not d.get("archived")]
-    por_nome = {simples(d["name"]): d for d in dashboards}
 
-    quebrados = set()
+def fora_de_sincronia(sessao):
+    """Tabelas dos dois bancos que o Metabase ainda nao enxerga por inteiro.
 
-    # 1) todo grafico de todo dashboard roda sem erro
+    So compara (nao pede a sincronizacao). Entra na lista a tabela que o
+    Metabase nao conhece e a que ganhou coluna que ele ainda nao viu. Lista
+    vazia = `make metabase-sync` em dia.
+    """
+    ids = bancos(sessao)
+    faltam = []
+    for nome, chave in ((BANCO_OLTP, "oltp"), (BANCO_DW, "dw")):
+        real = tabelas_reais(chave)
+        visto = tabelas_no_metabase(sessao, ids[nome])
+        faltam += [t for t in sorted(real) if t not in visto or real[t] - visto[t]]
+    return faltam
+
+
+def rodar_graficos(sessao, dashboards, eco=True):
+    """Roda todo grafico de todo dashboard. Devolve (pendencias, ids quebrados, quantos rodaram)."""
+    pend, quebrados, ok = [], set(), 0
     for d in sorted(dashboards, key=lambda x: x["name"]):
         completo = api("GET", "/api/dashboard/%d" % d["id"], sessao=sessao)
         cards = [dc["card"] for dc in completo.get("dashcards", []) if dc.get("card")]
-        print()
-        print("%s%s%s  %s(%d gráficos)%s" % (N, d["name"], F, C, len(cards), F))
+        if eco:
+            print()
+            print("%s%s%s  %s(%d gráficos)%s" % (N, d["name"], F, C, len(cards), F))
         for card in cards:
             linhas, erro = rodar_card(sessao, card["id"])
             if erro:
                 quebrados.add(card["id"])
                 pend.append((d["name"], card["name"], "está quebrado: %s" % erro[:110]))
-                print("  %s❌%s %s" % (R, F, card["name"]))
+                if eco:
+                    print("  %s❌%s %s" % (R, F, card["name"]))
             else:
                 ok += 1
-                print("  %s✅%s %s %s(%d linhas)%s" % (V, F, card["name"], C, linhas, F))
+                if eco:
+                    print("  %s✅%s %s %s(%d linhas)%s" % (V, F, card["name"], C, linhas, F))
+    return pend, quebrados, ok
 
-    # 2) os graficos antigos ainda carregam o erro antigo?
+
+def conferir_estrutura(sessao, dashboards, quebrados=()):
+    """O que da para conferir SEM rodar os graficos. Devolve (pendencias, avisos).
+
+    Os graficos antigos ainda carregam o erro antigo? O nome foi corrigido? Os
+    dashboards novos existem, com graficos suficientes?
+    """
+    pend, avisos = [], []
+    por_nome = {simples(d["name"]): d for d in dashboards}
+
+    # os graficos antigos ainda carregam o erro antigo?
     for c in CONSERTOS:
         try:
             card = api("GET", "/api/card/%d" % c["id"], sessao=sessao)
         except ErroMetabase:
             continue                     # o aluno apagou ou recriou: tudo bem
         if card.get("archived") or c["id"] in quebrados:
-            continue                     # quebrado ja foi apontado acima
+            continue                     # quebrado ja foi apontado por rodar_graficos
         sql = (card.get("dataset_query", {}).get("native", {}) or {}).get("query", "") or ""
         sql_min = sql.lower()
         errado = any(t.lower() not in sql_min for t in c.get("exige", []))
@@ -293,12 +320,12 @@ def cmd_conferir():
             alvo = avisos if c.get("opcional") else pend
             alvo.append(("gráfico antigo", card["name"], c["motivo"]))
 
-    # 3) o nome com erro de digitacao
+    # o nome com erro de digitacao
     for errado, certo in RENOMEAR_DASHBOARD.items():
         if simples(errado) in por_nome:
             pend.append(("dashboard", errado, "renomeie para \"%s\"" % certo))
 
-    # 4) os dashboards novos existem, com graficos suficientes?
+    # os dashboards novos existem, com graficos suficientes?
     for esperado in DASHBOARDS_NOVOS:
         d = por_nome.get(simples(esperado["nome"]))
         if not d:
@@ -316,6 +343,18 @@ def cmd_conferir():
             nomes = {simples(dc["card"]["name"]) for dc in completo.get("dashcards", []) if dc.get("card")}
             if simples(a["nome"]) not in nomes:
                 pend.append(("dashboard", a["dashboard"], "falta o gráfico novo \"%s\"" % a["nome"]))
+    return pend, avisos
+
+
+def cmd_conferir():
+    sessao = entrar()
+    dashboards = dashboards_ativos(sessao)
+
+    # 1) todo grafico de todo dashboard roda sem erro
+    pend, quebrados, ok = rodar_graficos(sessao, dashboards)
+    # 2) antigos consertados, nome corrigido, dashboards novos no ar
+    da_estrutura, avisos = conferir_estrutura(sessao, dashboards, quebrados)
+    pend += da_estrutura
 
     print()
     if pend:

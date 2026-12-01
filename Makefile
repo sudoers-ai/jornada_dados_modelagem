@@ -5,6 +5,10 @@
 #
 # Nada aqui e obrigatorio: todo `make` corresponde a um comando `docker`
 # que esta escrito em docs/comandos.md. O Makefile so poupa digitacao.
+#
+# Dois atalhos acompanham a trilha inteira:
+#   make status          onde eu parei?  (os servicos e o resumo de cada etapa)
+#   make conferir e=N    fiz certo?      (uma etapa, item por item)
 # ==========================================================================
 .DEFAULT_GOAL := ajuda
 SHELL := /bin/bash
@@ -18,7 +22,7 @@ QUIETO    := -e PGOPTIONS=--client-min-messages=warning
 # Cria o .env na primeira vez (so para voce poder trocar uma porta ocupada).
 $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
 
-.PHONY: ajuda verificar subir status derruba limpar logs consertar diagnostico \
+.PHONY: ajuda verificar subir status conferir derruba limpar logs consertar diagnostico \
         psql-oltp psql-dw sql-oltp sql-dw conferir-oltp conferir-dw \
         historico streaming streaming-fundo streaming-parar streaming-logs \
         etl-legado etl etl-passo validar metabase-sync conferir-dashboards \
@@ -31,6 +35,9 @@ ajuda:  ## mostra esta ajuda
 	@grep -E '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
 	  | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[1m%-22s\033[0m %s\n", $$1, $$2}'
 	@echo ""
+	@echo "  Etapas do make conferir: 0 ambiente, 1 legado, 2 demandas, 3 transacional,"
+	@echo "  4 historico e streaming, 5 DW de hoje, 6 dimensional, 7 ETL novo, 8 dashboards"
+	@echo ""
 
 # ---------------------------------------------------------------- ambiente
 verificar:   ## confere Docker, portas e memoria ANTES de subir
@@ -42,11 +49,16 @@ subir:       ## sobe os bancos e o Metabase e espera ficarem prontos
 	@echo "aguardando os containers ficarem prontos (o Metabase leva 1 a 2 minutos)..."
 	@bash scripts/esperar.sh tudo
 	@echo ""
-	@echo "  Tudo no ar. Continue em modelagem/01_legado/README.md"
+	@echo "  Tudo no ar."
+	@echo "  Primeira vez? Continue em modelagem/01_legado/README.md"
+	@echo "  Voltando?     make status mostra onde voce parou"
 	@echo ""
 
-status:      ## mostra o estado dos containers
-	@$(DC) ps -a --format 'table {{.Name}}\t{{.Service}}\t{{.Status}}'
+status:      ## onde eu parei? os servicos e o que ja foi feito em cada etapa
+	@bash scripts/status.sh
+
+conferir:    ## fiz certo? confere UMA etapa, item por item (make conferir e=3)
+	@bash scripts/conferir.sh $(e)
 
 derruba:     ## para os containers (MANTEM os dados)
 	$(DC) --profile streaming --profile ferramentas down

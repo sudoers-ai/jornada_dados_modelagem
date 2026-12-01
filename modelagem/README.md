@@ -59,3 +59,8 @@ python3 tests/conferir_docs.py       # roteiros x gabaritos x links
 make limpar
 python3 tests/seguir_trilha.py       # executa a trilha inteira, como está escrita
 ```
+
+O `seguir_trilha.py` também roda o `make conferir e=N` do fim de cada
+roteiro. Se uma etapa passar a deixar outro rastro no ambiente (uma tabela a
+mais, um passo novo no ETL), ajuste a conferência dela em `tests/trilha.py`,
+que é quem responde ao `make status` e ao `make conferir`.

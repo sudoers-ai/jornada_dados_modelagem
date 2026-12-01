@@ -393,6 +393,45 @@ consertar — na etapa 8.
 
 ---
 
+## ✔️ Confira a etapa 4
+
+No terminal, na pasta do repositório:
+
+<!-- rodar: shell -->
+```bash
+make conferir e=4
+```
+
+```
+Conferindo a etapa 4 - Histórico e streaming (data_simulator/README.md)
+
+  ✅ histórico carregado: 5002 pedidos no transacional
+  ✅ dados coerentes: as 24 conferências do transacional no make validar passaram (contagens do gerador e integridade entre as tabelas)
+  ✅ streaming rodou: 2 pedidos novos além do histórico
+
+✅ Etapa 4 conferida. Roteiro seguinte: modelagem/04_dw_legado/README.md
+```
+
+O que cada linha quer dizer:
+
+* **histórico carregado** — o `make historico` gravou os 5000 pedidos (os que
+  passam disso vieram do streaming);
+* **dados coerentes** — as conferências do `make validar` para o transacional
+  passaram: as contagens são as do gerador e as tabelas novas estão ligadas às
+  antigas;
+* **streaming rodou** — há pedidos além do histórico. Se você ainda não rodou
+  o `make streaming ciclos=5`, esta linha vem como ⚠️: é um lembrete, não um
+  erro. Volte à seção 4.3 e rode.
+
+(O número de pedidos novos depende do sorteio do streaming: o seu pode ser
+outro.)
+
+Saiu algum ❌? Ele diz, entre parênteses, qual trecho deste roteiro resolve.
+Corrija e rode o comando de novo: ele só **lê** o ambiente, então pode ser
+repetido quantas vezes você quiser.
+
+---
+
 ## Para saber mais sobre os scripts
 
 **De onde vêm os dados?** De um gerador determinístico em
@@ -437,6 +476,7 @@ Mais em [docs/faq.md](../docs/faq.md).
 * [ ] `make streaming ciclos=5` terminou com **✅ Streaming concluído**
 * [ ] Vi o pedido 1 por inteiro e os seis anéis de fraude
 * [ ] Abri o dashboard **Transacional** e anotei os dois números
+* [ ] `make conferir e=4` termina com **✅ Etapa 4 conferida**
 
 O transacional está pronto e cheio. Agora vamos olhar para o outro lado.
 

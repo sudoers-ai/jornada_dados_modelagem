@@ -18,7 +18,7 @@ raiz** do repositório.
 |---|---|
 | `make verificar` | `bash scripts/verificar.sh` |
 | `make subir` | `docker compose up -d --build` e `docker compose build ferramentas` |
-| `make status` | `docker compose ps -a` |
+| `make status` | `bash scripts/status.sh` (o estado dos containers vem de `docker inspect`; para a lista crua: `docker compose ps -a`) |
 | `make derruba` | `docker compose --profile streaming --profile ferramentas down` |
 | `make limpar` | `docker compose --profile streaming --profile ferramentas down -v` |
 | `make logs s=metabase` | `docker compose logs -f metabase` |
@@ -52,11 +52,19 @@ Dentro do `psql`:
 
 | `make` | Comando equivalente |
 |---|---|
+| `make status` | `bash scripts/status.sh`, que chama `docker compose run --rm ferramentas python tests/trilha.py status` |
+| `make conferir e=3` | `bash scripts/conferir.sh 3`, que chama `docker compose run --rm ferramentas python tests/trilha.py conferir 3` |
 | `make conferir-oltp` | `docker compose run --rm ferramentas python data_simulator/verificador.py oltp` |
 | `make conferir-dw` | `docker compose run --rm ferramentas python data_simulator/verificador.py dw` |
 | `make validar` | `docker compose run --rm ferramentas python tests/validar.py` |
 | `make conferir-dashboards` | `docker compose run --rm ferramentas python dashboard/metabase.py conferir` |
 | `make metabase-sync` | `docker compose run --rm ferramentas python dashboard/metabase.py sync` |
+
+> `make status` e `make conferir e=N` (N de 0 a 8) só **leem** o ambiente.
+> Eles reaproveitam as conferências das linhas de baixo: o `conferir e=3` e o
+> `e=6` usam o `verificador.py`; o `e=4` e o `e=7`, o `validar.py`; o `e=8`,
+> o `metabase.py`. O passo a passo está no
+> [README](../README.md#-onde-eu-parei-fiz-certo).
 
 ## Geração de dados
 
