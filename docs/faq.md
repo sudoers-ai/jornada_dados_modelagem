@@ -99,9 +99,10 @@ minutos, a causa quase sempre é memória. Feche outros programas e rode
 ### Quero recomeçar do zero
 
 ```bash
-make limpar
-make subir
+make limpar && make subir
 ```
+
+O `make limpar` mostra o que vai apagar e pede que você digite `APAGAR`.
 
 ---
 

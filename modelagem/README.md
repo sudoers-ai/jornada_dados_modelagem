@@ -56,7 +56,7 @@ E confira se os roteiros e os gabaritos continuam dizendo a mesma coisa:
 
 ```bash
 python3 tests/conferir_docs.py       # roteiros x gabaritos x links
-make limpar
+make limpar SIM=1
 python3 tests/seguir_trilha.py       # executa a trilha inteira, como está escrita
 ```
 
