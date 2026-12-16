@@ -5,3 +5,7 @@ __pycache__/
 saida/
 *.log
 .DS_Store
+
+# chamados do dia a dia: o estado e os arquivos do aluno
+.cenarios/
+chamados/

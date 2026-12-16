@@ -1,0 +1,13 @@
+-- ==========================================================================
+-- Chamado j3: o pedido com status "banana" (Atendimento)
+--
+-- Escreva AQUI os comandos e rode:
+--     make sql-oltp f=chamados/j3.sql
+-- Depois confira:
+--     make conferir c=j3
+--
+-- 1) corrija o pedido com status "banana" (o certo e "pago");
+-- 2) faca o banco recusar um status que nao existe. Os que existem:
+--    criado, pago, separado, enviado, entregue, cancelado, devolvido.
+-- ==========================================================================
+
