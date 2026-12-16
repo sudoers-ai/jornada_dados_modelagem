@@ -23,7 +23,7 @@ QUIETO    := -e PGOPTIONS=--client-min-messages=warning
 $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
 
 .PHONY: ajuda verificar subir status conferir derruba limpar logs consertar diagnostico \
-        psql-oltp psql-dw sql-oltp sql-dw conferir-oltp conferir-dw \
+        psql-oltp psql-dw sql-oltp sql-dw conferir-oltp conferir-dw cenario dica cenarios testar-cenarios \
         historico streaming streaming-fundo streaming-parar streaming-logs \
         etl-legado etl etl-passo validar metabase-sync conferir-dashboards \
         gabarito-oltp gabarito-dw gabarito-dashboards reset-oltp reset-dw
@@ -57,8 +57,8 @@ subir:       ## sobe os bancos e o Metabase e espera ficarem prontos
 status:      ## onde eu parei? os servicos e o que ja foi feito em cada etapa
 	@bash scripts/status.sh
 
-conferir:    ## fiz certo? confere UMA etapa, item por item (make conferir e=3)
-	@bash scripts/conferir.sh $(e)
+conferir:    ## fiz certo? uma etapa (make conferir e=3) ou um chamado (make conferir c=j1)
+	@if [ -n "$(c)" ]; then bash scripts/cenario.sh conferir "$(c)"; else bash scripts/conferir.sh $(e); fi
 
 derruba:     ## para os containers (MANTEM os dados)
 	$(DC) --profile streaming --profile ferramentas down
@@ -187,3 +187,18 @@ reset-dw:    ## volta o DIMENSIONAL ao legado (APAGA os dados dele)
 	@docker exec -i $(QUIETO) modelagem_dw $(PSQL_DW) -q -c "DROP SCHEMA IF EXISTS stg CASCADE; DROP SCHEMA IF EXISTS oltp CASCADE; DROP SCHEMA public CASCADE; CREATE SCHEMA public;"
 	@docker exec -i $(QUIETO) modelagem_dw $(PSQL_DW) -q -f /repo/modelagem/ddl/legado/03_dw_schema.sql
 	@echo "✅ dimensional de volta ao legado (vazio)."
+
+# ---------------------------------------------------------- chamados do dia a dia
+cenario:     ## abre um chamado do dia a dia (make cenario c=j1); c=0 desfaz os abertos
+	@test -n "$(c)" || (echo "uso: make cenario c=j1   (c=0 desfaz os abertos; a lista: make cenarios)" && exit 1)
+	@bash scripts/cenario.sh abrir "$(c)"
+
+dica:        ## a proxima dica de um chamado (make dica c=j1)
+	@test -n "$(c)" || (echo "uso: make dica c=j1" && exit 1)
+	@bash scripts/cenario.sh dica "$(c)"
+
+cenarios:    ## os chamados do dia a dia: abertos, resolvidos e as dicas vistas
+	@bash scripts/cenario.sh listar
+
+testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA testa tambem as solucoes
+	@bash scripts/testar_cenarios.sh $(s)
