@@ -428,8 +428,9 @@ O que cada conferência olha:
 Depois da trilha, vem o trabalho de verdade: alguém da empresa abre um chamado, e o
 problema aparece **no seu ambiente**. São 9 chamados em três níveis: 🟢 Júnior
 (`j1` a `j3`), 🟡 Pleno (`p1` a `p3`) e 🔴 Sênior (`s1` a `s3`). Por enquanto,
-estão prontos os do Júnior, que pedem a etapa 3 feita (o transacional evoluído e o
-`make historico`).
+estão prontos os do Júnior e os do Pleno. Os do Júnior pedem a etapa 3 feita (o
+transacional evoluído e o `make historico`); os do Pleno, a trilha até a etapa 7 (o DW
+novo, carregado pelo `make etl`).
 
 | Comando | O que faz |
 |---|---|
@@ -440,8 +441,13 @@ estão prontos os do Júnior, que pedem a etapa 3 feita (o transacional evoluíd
 | `make cenario c=0` | desfaz os chamados abertos (os seus arquivos ficam) |
 
 Cada chamado traz o arquivo `chamados/j1.sql`: você corrige e roda com
-`make sql-oltp f=chamados/j1.sql`. O problema está sempre na consulta ou numa regra
-que falta: mexer nos dados não resolve, e o `make conferir` percebe.
+`make sql-oltp f=chamados/j1.sql`. No Júnior, o problema está sempre na consulta ou numa
+regra que falta: mexer nos dados não resolve, e o `make conferir` percebe.
+
+No Pleno (cerca de 2 h cada), a causa fica escondida: o chamado conta o sintoma, e você
+investiga nos dois bancos (`make psql-oltp` e `make psql-dw`) até achar. O conserto
+pode pedir o arquivo do chamado, um índice, uma tabela nova no DW ou um reparo nos dados,
+sempre sem estragar o resto: o `make conferir` confere também o que estava certo.
 
 > Quem é da Liga Sudoers (Os escolhidos) abre os chamados pela **Jornada**, na tela
 > **Meu trabalho**. Lá o chamado tem relógio, cada dica mostra o preço antes de abrir e

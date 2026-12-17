@@ -5,9 +5,14 @@
 #   make testar-cenarios            abre, reprova, pede as 3 dicas e desfaz cada chamado
 #   make testar-cenarios s=PASTA    e tambem roda PASTA/<c>.sh (a solucao) e confere que passa
 #
+# Com s=PASTA, cada PASTA/<c>.errada*.sh (uma solucao errada ou pela metade) roda
+# antes da certa e precisa ser RECUSADA; depois de cada uma, o chamado e aberto
+# de novo (e roda PASTA/<c>.limpar.sh, se existir).
+#
 # As solucoes NAO ficam neste repositorio, que e publico. O estado do aluno
-# (.cenarios/ e chamados/) e guardado antes e devolvido no fim. Os chamados
-# pedem a etapa 3 feita (o transacional evoluido e o make historico).
+# (.cenarios/ e chamados/) e guardado antes e devolvido no fim. Os do Junior
+# pedem a etapa 3 feita (o transacional evoluido e o make historico); os do
+# Pleno, a etapa 7 (o DW novo, carregado pelo make etl).
 # ==========================================================================
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -33,6 +38,15 @@ for c in j1 j2 j3 p1 p2 p3 s1 s2 s3; do
   for n in 1 2 3; do bash scripts/cenario.sh dica "$c" >/dev/null || fal "$c: make dica falhou na dica $n"; done
   if [ -n "$S" ]; then
     if [ ! -f "$S/$c.sh" ]; then fal "$c: sem solução em $S/$c.sh"; continue; fi
+    for e in "$S/$c".errada*.sh; do
+      [ -f "$e" ] || continue
+      n=$(basename "$e" .sh)
+      ( . "$e" )
+      if saida=$(bash scripts/cenario.sh conferir "$c" 2>&1); then fal "$c: a conferência aprovou a solução errada $n"
+      else echo "  ✅ $c recusa $n: $(echo "$saida" | ultima)"; fi
+      [ -f "$S/$c.limpar.sh" ] && ( . "$S/$c.limpar.sh" )
+      if ! saida=$(bash scripts/cenario.sh abrir "$c" 2>&1); then fal "$c: não reabriu depois de $n: $(echo "$saida" | ultima)"; continue 2; fi
+    done
     ( . "$S/$c.sh" )
     if saida=$(bash scripts/cenario.sh conferir "$c" 2>&1); then echo "  ✅ $c aprova a solução"
     else fal "$c: a solução não passou: $(echo "$saida" | ultima)"; fi

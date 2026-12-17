@@ -51,6 +51,27 @@ PG_QUIETO="PGOPTIONS=--client-min-messages=warning"
 oltp()     { docker exec -i -e "$PG_QUIETO" modelagem_oltp psql -X -q -At -v ON_ERROR_STOP=1 -U sudoers -d liga_sudoers -c "$1" 2>/dev/null; }
 sql_oltp() { docker exec -i -e "$PG_QUIETO" modelagem_oltp psql -X -q -v ON_ERROR_STOP=1 -U sudoers -d liga_sudoers < "$1"; }
 historico_carregado() { [ "$(oltp "SELECT count(*) > 0 FROM public.pedidos")" = t ]; }
+# o mesmo no DIMENSIONAL (DW)
+dw()     { docker exec -i -e "$PG_QUIETO" modelagem_dw psql -X -q -At -v ON_ERROR_STOP=1 -U sudoers -d liga_sudoers_dw -c "$1" 2>/dev/null; }
+sql_dw() { docker exec -i -e "$PG_QUIETO" modelagem_dw psql -X -q -v ON_ERROR_STOP=1 -U sudoers -d liga_sudoers_dw < "$1"; }
+# varios comandos numa sessao so, lidos da entrada (para testar algo dentro de uma
+# transacao desfeita): devolve o resultado de cada SELECT, uma linha por resultado
+oltp_sessao() { docker exec -i -e "$PG_QUIETO" modelagem_oltp psql -X -q -At -v ON_ERROR_STOP=1 -U sudoers -d liga_sudoers 2>/dev/null; }
+dw_sessao()   { docker exec -i -e "$PG_QUIETO" modelagem_dw psql -X -q -At -v ON_ERROR_STOP=1 -U sudoers -d liga_sudoers_dw 2>/dev/null; }
+# a etapa 7 feita: o DW novo, carregado pelo ETL (a staging existe e a fato tem linhas)
+dw_carregado() {
+  [ "$(dw "SELECT to_regclass('stg.pedidos') IS NOT NULL AND EXISTS (SELECT 1 FROM public.fato_pedidos)
+              AND EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = 'public'
+                          AND table_name = 'dim_pessoas' AND column_name = 'dt_inicio')")" = t ]
+}
+# a carga do DW, os mesmos passos do make etl (sem a conferencia do modelo, e em silencio)
+carga_dw() {
+  local f
+  for f in etl/sql/*.sql; do
+    docker exec -i -e "$PG_QUIETO" modelagem_dw psql -X -q -v ON_ERROR_STOP=1 -U sudoers -d liga_sudoers_dw \
+      -f "/repo/$f" >/dev/null 2>&1 || return 1
+  done
+}
 
 # -------------------------------------------------------------- comandos
 abrir() {
