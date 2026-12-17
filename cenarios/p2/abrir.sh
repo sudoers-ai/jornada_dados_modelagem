@@ -13,7 +13,7 @@ ids=$(oltp "INSERT INTO public.pagamentos (id_pedido, forma, parcelas, valor, st
               AND g.created_at >= now() - interval '90 days' AND g.dt_pagamento IS NOT NULL
               AND NOT EXISTS (SELECT 1 FROM public.pagamentos o WHERE o.id_pedido = g.id_pedido AND o.id <> g.id)
             RETURNING id" | tr '\n' ' ')
-[ -n "${ids// /}" ] || recusa "Não achei cartão recusado nos últimos 90 dias no seu transacional (o histórico é do make historico)."
+[ -n "${ids// /}" ] || recusa "Não achei cartão recusado nos últimos 90 dias no seu transacional. Deixe o streaming rodar um pouco (make streaming-fundo) e abra de novo."
 echo "$ids" > "$ESTADO/p2.ids"
 echo -e "  ${C}Atualizando o DW com o mesmo ETL do make etl (leva alguns segundos)...${F}"
 carga_dw || recusa "O ETL não rodou até o fim. Rode make etl, veja o erro e abra o chamado de novo."
