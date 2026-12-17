@@ -14,9 +14,13 @@ Para quem mantém o repositório. O aluno usa só os comandos do README.
 | `desfazer.sh` | desfaz o que o `abrir.sh` fez (o `make cenario c=0` usa) |
 | `conferir.sh` | chama `passou "…"` e `falhou "…"` para cada coisa que precisa estar certa |
 | `consulta.sql` | a consulta com defeito (ou o modelo do arquivo): o `make cenario` copia para `chamados/<c>.sql` |
+| outros `.sql` | o que o `abrir.sh` roda para montar o problema (no Pleno: os dados, o relatório, o rastreio) |
 
 Os três `.sh` rodam dentro do motor, `scripts/cenario.sh` (bash puro, como o do `jornada_dados`),
-com as funções `precisa_no_ar`, `oltp`, `sql_oltp` e `historico_carregado`. O estado do aluno fica em
+com as funções `precisa_no_ar`, `oltp`, `sql_oltp`, `historico_carregado`, e as do DW: `dw`, `sql_dw`,
+`dw_carregado` (a etapa 7 feita) e `carga_dw` (os passos do `make etl`, em silêncio). `oltp_sessao` e
+`dw_sessao` leem vários comandos da entrada, numa sessão só, para testar algo dentro de uma
+transação desfeita. O estado do aluno fica em
 `.cenarios/` e `chamados/`, os dois fora do git. As views ficam no schema `chamados`, que o
 `make conferir-oltp` não olha.
 
@@ -41,6 +45,23 @@ com as funções `precisa_no_ar`, `oltp`, `sql_oltp` e `historico_carregado`. O 
 A regra que o aluno cria no `j3` fica no banco depois do `make cenario c=0`: é trabalho dele. Para
 abrir o `j3` de novo, é preciso apagá-la (o `abrir.sh` explica como).
 
+## Os três do Pleno
+
+Pedem a etapa 7 feita (o DW novo, carregado pelo `make etl`; o `p3` só usa o transacional). A causa
+fica escondida, às vezes nos dois bancos, e a conferência olha também o que estava certo.
+
+| | O defeito | O que o `abrir.sh` cria |
+|---|---|---|
+| `p1` | a rotina de mudança de endereço reescreve o endereço antigo, e o DW, sem versão nova, foi "corrigido" na mão | a rotina `chamados.mudar_endereco`, a cliente Lívia (8 pedidos, antes e depois de mudar de Campinas para Recife), duas cargas do DW e a view `chamados.vendas_por_cidade` |
+| `p2` | a view lê a `fato_pedidos` (uma linha por item, só o último pagamento) e conta pedido cancelado como recusa; o DW não tem o grão da tentativa | mais duas tentativas, também recusadas, para cada cartão recusado nos últimos 90 dias, uma carga do DW e a view `chamados.recusa_por_forma` |
+| `p3` | a busca do último evento converte `id_pedido` (varchar) para inteiro, e nenhum índice serve | a tabela `chamados.rastreamento` (cerca de 2 milhões de linhas, 180 MB) e as views do painel da logística |
+
+* O `p1` roda os passos do ETL ao abrir e ao desfazer (alguns segundos). A conferência recusa um DW
+  refeito do zero: o histórico da Lívia se perderia, e é isso que o chamado pede para salvar.
+* A tabela `fato_pagamentos` que o aluno cria no `p2` fica no DW depois do `make cenario c=0`: é
+  trabalho dele (o `make metabase-sync` a mostra no Metabase).
+* O `p3` pede pedidos `enviado` no transacional (o `make streaming-fundo` cria mais, se faltar).
+
 ## Testar
 
 ```bash
@@ -48,5 +69,7 @@ make testar-cenarios            # abre, reprova, pede as 3 dicas e desfaz cada c
 make testar-cenarios s=PASTA    # e roda PASTA/<c>.sh (a solução) e confere que passa
 ```
 
-Se existir `PASTA/<c>.limpar.sh`, ele roda depois da solução (no `j3`, apaga a regra). O teste guarda e
+Com `s=PASTA`, cada `PASTA/<c>.errada*.sh` (uma solução errada ou pela metade) roda antes da certa e
+precisa ser **recusada**; depois de cada uma, o chamado é aberto de novo. Se existir
+`PASTA/<c>.limpar.sh`, ele roda depois de cada solução (no `j3`, apaga a regra). O teste guarda e
 devolve o estado do aluno.
