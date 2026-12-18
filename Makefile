@@ -243,13 +243,13 @@ testar-docs: ## (manutencao) sentinela da familia + coerencia da documentacao (s
 	@python3 checar_familia.py
 	@python3 tests/conferir_docs.py
 
-testar-sem-solucao: ## (prova publica) etapas reprovam sem nada feito + chamados sem solucao + docs
+testar-sem-solucao: subir ## (prova publica) etapas reprovam sem nada feito + chamados sem solucao + docs
 	@bash scripts/esperar.sh tudo
 	@python3 tests/seguir_trilha.py --so-reprova
 	@bash scripts/testar_cenarios.sh
 	@$(MAKE) --no-print-directory testar-docs
 
-testar-com-solucao: ## (prova privada) a trilha inteira passa e as solucoes aprovam (SOLUCOES=<pasta>)
+testar-com-solucao: subir ## (prova privada) a trilha inteira passa e as solucoes aprovam (SOLUCOES=<pasta>)
 	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=<pasta das solucoes>" && exit 1)
 	@bash scripts/esperar.sh tudo
 	@python3 tests/seguir_trilha.py
