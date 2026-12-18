@@ -235,7 +235,9 @@ atualizar:   ## troca para a versao nova do liga.versao (recusa com chamado aber
 # -------------------------------------------------------- provas (publico/privado)
 # Contrato comum da familia 2027.1 (ver comum/README.md):
 #   testar-sem-solucao  = as etapas que contam reprovam sem nada feito +
-#                         os chamados reprovam sem solucao + testar-docs.
+#                         a trilha de referencia aplicada (o gabarito PUBLICO das
+#                         etapas, que os chamados exigem so para abrir) e sobre
+#                         ela os chamados reprovam sem solucao + testar-docs.
 #   testar-com-solucao  = a trilha inteira passa + as solucoes privadas aprovam
 #                         (e as erradas reprovam). So o repositorio privado usa.
 # Nenhum dos dois imprime solucao, gabarito ou saida de consulta.
@@ -246,6 +248,7 @@ testar-docs: ## (manutencao) sentinela da familia + coerencia da documentacao (s
 testar-sem-solucao: subir ## (prova publica) etapas reprovam sem nada feito + chamados sem solucao + docs
 	@bash scripts/esperar.sh tudo
 	@python3 tests/seguir_trilha.py --so-reprova
+	@python3 tests/seguir_trilha.py
 	@bash scripts/testar_cenarios.sh
 	@$(MAKE) --no-print-directory testar-docs
 
