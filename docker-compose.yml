@@ -108,7 +108,7 @@ services:
       POSTGRES_PASSWORD: metabase
       POSTGRES_DB: metabase
     volumes:
-      - metabase_db_data:/var/lib/postgresql/data
+      - metabase_db_data_pg16:/var/lib/postgresql/data
       - ./dashboard/metabase_db/01_metabase_backup.sql:/docker-entrypoint-initdb.d/01_metabase_backup.sql:ro
       - ./dashboard/metabase_db/02_ajustes_modelagem.sql:/docker-entrypoint-initdb.d/02_ajustes_modelagem.sql:ro
     healthcheck:
@@ -168,5 +168,7 @@ networks:
 volumes:
   pgdata_oltp:
   pgdata_dw:
-  metabase_db_data:
+  # _pg16: nome novo de proposito. O volume antigo (Postgres 14) nao sobe com o
+  # Postgres 16; com o nome novo, quem ja tinha o curso ganha um Metabase novo.
+  metabase_db_data_pg16:
   momento:

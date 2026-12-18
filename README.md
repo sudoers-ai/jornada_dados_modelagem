@@ -233,6 +233,12 @@ máquina). O comando espera por ele.
 > ferramentas. Enquanto você estiver no meio de um desafio, nada muda. Quando
 > quiser atualizar, feche os desafios abertos e rode `make atualizar`.
 
+> **Já tinha este curso de antes?** O banco interno do Metabase passou do
+> PostgreSQL 14 para o 16, e o volume antigo não abre nele. Por isso o ambiente
+> sobe com um Metabase novo, com os dashboards do curso, e os dashboards que você
+> criou antes não são reaproveitados. O volume antigo fica sem uso até você rodar
+> `make limpar`, que apaga os dois. O transacional e o dimensional continuam os mesmos.
+
 ### 5. Confira que subiu
 
 <!-- rodar: shell -->
