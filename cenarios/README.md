@@ -62,6 +62,25 @@ fica escondida, às vezes nos dois bancos, e a conferência olha também o que e
   trabalho dele (o `make metabase-sync` a mostra no Metabase).
 * O `p3` pede pedidos `enviado` no transacional (o `make streaming-fundo` cria mais, se faltar).
 
+## Os três do Sênior
+
+Pedem a etapa 7 feita (o DW novo, carregado pelo `make etl`). Cada um mistura investigação com uma
+decisão de projeto, e a conferência testa também o próximo caso, com um teste que ela mesma desfaz.
+
+| | O defeito | O que o `abrir.sh` cria | O que a conferência testa |
+|---|---|---|---|
+| `s1` | um item com quantidade zero divide por zero no passo 09, e o `MERGE` inteiro cai | um pedido do parceiro com esse item (`pedido_ruim.sql`) e a carga da noite, que para no passo 09 | cria outro pedido igual, roda os passos do ETL duas vezes e exige a carga até o fim, os dois itens em `chamados.quarentena` (uma vez cada, com motivo) e os bons todos na `fato_pedidos` |
+| `s2` | a `dim_transportadora` é tipo 1: o reajuste reescreve o passado do relatório | a view `chamados.custo_frete_mensal` (carga em `chamados/s2.sql`), o reajuste de 25% da Barato Fretes no transacional e os passos 00, 01 e 05 do ETL | o previsto de cada mês com o custo da saída; numa transação desfeita, um reajuste de outra transportadora e dois caminhões que saem amanhã; o contrato do DW sem mudança |
+| `s3` | a réplica de pedidos é apagada e copiada inteira a cada carga | a tabela `chamados.pedidos` no DW, carregada pelo `chamados/s3.sql` | roda a carga quatro vezes: a segunda, seguida, não traz nada pela ponte (medido com o `auto_explain`) nem grava nada (o `xmin` das linhas); um pedido novo e uma mudança de situação chegam; a réplica fica igual ao transacional |
+
+* O `s1` se resolve nos arquivos de `etl/sql/`, que são do repositório: o passo que o aluno mudou fica
+  depois do `make cenario c=0` (é trabalho dele), e o `git checkout` dele devolve o problema. O
+  `desfazer.sh` apaga o pedido do parceiro e roda a carga de novo.
+* A tabela de vigência do `s2` e as tabelas de controle do `s3` ficam no DW depois do `make cenario c=0`.
+  O `desfazer.sh` do `s2` desfaz o reajuste e roda os passos 00, 01 e 05; o do `s3` apaga a réplica.
+* A conferência do `s2` roda o `chamados/s2.sql` dentro de uma transação desfeita: por isso ele não pode
+  ter `BEGIN` nem `COMMIT` (o chamado avisa).
+
 ## Testar
 
 ```bash

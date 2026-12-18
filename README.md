@@ -427,10 +427,9 @@ O que cada conferência olha:
 
 Depois da trilha, vem o trabalho de verdade: alguém da empresa abre um chamado, e o
 problema aparece **no seu ambiente**. São 9 chamados em três níveis: 🟢 Júnior
-(`j1` a `j3`), 🟡 Pleno (`p1` a `p3`) e 🔴 Sênior (`s1` a `s3`). Por enquanto,
-estão prontos os do Júnior e os do Pleno. Os do Júnior pedem a etapa 3 feita (o
-transacional evoluído e o `make historico`); os do Pleno, a trilha até a etapa 7 (o DW
-novo, carregado pelo `make etl`).
+(`j1` a `j3`), 🟡 Pleno (`p1` a `p3`) e 🔴 Sênior (`s1` a `s3`). Os do
+Júnior pedem a etapa 3 feita (o transacional evoluído e o `make historico`); os do Pleno e
+os do Sênior, a trilha até a etapa 7 (o DW novo, carregado pelo `make etl`).
 
 | Comando | O que faz |
 |---|---|
@@ -448,6 +447,11 @@ No Pleno (cerca de 2 h cada), a causa fica escondida: o chamado conta o sintoma,
 investiga nos dois bancos (`make psql-oltp` e `make psql-dw`) até achar. O conserto
 pode pedir o arquivo do chamado, um índice, uma tabela nova no DW ou um reparo nos dados,
 sempre sem estragar o resto: o `make conferir` confere também o que estava certo.
+
+No Sênior (cerca de 3 h cada), o chamado mistura investigação com uma decisão de projeto:
+o conserto pode estar no ETL (`etl/sql/`) ou numa carga do chamado (`chamados/s2.sql`, no DW,
+com `make sql-dw f=...`), e o modelo do DW continua o do contrato. A conferência testa também
+o próximo caso (um registro ruim novo, um reajuste novo, um pedido novo), e desfaz o teste no fim.
 
 > Quem é da Liga Sudoers (Os escolhidos) abre os chamados pela **Jornada**, na tela
 > **Meu trabalho**. Lá o chamado tem relógio, cada dica mostra o preço antes de abrir e

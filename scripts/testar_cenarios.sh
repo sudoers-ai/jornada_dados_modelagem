@@ -12,7 +12,7 @@
 # As solucoes NAO ficam neste repositorio, que e publico. O estado do aluno
 # (.cenarios/ e chamados/) e guardado antes e devolvido no fim. Os do Junior
 # pedem a etapa 3 feita (o transacional evoluido e o make historico); os do
-# Pleno, a etapa 7 (o DW novo, carregado pelo make etl).
+# Pleno e os do Senior, a etapa 7 (o DW novo, carregado pelo make etl).
 # ==========================================================================
 set -uo pipefail
 cd "$(dirname "$0")/.."
