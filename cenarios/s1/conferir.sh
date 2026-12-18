@@ -30,7 +30,7 @@ else
     falhou "não achei a quarentena: a tabela chamados.quarentena do DW, com as colunas id_pedido, id_produto e motivo"
   else
     passou "o ETL foi até o fim, duas vezes, com os pedidos ruins na origem"
-    r=$(dw "WITH ruins AS (SELECT id_pedido, id_produto FROM stg.itens_pedidos WHERE id_pedido IN ($id, ${teste:-0})),
+    r=$(dw "WITH ruins AS (SELECT id_pedido, id_produto FROM oltp.itens_pedidos WHERE id_pedido IN ($id, ${teste:-0})),
                  q AS (SELECT id_pedido::bigint AS id_pedido, id_produto::bigint AS id_produto,
                               coalesce(trim(motivo::text), '') AS motivo FROM chamados.quarentena),
                  bons AS (SELECT i.* FROM stg.itens_pedidos i
@@ -56,7 +56,7 @@ else
       falhou "não consegui ler a quarentena e a fato_pedidos"
     else
       ruins=$1; na_q=$2; repetidos=$3; na_fato=$4; bons_na_q=$5; fora=$6; errados=$7; bons=$8
-      if [ "$ruins" != 2 ]; then falhou "não achei os 2 itens ruins na staging: rode make etl"
+      if [ "$ruins" != 2 ]; then falhou "não achei os 2 itens ruins no transacional"
       elif [ "$na_q" = 2 ]; then passou "o item do parceiro e o de teste estão na quarentena, com o motivo"
       else falhou "$((2 - na_q)) dos 2 itens ruins (o do parceiro e o de teste) não estão na quarentena com o motivo preenchido"; fi
       [ "$repetidos" = 0 ] && passou "rodar o ETL de novo não repete a linha na quarentena" \

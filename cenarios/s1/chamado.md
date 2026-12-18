@@ -20,5 +20,9 @@
 4. Rode `make etl` até o fim e confira: `make conferir c=s1`
 
 A conferência cria um pedido ruim de teste, roda o ETL duas vezes (leva um pouco mais) e apaga
-o pedido de teste no fim. Enquanto o item ruim estiver na quarentena, o `make validar` aponta a
-diferença de um item na `fato_pedidos`: é ele, e ela some com o `make cenario c=0`.
+o pedido de teste no fim. Enquanto o item ruim estiver na quarentena, o `make validar` e o
+`make conferir e=7` apontam a diferença de um item na `fato_pedidos`, na contagem e no
+faturamento: é ele, e a diferença some com o `make cenario c=0`.
+
+O passo do ETL que você mudar é uma mudança local: para atualizar o repositório depois, use
+`git stash && git pull && git stash pop`.
