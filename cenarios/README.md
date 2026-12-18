@@ -91,4 +91,5 @@ make testar-cenarios s=PASTA    # e roda PASTA/<c>.sh (a solução) e confere qu
 Com `s=PASTA`, cada `PASTA/<c>.errada*.sh` (uma solução errada ou pela metade) roda antes da certa e
 precisa ser **recusada**; depois de cada uma, o chamado é aberto de novo. Se existir
 `PASTA/<c>.limpar.sh`, ele roda depois de cada solução (no `j3`, apaga a regra). O teste guarda e
-devolve o estado do aluno.
+devolve o estado do aluno, mas esvazia `chamados/` e `.cenarios/` enquanto roda; por isso só roda
+com `SIM=1` (no GitHub, o `CI=true` já basta). Uma pasta `s=PASTA` que não existe para o teste com erro.

@@ -10,14 +10,18 @@
 # de novo (e roda PASTA/<c>.limpar.sh, se existir).
 #
 # As solucoes NAO ficam neste repositorio, que e publico. O estado do aluno
-# (.cenarios/ e chamados/) e guardado antes e devolvido no fim. Os do Junior
+# (.cenarios/ e chamados/) e guardado antes e devolvido no fim. Como mexe no que e do
+# aluno, so roda com CI=true ou SIM=1 (scripts/guarda_prova.sh). Os do Junior
 # pedem a etapa 3 feita (o transacional evoluido e o make historico); os do
 # Pleno e os do Senior, a etapa 7 (o DW novo, carregado pelo make etl).
 # ==========================================================================
 set -uo pipefail
 cd "$(dirname "$0")/.."
 S="${1:-}"
-[ -z "$S" ] || S=$(cd "$S" && pwd)
+if [ -n "$S" ]; then   # pasta de solucoes que nao existe: para aqui, nao diz "testados"
+  S=$(cd "$S" 2>/dev/null && pwd) || { echo "  ❌ A pasta de soluções não existe: $1"; exit 1; }
+fi
+bash scripts/guarda_prova.sh || exit 1   # abaixo ele esvazia .cenarios/ e chamados/: so com CI=true ou SIM=1
 guarda=$(mktemp -d)
 for x in .cenarios chamados; do [ -e "$x" ] && cp -a "$x" "$guarda/"; done
 falhas=0

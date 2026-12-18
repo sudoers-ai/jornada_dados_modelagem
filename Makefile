@@ -26,6 +26,11 @@ LIGA_VOLUME_BANCO  := pgdata_oltp
 LIGA_DB_USER       := sudoers
 LIGA_DB_NAME       := liga_sudoers
 LIGA_CMD_MOMENTO    = $(DC) --progress quiet run --rm -T ferramentas sh -lc 'ls /momento 2>/dev/null | head -1'
+# Aqui o momento nao vem de uma tabela do banco: vem da pasta /momento da caixa de
+# ferramentas. Nao existe "base de antes do momento"; se a leitura veio vazia, o
+# problema e Docker fechado ou imagem ausente. Por isso este comando sempre falha, e o
+# conferir-momento diz "Ele esta no ar? (make subir)". Acompanha o LIGA_CMD_MOMENTO.
+LIGA_CMD_BANCO_RESPONDE := false
 include liga.mk
 
 FERR  := $(DC) --progress quiet run --rm ferramentas
@@ -42,7 +47,7 @@ $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
         historico streaming streaming-fundo streaming-parar streaming-logs \
         etl-legado etl etl-passo validar metabase-sync conferir-dashboards \
         gabarito-oltp gabarito-dw gabarito-dashboards reset-oltp reset-dw \
-        testar-docs testar-sem-solucao testar-com-solucao atualizar
+        testar-docs testar-sem-solucao testar-com-solucao atualizar guarda-prova solucoes-existem
 
 ajuda:  ## mostra esta ajuda
 	@echo ""
@@ -241,20 +246,31 @@ atualizar:   ## troca para a versao nova do liga.versao (recusa com chamado aber
 #   testar-com-solucao  = a trilha inteira passa + as solucoes privadas aprovam
 #                         (e as erradas reprovam). So o repositorio privado usa.
 # Nenhum dos dois imprime solucao, gabarito ou saida de consulta.
+# Guarda: as provas abaixo mexem no que e do aluno (chamados/, .cenarios/, tabelas
+# dos bancos). So rodam com CI=true (o GitHub ja define) ou SIM=1; sem isso o
+# scripts/guarda_prova.sh explica e sai com erro sem apagar nada.
+guarda-prova:
+	@SIM='$(SIM)' bash scripts/guarda_prova.sh
+
+# A pasta das solucoes tem de existir: antes, uma pasta errada saia 0 sem testar nada.
+solucoes-existem:
+	@test -n "$(SOLUCOES)" || { echo "uso: make testar-com-solucao SOLUCOES=<pasta das solucoes>"; exit 1; }
+	@test -d "$(SOLUCOES)" || { echo "  A pasta de soluções não existe: $(SOLUCOES)"; echo "  Use: make testar-com-solucao SOLUCOES=<pasta das solucoes>"; exit 1; }
+
 testar-docs: ## (manutencao) sentinela da familia + coerencia da documentacao (sem banco)
 	@python3 checar_familia.py
 	@python3 tests/conferir_docs.py
+	@bash scripts/testar_guardas.sh
 	@$(MAKE) --no-print-directory conferir-videos
 
-testar-sem-solucao: subir ## (prova publica) etapas reprovam sem nada feito + chamados sem solucao + docs
+testar-sem-solucao: guarda-prova subir ## (prova publica) etapas reprovam sem nada feito + chamados sem solucao + docs
 	@bash scripts/esperar.sh tudo
 	@python3 tests/seguir_trilha.py --so-reprova
 	@python3 tests/seguir_trilha.py
 	@bash scripts/testar_cenarios.sh
 	@$(MAKE) --no-print-directory testar-docs
 
-testar-com-solucao: subir ## (prova privada) a trilha inteira passa e as solucoes aprovam (SOLUCOES=<pasta>)
-	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=<pasta das solucoes>" && exit 1)
+testar-com-solucao: guarda-prova solucoes-existem subir ## (prova privada) a trilha inteira passa e as solucoes aprovam (SOLUCOES=<pasta>)
 	@bash scripts/esperar.sh tudo
 	@python3 tests/seguir_trilha.py
 	@bash scripts/testar_cenarios.sh "$(SOLUCOES)"
