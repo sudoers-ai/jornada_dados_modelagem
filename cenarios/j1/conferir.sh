@@ -17,7 +17,7 @@ else
     meses=$1; linhas=$2; fat_errado=$3; ped_errado=$4; soma=$5; certo=$6
     [ "$linhas" = "$meses" ] && passou "uma linha por mês ($meses meses)" || falhou "a view tem $linhas linhas; são $meses meses"
     [ "$ped_errado" = 0 ] && passou "o número de pedidos de cada mês continua o mesmo" || falhou "$ped_errado mês(es) com o número de pedidos errado"
-    if [ "$fat_errado" = 0 ]; then passou "o faturamento de cada mês bate com o financeiro (total: R$ $certo)"
-    else falhou "$fat_errado mês(es) com o faturamento errado: a view soma R$ $soma, e o financeiro, R$ $certo"; fi
+    if [ "$fat_errado" = 0 ]; then passou "o faturamento de cada mês bate com a controladoria (total: R$ $certo)"
+    else falhou "$fat_errado mês(es) com o faturamento errado: a view soma R$ $soma, e a controladoria, R$ $certo"; fi
   fi
 fi

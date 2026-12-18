@@ -1,5 +1,5 @@
 -- ==========================================================================
--- Chamado j1: o faturamento mensal (Financeiro)
+-- Chamado j1: o faturamento mensal (Controladoria)
 --
 -- Este arquivo cria a view chamados.faturamento_mensal. Corrija AQUI e rode:
 --     make sql-oltp f=chamados/j1.sql

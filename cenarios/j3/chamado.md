@@ -1,6 +1,6 @@
 # Entrou um pedido com status "banana"
 
-**De:** Sueli, do Atendimento
+**De:** Carla, do Atendimento
 
 > Apareceu no painel um pedido com status **banana**. O cliente pagou: o atendente
 > digitou errado, e o certo é **pago**. Corrija esse pedido. E não pode acontecer de
