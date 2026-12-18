@@ -42,7 +42,7 @@ $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
         historico streaming streaming-fundo streaming-parar streaming-logs \
         etl-legado etl etl-passo validar metabase-sync conferir-dashboards \
         gabarito-oltp gabarito-dw gabarito-dashboards reset-oltp reset-dw \
-        testar-docs testar-sem-solucao testar-com-solucao
+        testar-docs testar-sem-solucao testar-com-solucao atualizar
 
 ajuda:  ## mostra esta ajuda
 	@echo ""
@@ -218,6 +218,19 @@ cenarios:    ## os chamados do dia a dia: abertos, resolvidos e as dicas vistas
 
 testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA testa tambem as solucoes
 	@bash scripts/testar_cenarios.sh $(s)
+
+# ---- atualizar: recusa com chamado aberto (.cenarios/<c>.aberto) ----
+# Sobrescreve o alvo do liga.mk, que procura o estado em .cenarios.json; aqui o
+# estado dos chamados fica em .cenarios/ (um arquivo <c>.aberto por chamado,
+# escrito por scripts/cenario.sh). O liga.mk e copia fiel e nao pode ser editado.
+atualizar:   ## troca para a versao nova do liga.versao (recusa com chamado aberto)
+	@if ls .cenarios/*.aberto >/dev/null 2>&1; then \
+	  echo "  Feche ou desfaca os chamados abertos antes de atualizar."; exit 1; \
+	fi
+	@printf 'FAMILIA=%s\nMOMENTO=%s\n' '$(FAMILIA_DECL)' '$(MOMENTO_DECL)' > .liga.lock
+	@echo "  Versao fixada: familia $(FAMILIA_DECL), momento $(MOMENTO_DECL)."
+	@FAMILIA='$(FAMILIA_DECL)' MOMENTO='$(MOMENTO_DECL)' $(DC) pull
+	@$(MAKE) --no-print-directory restaurar-momento SIM=1
 
 # -------------------------------------------------------- provas (publico/privado)
 # Contrato comum da familia 2027.1 (ver comum/README.md):
