@@ -234,11 +234,12 @@ make status
   6 dimensional   ⬜ modelagem igual ao modelo (31 pendências)
   7 ETL novo      ⬜ ponte   ⬜ staging   ⬜ 7 dimensões   ⬜ 4 fatos
   8 dashboards    ⬜ Metabase sincronizado   ⬜ antigos consertados   ⬜ Antifraude   ⬜ Logística   ⬜ Ciclo do pedido
+  9 validação     ⬜ a consulta sugerida ainda não foi revisada
 
   ➡️  Você está no começo da trilha. As etapas 1 e 2 são de leitura e não deixam rastro:
      se ainda não fez, comece por modelagem/01_legado/README.md
      se já fez, a próxima é a etapa 3 - Evoluir o transacional: modelagem/03_evolucao_oltp/README.md
-  O detalhe de uma etapa, item por item: make conferir e=3   (de 0 a 8)
+  O detalhe de uma etapa, item por item: make conferir e=3   (de 0 a 9)
 ```
 
 Leia assim:
@@ -309,17 +310,24 @@ tabela e `\q` sai.
 Cada etapa é uma pasta com o seu próprio README. **Siga na ordem** — cada uma
 termina dizendo para onde ir.
 
-| # | Etapa | O que você faz | A prova de que deu certo |
-|---|---|---|---|
-| 1 | [Conhecer o legado](./modelagem/01_legado/README.md) | Explora as 6 tabelas, o DW e os dashboards que existem hoje | Você sabe dizer o que o modelo atual **não** responde |
-| 2 | [As três demandas](./modelagem/02_demandas/README.md) | Lê os pedidos da diretoria e o modelo que os atende | Você sabe explicar cada tabela nova |
-| 3 | [Evoluir o transacional](./modelagem/03_evolucao_oltp/README.md) | Cria 7 tabelas e 8 colunas no OLTP | `make conferir-oltp` sem pendências |
-| 4 | [Histórico e streaming](./data_simulator/README.md) | Roda os geradores de dados | `make historico` e `make streaming` rodam até o fim |
-| 5 | [O DW de hoje](./modelagem/04_dw_legado/README.md) | Roda o ETL antigo e descobre onde ele mente | Você encontra o faturamento contado em dobro |
-| 6 | [Evoluir o dimensional](./modelagem/05_evolucao_dw/README.md) | Recria o star schema: 7 dimensões e 4 fatos | `make conferir-dw` sem pendências |
-| 7 | [O ETL novo](./etl/README.md) | Transforma o transacional em dimensional, passo a passo | `make etl` e `make validar` sem falhas |
-| 8 | [Dashboards](./dashboard/README.md) | Conserta os painéis antigos e cria os novos | `make conferir-dashboards` sem pendências |
-| 9 | [Desafios](./desafios/desafios.md) | Júnior, Pleno e Sênior | Os seus entregáveis |
+| # | Etapa | O que você faz | A prova de que deu certo | Conta para a disciplina? |
+|---|---|---|---|---|
+| 1 | [Conhecer o legado](./modelagem/01_legado/README.md) | Explora as 6 tabelas, o DW e os dashboards que existem hoje | Você sabe dizer o que o modelo atual **não** responde | leitura |
+| 2 | [As três demandas](./modelagem/02_demandas/README.md) | Lê os pedidos da diretoria e o modelo que os atende | Você sabe explicar cada tabela nova | leitura |
+| 3 | [Evoluir o transacional](./modelagem/03_evolucao_oltp/README.md) | Cria 7 tabelas e 8 colunas no OLTP | `make conferir-oltp` sem pendências | ✅ conta |
+| 4 | [Histórico e streaming](./data_simulator/README.md) | Roda os geradores de dados | `make historico` e `make streaming` rodam até o fim | ✅ conta |
+| 5 | [O DW de hoje](./modelagem/04_dw_legado/README.md) | Roda o ETL antigo e descobre onde ele mente | Você encontra o faturamento contado em dobro | extra (opcional) |
+| 6 | [Evoluir o dimensional](./modelagem/05_evolucao_dw/README.md) | Recria o star schema: 7 dimensões e 4 fatos | `make conferir-dw` sem pendências | ✅ conta |
+| 7 | [O ETL novo](./etl/README.md) | Transforma o transacional em dimensional, passo a passo | `make etl` e `make validar` sem falhas | ✅ conta |
+| 8 | [Dashboards](./dashboard/README.md) | Conserta os painéis antigos e cria os novos | `make conferir-dashboards` sem pendências | extra (opcional) |
+| 9 | [Regras de validação em SQL](./validacao/README.md) | Escreve regras de validação em SQL e revisa uma consulta sugerida por IA | `make conferir e=9` sem itens a corrigir | ✅ conta |
+| 10 | [Desafios](./desafios/desafios.md) | Júnior, Pleno e Sênior | Os seus entregáveis | entregáveis |
+
+> **O que conta para a disciplina:** as etapas marcadas **✅ conta** (3, 4, 6,
+> 7 e 9) são o núcleo e cabem nas 8 horas de prática. As **extras** (5 e 8)
+> continuam na trilha e são **opcionais**: aprofundam o assunto quando sobra
+> tempo, mas não são exigidas. As etapas 1 e 2 são de leitura e a 10 são os
+> seus entregáveis.
 
 Tempo estimado: 6 a 8 horas, que podem ser divididas em várias aulas. O
 ambiente guarda o seu progresso entre uma aula e outra.
@@ -358,9 +366,10 @@ make conferir e=4    # fiz certo?      uma etapa (aqui, a 4), item por item
   6 dimensional   ⬜ modelagem igual ao modelo (31 pendências)
   7 ETL novo      ⬜ ponte   ⬜ staging   ⬜ 7 dimensões   ⬜ 4 fatos
   8 dashboards    ⬜ Metabase sincronizado   ⬜ antigos consertados   ⬜ Antifraude   ⬜ Logística   ⬜ Ciclo do pedido
+  9 validação     ⬜ a consulta sugerida ainda não foi revisada
 
   ➡️  Continue na etapa 6 - Evoluir o dimensional: modelagem/05_evolucao_dw/README.md
-  O detalhe de uma etapa, item por item: make conferir e=6   (de 0 a 8)
+  O detalhe de uma etapa, item por item: make conferir e=6   (de 0 a 9)
 ```
 
 ✅ é o que já está feito, ⬜ o que falta, e a linha com ➡️ diz qual roteiro
@@ -409,6 +418,7 @@ O que cada conferência olha:
 | `make conferir e=6` | [Evoluir o dimensional](./modelagem/05_evolucao_dw/README.md) | o dimensional igual ao modelo |
 | `make conferir e=7` | [O ETL novo](./etl/README.md) | a ponte, a staging, as 7 dimensões e os 4 fatos com linhas, e o DW fechando com o transacional |
 | `make conferir e=8` | [Dashboards](./dashboard/README.md) | todos os gráficos rodando, os antigos consertados e os 3 dashboards novos |
+| `make conferir e=9` | [Regras de validação em SQL](./validacao/README.md) | as quatro regras de validação batendo com a conta feita na hora |
 
 ### Voltando para a aula seguinte
 

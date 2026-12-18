@@ -47,6 +47,7 @@ TRILHA = [
     (6, "modelagem/05_evolucao_dw/README.md"),
     (7, "etl/README.md"),
     (8, "dashboard/README.md"),
+    (9, "validacao/README.md"),
 ]
 
 PSQL = {

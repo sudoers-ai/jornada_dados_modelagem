@@ -1,6 +1,6 @@
 # 3️⃣ Evoluir o transacional
 
-> ⬅️ Anterior: [2. As três demandas](../02_demandas/README.md) · [README principal](../../README.md) · Etapa 3 de 9
+> ⬅️ Anterior: [2. As três demandas](../02_demandas/README.md) · [README principal](../../README.md) · Etapa 3 de 10
 
 Agora é com você. Nesta etapa você aplica no banco transacional o modelo que
 estudou: **7 tabelas novas e 8 colunas novas**.

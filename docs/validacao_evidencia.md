@@ -20,6 +20,7 @@ termina com ✅ ou diz o que falta.
 | 7 | `make etl` | `✅ ETL concluido.` |
 | 7 | `make validar` | `41 passaram, 0 falharam` |
 | 8 | `make conferir-dashboards` | `✅ Dashboards conferidos` |
+| 9 | `make conferir e=9` | `✅ Etapa 9 conferida` (as quatro regras batendo) |
 
 ## Conferência automática da trilha
 
@@ -28,7 +29,7 @@ só leem o ambiente (nada é alterado):
 
 ```bash
 make status          # os serviços e o resumo de cada etapa (onde eu parei?)
-make conferir e=7    # uma etapa, item por item, de 0 a 8 (fiz certo?)
+make conferir e=7    # uma etapa, item por item, de 0 a 9 (fiz certo?)
 ```
 
 | Etapa | `make conferir` | Reaproveita | Evidência de sucesso |
@@ -41,6 +42,7 @@ make conferir e=7    # uma etapa, item por item, de 0 a 8 (fiz certo?)
 | 6 | `e=6` | `make conferir-dw` | `✅ Etapa 6 conferida` |
 | 7 | `e=7` | `make validar` (parte do dimensional) e as linhas de cada tabela | `✅ Etapa 7 conferida` |
 | 8 | `e=8` | `make conferir-dashboards` | `✅ Etapa 8 conferida` |
+| 9 | `e=9` | a view `validacao.regras` do aluno x a conta refeita na hora | `✅ Etapa 9 conferida` |
 
 O `make conferir` olha o **rastro** que a etapa deixa: a tabela criada, a
 linha carregada, o gráfico rodando. Ele não substitui o que só você consegue
@@ -198,6 +200,25 @@ antigos para ver se o erro original ainda está lá, e confere se os três
 dashboards novos existem com a quantidade de gráficos do roteiro.
 
 Evidência complementar: um *print* de cada um dos cinco dashboards.
+
+## 9) Regras de validação em SQL
+
+```bash
+make sql-oltp f=validacao/regras.sql
+make conferir e=9
+```
+
+A view `validacao.regras` traz quatro regras, cada uma com `esperado`,
+`encontrado` e `ok`. A conferência refaz cada conta na hora, a partir das
+tabelas, e compara com a sua view — então ela não depende da data da carga. Com
+as quatro regras batendo:
+
+```
+✅ Etapa 9 conferida.
+```
+
+A consulta vem de uma IA e tem um defeito de propósito (uma regra conta itens no
+lugar de pedidos). A evidência é você achar e corrigir esse defeito.
 
 ---
 

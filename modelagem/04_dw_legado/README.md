@@ -1,6 +1,6 @@
 # 5️⃣ O DW de hoje — e onde ele mente
 
-> ⬅️ Anterior: [4. Histórico e streaming](../../data_simulator/README.md) · [README principal](../../README.md) · Etapa 5 de 9
+> ⬅️ Anterior: [4. Histórico e streaming](../../data_simulator/README.md) · [README principal](../../README.md) · Etapa 5 de 10
 
 O transacional está pronto. Agora você muda de lado.
 

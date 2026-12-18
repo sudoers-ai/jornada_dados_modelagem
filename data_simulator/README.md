@@ -1,6 +1,6 @@
 # 4️⃣ Histórico e streaming — a prova
 
-> ⬅️ Anterior: [3. Evoluir o transacional](../modelagem/03_evolucao_oltp/README.md) · [README principal](../README.md) · Etapa 4 de 9
+> ⬅️ Anterior: [3. Evoluir o transacional](../modelagem/03_evolucao_oltp/README.md) · [README principal](../README.md) · Etapa 4 de 10
 
 Um modelo só está certo quando **dado de verdade cabe nele**. Nesta etapa
 você roda dois programas que gravam em todas as tabelas e colunas que você
