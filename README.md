@@ -1,5 +1,8 @@
 # 📐 Liga Sudoers — Modelagem de Dados
 
+> 🗺️ **Na Jornada, este curso é «O faturamento que não bate».** Você dá forma aos dados para que cada relatório conte a mesma verdade, do pedido à diretoria.
+> Veja onde ele fica no [Mapa da Jornada](https://sudoers-ai.github.io/#/mapa/jornada_dados_modelagem) e [como a Jornada funciona](https://sudoers-ai.github.io/#/como).
+
 ![Desafio Engenheiro de Dados](Desafio%20-%20Jornada%20Engenharia%20de%20Dados.png "Desafio Engenheiro de Dados")
 
 > Parte 3 da **Jornada Engenharia de Dados**. Nas outras partes você move o
