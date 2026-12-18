@@ -533,15 +533,16 @@ A playlist [Data Modeling - Jornada Engenheiro de Dados](https://www.youtube.com
 - [Capítulo 05 — A Indústria da Transformação: Do Petróleo ao SQL](https://medium.com/@aquino.vale/cap%C3%ADtulo-05-a-ind%C3%BAstria-da-transforma%C3%A7%C3%A3o-do-petr%C3%B3leo-ao-sql-fce91374c7b0) — artigo
 - [Transformando dados em informação](https://medium.com/@aquino.vale/transformando-dados-em-informa%C3%A7%C3%A3o-393c8cb8298d) — artigo
 - [Capítulo 06 — A Era da Análise: Quando os Dados se Tornaram Território](https://medium.com/@aquino.vale/cap%C3%ADtulo-06-a-era-da-an%C3%A1lise-quando-os-dados-se-tornaram-territ%C3%B3rio-30b7c5f8585e) — artigo
+
+**Por que modelar**
+
+- [A importância da modelagem](https://medium.com/@aquino.vale/a-import%C3%A2ncia-da-modelagem-359a7df80d80) — artigo
+- [Why a Data Mart?](https://medium.com/@aquino.vale/why-a-data-mart-9fc79c5e6d60) — artigo
 <!-- videos:fim aprofundar -->
 
-## 📖 Artigos
+## 📺 Playlist
 
-Para ler com calma, no Medium, ou assistir na playlist
-[A História do Bit](https://www.youtube.com/playlist?list=PLN6BLxkzCZuM) (opcional):
-
-- [A importância da modelagem](https://medium.com/@aquino.vale/a-import%C3%A2ncia-da-modelagem-359a7df80d80): Star Schema, Snowflake e Data Vault
-- [Da Tábua de Argila ao Data Vault](https://medium.com/@aquino.vale/cap%C3%ADtulo-4-a-forma-do-conhecimento-da-t%C3%A1bua-de-argila-ao-data-vault-7ab29ea18c50): do registro transacional ao dimensional · [📺 vídeo](https://www.youtube.com/watch?v=N4nfVag-UWY&list=PLN6BLxkzCZuM)
+Para assistir em vídeo, a playlist [A História do Bit](https://www.youtube.com/playlist?list=PLN6BLxkzCZuM) (opcional).
 
 Deixe seu like e comentário nos vídeos do YouTube, isso ajuda e incentiva nosso trabalho.
 
