@@ -244,6 +244,7 @@ atualizar:   ## troca para a versao nova do liga.versao (recusa com chamado aber
 testar-docs: ## (manutencao) sentinela da familia + coerencia da documentacao (sem banco)
 	@python3 checar_familia.py
 	@python3 tests/conferir_docs.py
+	@$(MAKE) --no-print-directory conferir-videos
 
 testar-sem-solucao: subir ## (prova publica) etapas reprovam sem nada feito + chamados sem solucao + docs
 	@bash scripts/esperar.sh tudo

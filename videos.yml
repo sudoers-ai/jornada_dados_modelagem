@@ -1,0 +1,85 @@
+# videos.yml - videos e cortes do curso de Modelagem, por etapa e por chamado, mais
+# os cortes de apoio e as aulas para aprofundar. So ids: os titulos vem SEMPRE do
+# catalogo (verbatim). Nunca inventar id nem titulo.
+# Gere/confira com: python3 gerar_videos.py [--conferir]
+canal: "@TalkSudoers"
+catalogo: ferramentas/familia/videos/canal_2026-12-18.tsv
+curso_readme: README.md
+etapas_glob: modelagem/*/README.md
+chamados_path: cenarios/{c}/chamado.md
+
+# Videos por etapa. A chave e o nome da pasta da etapa (nao escorrega ao inserir
+# uma etapa no meio da trilha). O corte rapido vem primeiro, depois as aulas.
+# O gerador le UM glob de etapas. Aqui ele cobre as etapas 1, 2, 3, 5 e 6 (modelagem/NN_*).
+# As etapas 4 (data_simulator), 7 (etl), 8 (dashboard) e 9 (validacao) ficam em outras
+# pastas e seguem com o texto a mao (etl e dashboard) ate o gerador aceitar mais de um glob.
+# Cortes que casam com elas: etapa 4 = 4Sd3pMO16Ak (no apoio); etapa 7 = mx1U1QcI9pk (na
+# etapa 5); etapa 8 = Ps6pYTzwkXc (na etapa 2); etapa 9 = 34VocKcma38 (no apoio).
+etapas:
+  01_legado:
+    - 2jGeOC6k08I
+    - 5o1Dxz91rKY
+    - _fgJFmmQVaU
+    - 0jdFniqu-pE
+    - ZLtfLNKB3l4
+  02_demandas:
+    - Ps6pYTzwkXc
+    - Kc-mmy8eMcA
+  03_evolucao_oltp:
+    - fdaLBW1Mcv8
+    - _fgJFmmQVaU
+    - e5jm15ui1T0
+    - BRz-hU7FLr0
+  04_dw_legado:
+    - mx1U1QcI9pk
+    - gELwHl7hJEM
+    - DHinno_tFmc
+    - QoO1Q0JsrBs
+  05_evolucao_dw:
+    - Pa35qsl8qfw
+    - DZi_7rLBguk
+    - 7iB8tvWbVpw
+    - xNRn1fO6GHY
+    - BRz-hU7FLr0
+    - 5Eu1-3-GqdM
+
+# Um corte por chamado do Junior quando o canal tem um que case; p e s so com casamento claro.
+chamados:
+  j1:
+    - Pa35qsl8qfw
+  j3:
+    - Hg0D4-jEIWA
+
+# Cortes de apoio, agrupados por tema.
+apoio_intro: "Cortes rápidos sobre modelagem, qualidade e relatórios."
+apoio:
+  Contrato e qualidade de dados:
+    - 34VocKcma38
+  Relatórios e dashboards com propósito:
+    - ewjuzvpufPY
+    - KFOzX4FDQ5M
+  Streaming de dados:
+    - 4Sd3pMO16Ak
+  Do transacional ao analítico:
+    - 5RAxQiVBPfY
+
+# Aulas mais longas, para quem quer ir alem da trilha.
+aprofundar_intro: "A playlist [Data Modeling - Jornada Engenheiro de Dados](https://www.youtube.com/playlist?list=PLD3-a_5KsN3mBrcfHfB8i3erZf_9eqfw8) mostra, em vídeo, o caminho do transacional ao dashboard no ambiente **antigo** do [`liga_sudoers`](https://github.com/sudoers-ai/liga_sudoers). É o ponto de partida desta disciplina: assista para entender o antes, e use os roteiros para fazer o depois. Aulas que ainda não estão numa etapa gerada:"
+aprofundar:
+  Ambiente e ponto de partida:
+    - JjW6LEd0ExM
+    - 5kRAXMmogT4
+  Dashboards e ferramentas de BI (etapa 8):
+    - BgMohyMNDxo
+    - pW93kToeiUE
+    - abdkaZMI46U
+  SQL para o ETL e os gráficos (etapas 7 e 8):
+    - HuS5hTzjzTI
+    - OqJ2-qvVWQk
+  Histórico e streaming (etapa 4):
+    - gnHJrsGMIQc
+  Qualidade e validação com SQL (etapa 9):
+    - FdxxQfWHMeQ
+    - fPJu9pHw4P8
+  A História do Bit:
+    - N4nfVag-UWY

@@ -17,3 +17,9 @@
 4. Confira: `make conferir c=j1`
 
 Não mexa nos pedidos: o problema está na consulta.
+
+<!-- videos:inicio -->
+## 🎬 Vídeos que ajudam neste chamado
+
+- [Modelagem Dimensional  Contexto e Evolução dos Dados](https://www.youtube.com/shorts/Pa35qsl8qfw) — corte rápido
+<!-- videos:fim -->

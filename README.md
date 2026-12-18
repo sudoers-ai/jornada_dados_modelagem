@@ -490,32 +490,65 @@ Para quem mantém o repositório: [como os chamados são feitos](./cenarios/READ
 
 ---
 
-## 📺 Recursos complementares
+<!-- videos:inicio apoio -->
+## 📚 Material de apoio
 
-A playlist [Data Modeling - Jornada Engenheiro de Dados](https://www.youtube.com/watch?v=Kc-mmy8eMcA&list=PLD3-a_5KsN3mBrcfHfB8i3erZf_9eqfw8) mostra, em vídeo, o caminho do transacional ao dashboard no ambiente **antigo** do [`liga_sudoers`](https://github.com/sudoers-ai/liga_sudoers). É o ponto de partida desta disciplina: assista para entender o "antes", e use os roteiros para fazer o "depois". Cada etapa da trilha indica os vídeos que combinam com ela.
+Cortes rápidos sobre modelagem, qualidade e relatórios.
 
-- [Data Modeling 01 - Introdução ao ambiente](https://www.youtube.com/watch?v=Kc-mmy8eMcA&list=PLD3-a_5KsN3mBrcfHfB8i3erZf_9eqfw8&index=1)  
-- [Mapa Engenharia de Dados 01 - Roadmap de aprendizado](https://www.youtube.com/watch?v=5kRAXMmogT4&list=PLD3-a_5KsN3mBrcfHfB8i3erZf_9eqfw8&index=2)  
-- [Data Modeling 02 - DER e ambiente transacional](https://www.youtube.com/watch?v=_fgJFmmQVaU&list=PLD3-a_5KsN3mBrcfHfB8i3erZf_9eqfw8&index=3)  
-- [Data Modeling 03 - Entendendo o transacional e suas limitações na modelagem analítica](https://www.youtube.com/watch?v=5o1Dxz91rKY&list=PLD3-a_5KsN3mBrcfHfB8i3erZf_9eqfw8&index=4)  
-- [Data Modeling 04 - Dashboards operacionais](https://www.youtube.com/watch?v=ZLtfLNKB3l4&list=PLD3-a_5KsN3mBrcfHfB8i3erZf_9eqfw8&index=5)  
-- [Data Modeling 05 - Avançando para uma modelagem dimensional](https://www.youtube.com/watch?v=DZi_7rLBguk&list=PLD3-a_5KsN3mBrcfHfB8i3erZf_9eqfw8&index=6)  
-- [Data Modeling 06 - Construindo meu Data Warehouse (DW)](https://www.youtube.com/watch?v=7iB8tvWbVpw&list=PLD3-a_5KsN3mBrcfHfB8i3erZf_9eqfw8&index=7)  
-- [Data Modeling 07 - O poder do ETL e do SQL para manipular os dados](https://www.youtube.com/watch?v=DHinno_tFmc&list=PLD3-a_5KsN3mBrcfHfB8i3erZf_9eqfw8&index=8)  
-- [Data Modeling 08 - Movendo dados com ETL](https://www.youtube.com/watch?v=QoO1Q0JsrBs&list=PLD3-a_5KsN3mBrcfHfB8i3erZf_9eqfw8&index=9)  
-- [Data Modeling 09 - Brincando com as ferramentas de BI](https://www.youtube.com/watch?v=BgMohyMNDxo&list=PLD3-a_5KsN3mBrcfHfB8i3erZf_9eqfw8&index=10)  
-- [Data Modeling 10 - Fazendo dashboards analíticos](https://www.youtube.com/watch?v=pW93kToeiUE&list=PLD3-a_5KsN3mBrcfHfB8i3erZf_9eqfw8&index=11)  
+**Contrato e qualidade de dados**
 
-**Para reforçar a base** (opcional)
-- [OLTP vs OLAP](https://www.youtube.com/watch?v=gELwHl7hJEM&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT) (7 min) — por que existem dois bancos (antes da etapa 5)  
-- [Dimensional](https://www.youtube.com/watch?v=xNRn1fO6GHY&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT) (4 min) — como a modelagem transforma dado em informação (antes da etapa 6)  
-- [SQL Básico 15 - Fazendo DDL's](https://www.youtube.com/watch?v=BRz-hU7FLr0&list=PLD3-a_5KsN3nuXukrq8kCYtxnZR4FD2nJ) (14 min) — `CREATE`, `ALTER` e `DROP`, o que você mais usa nas etapas 3 e 6  
-- [SQL Básico 17 - Usando SEQUENCES](https://www.youtube.com/watch?v=5Eu1-3-GqdM&list=PLD3-a_5KsN3nuXukrq8kCYtxnZR4FD2nJ) (6 min) — o que há por trás do `serial` das chaves `sk_` (antes da etapa 6)  
-- [SQL Básico 19 - Fazendo Join's](https://www.youtube.com/watch?v=HuS5hTzjzTI&list=PLD3-a_5KsN3nuXukrq8kCYtxnZR4FD2nJ) (10 min) — o ETL inteiro é feito de junções (antes da etapa 7)  
-- [SQL Básico 21 - Usando GROUP BY e HAVING](https://www.youtube.com/watch?v=OqJ2-qvVWQk&list=PLD3-a_5KsN3nuXukrq8kCYtxnZR4FD2nJ) (6 min) — para os agregados da etapa 7 e os gráficos da etapa 8  
-- [A História do Bit, capítulo 4 - Da Tábua de Argila ao Data Vault](https://www.youtube.com/watch?v=N4nfVag-UWY&list=PLN6BLxkzCZuM) (2 min) — por curiosidade: como a humanidade organiza o conhecimento  
+- [Contrato de Dados  Evite Problemas e Colabore Melhor](https://www.youtube.com/shorts/34VocKcma38)
 
-**📖 Artigos**
+**Relatórios e dashboards com propósito**
+
+- [A VERDADE sobre Visualizações e Modelos de Dados!](https://www.youtube.com/shorts/ewjuzvpufPY)
+- [A Verdade sobre Ciência de Dados e Relatórios!](https://www.youtube.com/shorts/KFOzX4FDQ5M)
+
+**Streaming de dados**
+
+- [Streaming de Dados](https://www.youtube.com/shorts/4Sd3pMO16Ak)
+
+**Do transacional ao analítico**
+
+- [A Revolução dos Dados  O Modelo Relacional de Edgar Francod](https://www.youtube.com/shorts/5RAxQiVBPfY)
+<!-- videos:fim apoio -->
+
+<!-- videos:inicio aprofundar -->
+## Para aprofundar
+
+A playlist [Data Modeling - Jornada Engenheiro de Dados](https://www.youtube.com/playlist?list=PLD3-a_5KsN3mBrcfHfB8i3erZf_9eqfw8) mostra, em vídeo, o caminho do transacional ao dashboard no ambiente **antigo** do [`liga_sudoers`](https://github.com/sudoers-ai/liga_sudoers). É o ponto de partida desta disciplina: assista para entender o antes, e use os roteiros para fazer o depois. Aulas que ainda não estão numa etapa gerada:
+
+**Ambiente e ponto de partida**
+
+- [Aula 03 -  Rodando Docker](https://www.youtube.com/watch?v=JjW6LEd0ExM)
+- [Mapa Engenharia de Dados 01 - Roadmap de aprendizado](https://www.youtube.com/watch?v=5kRAXMmogT4)
+
+**Dashboards e ferramentas de BI (etapa 8)**
+
+- [Data Modeling 09 - Brincando com as ferramentas de BI](https://www.youtube.com/watch?v=BgMohyMNDxo)
+- [Data Modeling 10 - Fazendo Dashboards Analíticos](https://www.youtube.com/watch?v=pW93kToeiUE)
+- [Aula 10-  Dashboard](https://www.youtube.com/watch?v=abdkaZMI46U)
+
+**SQL para o ETL e os gráficos (etapas 7 e 8)**
+
+- [Curso de SQL Básico 19 - Fazendo Join's](https://www.youtube.com/watch?v=HuS5hTzjzTI)
+- [Curso de SQL Básico 21 - Usando GROUP BY e HAVING](https://www.youtube.com/watch?v=OqJ2-qvVWQk)
+
+**Histórico e streaming (etapa 4)**
+
+- [Aula 13 - Streaming](https://www.youtube.com/watch?v=gnHJrsGMIQc)
+
+**Qualidade e validação com SQL (etapa 9)**
+
+- [Aula 01 - Qualidade em Dados](https://www.youtube.com/watch?v=FdxxQfWHMeQ)
+- [Texto para SQL usando Inteligência Artificial (LLM)](https://www.youtube.com/watch?v=fPJu9pHw4P8)
+
+**A História do Bit**
+
+- [Capítulo 04 — A Forma do Conhecimento: Da Tábua de Argila ao Data Vault](https://www.youtube.com/watch?v=N4nfVag-UWY)
+<!-- videos:fim aprofundar -->
+
+## 📖 Artigos
 
 Para ler com calma, no Medium, ou assistir na playlist
 [A História do Bit](https://www.youtube.com/playlist?list=PLN6BLxkzCZuM) (opcional):

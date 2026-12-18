@@ -702,6 +702,19 @@ Mais em [docs/faq.md](../../docs/faq.md).
 * [ ] Sei o que `dt_inicio`, `dt_fim` e `is_atual` resolvem
 * [ ] Sei por que `fato_peso_diario` não tem coluna de média
 
+> Os vídeos desta etapa mostram o ambiente **antigo** do `liga_sudoers` (6 tabelas, ETL no Apache Hop): são o ponto de partida desta disciplina, não o passo a passo desta etapa.
+
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Modelagem Dimensional  Contexto e Evolução dos Dados](https://www.youtube.com/shorts/Pa35qsl8qfw) — corte rápido
+- [Data Modeling 05 - Avançando para uma modelagem dimensional](https://www.youtube.com/watch?v=DZi_7rLBguk)
+- [Data Modeling 06 - Construindo meu Data Warehouse (DW)](https://www.youtube.com/watch?v=7iB8tvWbVpw)
+- [Aula 05 -  Dimensional](https://www.youtube.com/watch?v=xNRn1fO6GHY)
+- [Curso de SQL Básico 15 - Fazendo DDL's](https://www.youtube.com/watch?v=BRz-hU7FLr0)
+- [Curso de SQL Básico 17 - Usando SEQUENCES](https://www.youtube.com/watch?v=5Eu1-3-GqdM)
+<!-- videos:fim -->
+
 ---
 
 # ➡️ Continue em [etl/README.md](../../etl/README.md)

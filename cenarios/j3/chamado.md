@@ -17,3 +17,9 @@
 4. Confira: `make conferir c=j3`
 
 Não apague o pedido: ele é de verdade.
+
+<!-- videos:inicio -->
+## 🎬 Vídeos que ajudam neste chamado
+
+- [Qualidade de Dados  Negócio Define, Você Executa!](https://www.youtube.com/shorts/Hg0D4-jEIWA) — corte rápido
+<!-- videos:fim -->
