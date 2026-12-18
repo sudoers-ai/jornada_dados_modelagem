@@ -1,6 +1,6 @@
 # A transportadora reajustou, e o custo antigo sumiu
 
-**De:** Ricardo, da Logística
+**De:** Paulo, da Logística
 
 > A Barato Fretes reajustou a tabela, e o cadastro foi atualizado. Depois da carga, o nosso
 > relatório de custo de frete (a view `chamados.custo_frete_mensal`, no DW) passou a dizer
