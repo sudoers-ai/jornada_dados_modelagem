@@ -1,6 +1,6 @@
 # 6️⃣ Evoluir o dimensional
 
-> ⬅️ Anterior: [5. O DW de hoje](../04_dw_legado/README.md) · [README principal](../../README.md) · Etapa 6 de 9
+> ⬅️ Anterior: [5. O DW de hoje](../04_dw_legado/README.md) · [README principal](../../README.md) · Etapa 6 de 10
 
 Esta é a etapa central da disciplina. Você vai redesenhar o Data Warehouse
 para que ele responda às três demandas — e, no caminho, corrigir os erros que

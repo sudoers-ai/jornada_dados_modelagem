@@ -7,7 +7,7 @@ Onde eu parei? Fiz certo?
         proxima etapa a fazer.
 
     python tests/trilha.py conferir N     -> make conferir e=N
-        O detalhe de UMA etapa (0 a 8), item por item. Cada ❌ diz, entre
+        O detalhe de UMA etapa (0 a 9), item por item. Cada ❌ diz, entre
         parenteses, qual trecho do roteiro resolve.
 
 Os dois olham o ESTADO do ambiente (tabelas, linhas, dashboards), e nao o
@@ -52,6 +52,7 @@ ETAPAS = [
     (6, "dimensional",  "Evoluir o dimensional",  "modelagem/05_evolucao_dw/README.md"),
     (7, "ETL novo",     "O ETL novo",             "etl/README.md"),
     (8, "dashboards",   "Dashboards",             "dashboard/README.md"),
+    (9, "validação",    "Regras de validação em SQL", "validacao/README.md"),
 ]
 DESAFIOS = "desafios/desafios.md"
 SERVICOS = ("postgres_oltp", "postgres_dw", "metabase_db", "metabase")
@@ -194,6 +195,65 @@ def precisa_dos_bancos(*bancos):
             return None
         abertos.append(conn)
     return abertos
+
+
+# Etapa 9: as quatro regras de validacao, na versao CORRETA (esperado, encontrado).
+# A conferencia refaz estas contas na hora e compara com a view do aluno; como
+# tudo e contado a partir das tabelas, nao depende da data da carga.
+REGRAS_VALIDACAO = {
+    "todo pedido tem pagamento": (
+        "SELECT count(*) FROM pedidos",
+        "SELECT count(*) FROM pedidos p WHERE EXISTS "
+        "(SELECT 1 FROM pagamentos g WHERE g.id_pedido = p.id)"),
+    "todo pedido tem endereço de entrega": (
+        "SELECT count(*) FROM pedidos",
+        "SELECT count(*) FROM pedidos WHERE id_endereco_entrega IS NOT NULL"),
+    "o valor de cada pedido é a soma dos itens": (
+        "SELECT 0",
+        "SELECT count(*) FROM pedidos p JOIN "
+        "(SELECT id_pedido, sum(valor_total) AS soma FROM itens_pedidos GROUP BY id_pedido) i "
+        "ON i.id_pedido = p.id WHERE abs(i.soma - p.valor_total) > 0.01"),
+    "toda pessoa tem exatamente um endereço principal": (
+        "SELECT count(*) FROM pessoas",
+        "SELECT count(*) FROM pessoas p WHERE (SELECT count(*) FROM enderecos e "
+        "WHERE e.id_pessoa = p.id AND e.is_principal) = 1"),
+}
+
+
+def conferir_validacao(cur):
+    """Compara a view validacao.regras do aluno com o calculo feito na hora.
+
+    Devolve (existe_view, resultados):
+      existe_view  False se a view nao existe.
+      resultados   None se a view existe mas nao da para ler;
+                   senao, lista de (regra, ok, mensagem) na ordem de REGRAS_VALIDACAO.
+    """
+    if not existe(cur, "validacao.regras"):
+        return False, []
+    try:
+        cur.execute("SELECT regra, esperado, encontrado, ok FROM validacao.regras")
+        gravado = {r[0]: (r[1], r[2], r[3]) for r in cur.fetchall()}
+    except psycopg2.Error:
+        return True, None
+
+    resultados = []
+    for regra, (sql_esp, sql_enc) in REGRAS_VALIDACAO.items():
+        if regra not in gravado:
+            resultados.append((regra, False, "falta esta regra na view"))
+            continue
+        esp, enc = um(cur, sql_esp), um(cur, sql_enc)
+        g_esp, g_enc, g_ok = gravado[regra]
+        if (g_esp, g_enc) != (esp, enc):
+            resultados.append((regra, False,
+                               "a view diz esperado=%s, encontrado=%s; o certo é esperado=%s, encontrado=%s"
+                               % (g_esp, g_enc, esp, enc)))
+        elif g_ok != (enc == esp):
+            resultados.append((regra, False, "a coluna ok está errada (ok é encontrado = esperado)"))
+        elif enc != esp:
+            resultados.append((regra, False, "não passou: esperado=%s, encontrado=%s" % (esp, enc)))
+        else:
+            resultados.append((regra, True, None))
+    return True, resultados
 
 
 # --------------------------------------------------------------------------
@@ -538,6 +598,38 @@ def etapa8():
         nota("Travou? `make gabarito-dashboards` aplica a resposta pronta.")
 
 
+def etapa9():
+    abertos = precisa_dos_bancos("oltp")
+    if not abertos:
+        return
+    cur = abertos[0].cursor()
+
+    pend, _, _ = conferir(cur, "oltp")
+    if pend:
+        falhou("a modelagem do transacional ainda tem %s: faça a etapa 3 antes (make conferir e=3)"
+               % plural(len(pend), "pendência", "pendências"))
+        return
+    if not linhas_de(cur, "public.pedidos"):
+        falhou("o transacional ainda não tem pedidos: faça a etapa 4 antes (make conferir e=4)")
+        return
+
+    existe_view, resultados = conferir_validacao(cur)
+    if not existe_view:
+        falhou("a view validacao.regras ainda não existe: revise a consulta sugerida e rode "
+               "`make sql-oltp f=validacao/regras.sql` (validacao/README.md)")
+        return
+    if resultados is None:
+        falhou("não consegui ler validacao.regras: ela precisa ter as colunas "
+               "regra, esperado, encontrado e ok")
+        return
+
+    for regra, ok, msg in resultados:
+        if ok:
+            passou("regra \"%s\"" % regra)
+        else:
+            falhou("regra \"%s\": %s (revise validacao/regras.sql)" % (regra, msg))
+
+
 # --------------------------------------------------------------------------
 # make conferir e=N
 # --------------------------------------------------------------------------
@@ -568,6 +660,8 @@ def cmd_conferir(e, estados):
             etapa7()
         elif e == 8:
             etapa8()
+        elif e == 9:
+            etapa9()
     except mb.ErroMetabase as erro:
         falhou("o Metabase recusou um pedido: %s" % erro)
 
@@ -686,6 +780,19 @@ def cmd_status():
         feita[8] = None      # nao deu para saber
         linhas[8] = "%so Metabase não respondeu: não deu para olhar os dashboards%s" % (C, F)
 
+    # 9) regras de validação em SQL (só o transacional; não depende do Metabase)
+    existe_v, res_v = conferir_validacao(oltp)
+    if not existe_v:
+        feita[9] = False
+        linhas[9] = item(False, "a consulta sugerida ainda não foi revisada")
+    elif res_v is None:
+        feita[9] = False
+        linhas[9] = item(False, "a view validacao.regras está ilegível")
+    else:
+        passaram = sum(1 for _, ok, _ in res_v if ok)
+        feita[9] = passaram == len(res_v)
+        linhas[9] = item(feita[9], "%d de %d regras de validação ok" % (passaram, len(res_v)))
+
     for e, nome, _, _ in ETAPAS:
         print("  %s%d %-12s%s  %s" % (N, e, nome, F, linhas[e]))
     print()
@@ -707,7 +814,7 @@ def cmd_status():
         print("     se já fez, a próxima é a etapa 3 - %s: %s" % (ETAPAS[3][2], roteiro(3)))
     else:
         print("  %s➡️  Continue na etapa %d - %s:%s %s" % (N, proxima, ETAPAS[proxima][2], F, roteiro(proxima)))
-    print("  %sO detalhe de uma etapa, item por item: make conferir e=%d   (de 0 a 8)%s"
+    print("  %sO detalhe de uma etapa, item por item: make conferir e=%d   (de 0 a 9)%s"
           % (C, proxima if proxima is not None else 8, F))
     print()
     return 0

@@ -60,7 +60,7 @@ Dentro do `psql`:
 | `make conferir-dashboards` | `docker compose run --rm ferramentas python dashboard/metabase.py conferir` |
 | `make metabase-sync` | `docker compose run --rm ferramentas python dashboard/metabase.py sync` |
 
-> `make status` e `make conferir e=N` (N de 0 a 8) só **leem** o ambiente.
+> `make status` e `make conferir e=N` (N de 0 a 9) só **leem** o ambiente.
 > Eles reaproveitam as conferências das linhas de baixo: o `conferir e=3` e o
 > `e=6` usam o `verificador.py`; o `e=4` e o `e=7`, o `validar.py`; o `e=8`,
 > o `metabase.py`. O passo a passo está no

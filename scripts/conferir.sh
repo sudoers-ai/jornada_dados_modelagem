@@ -15,6 +15,7 @@
 #   scripts/conferir.sh 6   evoluir o dimensional    (modelagem/05_evolucao_dw)
 #   scripts/conferir.sh 7   o ETL novo               (etl)
 #   scripts/conferir.sh 8   dashboards               (dashboard)
+#   scripts/conferir.sh 9   regras de validacao      (validacao)
 #
 # As conferencias em si estao em tests/trilha.py.
 # ==========================================================================
@@ -23,11 +24,11 @@ cd "$(dirname "$0")/.." && . scripts/comum.sh
 
 e="${1:-}"
 case "$e" in
-  [0-8]) ;;
+  [0-9]) ;;
   *)
-    echo "uso: make conferir e=N   (N é a etapa, de 0 a 8)"
+    echo "uso: make conferir e=N   (N é a etapa, de 0 a 9)"
     echo "     0 ambiente | 1 legado | 2 demandas | 3 transacional | 4 histórico e streaming"
-    echo "     5 DW de hoje | 6 dimensional | 7 ETL novo | 8 dashboards"
+    echo "     5 DW de hoje | 6 dimensional | 7 ETL novo | 8 dashboards | 9 validação"
     exit 1 ;;
 esac
 

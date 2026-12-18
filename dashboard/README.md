@@ -1,6 +1,6 @@
 # 8️⃣ Dashboards — mostrar a quem decide
 
-> ⬅️ Anterior: [7. O ETL novo](../etl/README.md) · [README principal](../README.md) · Etapa 8 de 9
+> ⬅️ Anterior: [7. O ETL novo](../etl/README.md) · [README principal](../README.md) · Etapa 8 de 10
 
 O DW está certo e carregado. Mas a diretoria não abre o `psql`: ela abre o
 Metabase. E lá a situação é esta:
@@ -1085,9 +1085,9 @@ Mais em [docs/faq.md](../docs/faq.md).
 * [ ] `make conferir e=8` termina com **✅ Etapa 8 conferida**
 * [ ] Sei dizer qual conceito de modelagem está por trás de cada conserto
 
-Você terminou a trilha guiada. As três demandas estão respondidas, do banco
-transacional até o gráfico.
+As três demandas estão respondidas, do banco transacional até o gráfico. Falta
+um último passo: provar que esses dados são confiáveis.
 
 ---
 
-# ➡️ Continue em [desafios/desafios.md](../desafios/desafios.md)
+# ➡️ Continue em [9. Regras de validação em SQL](../validacao/README.md)

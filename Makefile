@@ -36,7 +36,8 @@ ajuda:  ## mostra esta ajuda
 	  | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[1m%-22s\033[0m %s\n", $$1, $$2}'
 	@echo ""
 	@echo "  Etapas do make conferir: 0 ambiente, 1 legado, 2 demandas, 3 transacional,"
-	@echo "  4 historico e streaming, 5 DW de hoje, 6 dimensional, 7 ETL novo, 8 dashboards"
+	@echo "  4 historico e streaming, 5 DW de hoje, 6 dimensional, 7 ETL novo, 8 dashboards,"
+	@echo "  9 regras de validacao em SQL"
 	@echo ""
 
 # ---------------------------------------------------------------- ambiente

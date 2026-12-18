@@ -238,7 +238,7 @@ make status
   ➡️  Você está no começo da trilha. As etapas 1 e 2 são de leitura e não deixam rastro:
      se ainda não fez, comece por modelagem/01_legado/README.md
      se já fez, a próxima é a etapa 3 - Evoluir o transacional: modelagem/03_evolucao_oltp/README.md
-  O detalhe de uma etapa, item por item: make conferir e=3   (de 0 a 8)
+  O detalhe de uma etapa, item por item: make conferir e=3   (de 0 a 9)
 ```
 
 Leia assim:
@@ -319,7 +319,8 @@ termina dizendo para onde ir.
 | 6 | [Evoluir o dimensional](./modelagem/05_evolucao_dw/README.md) | Recria o star schema: 7 dimensões e 4 fatos | `make conferir-dw` sem pendências |
 | 7 | [O ETL novo](./etl/README.md) | Transforma o transacional em dimensional, passo a passo | `make etl` e `make validar` sem falhas |
 | 8 | [Dashboards](./dashboard/README.md) | Conserta os painéis antigos e cria os novos | `make conferir-dashboards` sem pendências |
-| 9 | [Desafios](./desafios/desafios.md) | Júnior, Pleno e Sênior | Os seus entregáveis |
+| 9 | [Regras de validação em SQL](./validacao/README.md) | Escreve regras de validação em SQL e revisa uma consulta sugerida por IA | `make conferir e=9` sem itens a corrigir |
+| 10 | [Desafios](./desafios/desafios.md) | Júnior, Pleno e Sênior | Os seus entregáveis |
 
 Tempo estimado: 6 a 8 horas, que podem ser divididas em várias aulas. O
 ambiente guarda o seu progresso entre uma aula e outra.
@@ -360,7 +361,7 @@ make conferir e=4    # fiz certo?      uma etapa (aqui, a 4), item por item
   8 dashboards    ⬜ Metabase sincronizado   ⬜ antigos consertados   ⬜ Antifraude   ⬜ Logística   ⬜ Ciclo do pedido
 
   ➡️  Continue na etapa 6 - Evoluir o dimensional: modelagem/05_evolucao_dw/README.md
-  O detalhe de uma etapa, item por item: make conferir e=6   (de 0 a 8)
+  O detalhe de uma etapa, item por item: make conferir e=6   (de 0 a 9)
 ```
 
 ✅ é o que já está feito, ⬜ o que falta, e a linha com ➡️ diz qual roteiro
@@ -409,6 +410,7 @@ O que cada conferência olha:
 | `make conferir e=6` | [Evoluir o dimensional](./modelagem/05_evolucao_dw/README.md) | o dimensional igual ao modelo |
 | `make conferir e=7` | [O ETL novo](./etl/README.md) | a ponte, a staging, as 7 dimensões e os 4 fatos com linhas, e o DW fechando com o transacional |
 | `make conferir e=8` | [Dashboards](./dashboard/README.md) | todos os gráficos rodando, os antigos consertados e os 3 dashboards novos |
+| `make conferir e=9` | [Regras de validação em SQL](./validacao/README.md) | as quatro regras de validação batendo com a conta feita na hora |
 
 ### Voltando para a aula seguinte
 

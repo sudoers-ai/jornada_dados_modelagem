@@ -1,6 +1,6 @@
 # 1️⃣ Conhecer o legado
 
-> ⬅️ [README principal](../../README.md) · Etapa 1 de 9
+> ⬅️ [README principal](../../README.md) · Etapa 1 de 10
 
 Antes de mudar qualquer coisa, um bom modelador entende o que já existe. Nesta
 etapa você **não altera nada**: só olha. O objetivo é sair daqui sabendo

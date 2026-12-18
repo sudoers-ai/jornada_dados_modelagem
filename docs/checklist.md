@@ -92,14 +92,22 @@ parou, e `make conferir e=N` confere a etapa `N`, item por item.
 * [ ] Dashboards **Antifraude**, **Logística** e **Ciclo do pedido** criados
 * [ ] `make conferir-dashboards`: **Dashboards conferidos**
 * [ ] `make conferir e=8`: **Etapa 8 conferida**
+
+### 9) Regras de validação em SQL
+
+* [ ] Li a consulta sugerida por IA em `validacao/regras.sql` e entendi as quatro regras
+* [ ] `make sql-oltp f=validacao/regras.sql` criou a view `validacao.regras`
+* [ ] `make conferir e=9` apontou a regra com defeito
+* [ ] Corrigi **só** a regra errada e salvei
+* [ ] `make conferir e=9`: **Etapa 9 conferida**
 * [ ] `make status` termina com **🏁 Trilha guiada concluída**
 
-### 9) Desafios
+### 10) Desafios
 
 * [ ] Escolhi o meu nível em [desafios/desafios.md](../desafios/desafios.md)
 * [ ] Entregáveis prontos
 
-### 10) Chamados do dia a dia
+### 11) Chamados do dia a dia
 
 * [ ] `make cenarios` lista os chamados do Júnior, do Pleno e do Sênior
 * [ ] `make conferir c=j1`: **Chamado j1 resolvido**

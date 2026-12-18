@@ -1,6 +1,6 @@
 # 7️⃣ O ETL novo — transformando o dado
 
-> ⬅️ Anterior: [6. Evoluir o dimensional](../modelagem/05_evolucao_dw/README.md) · [README principal](../README.md) · Etapa 7 de 9
+> ⬅️ Anterior: [6. Evoluir o dimensional](../modelagem/05_evolucao_dw/README.md) · [README principal](../README.md) · Etapa 7 de 10
 
 Você tem dois modelos: o transacional cheio, o dimensional vazio. O que liga
 um ao outro é o **ETL**.

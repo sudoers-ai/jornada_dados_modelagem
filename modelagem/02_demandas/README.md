@@ -1,6 +1,6 @@
 # 2️⃣ As três demandas
 
-> ⬅️ Anterior: [1. Conhecer o legado](../01_legado/README.md) · [README principal](../../README.md) · Etapa 2 de 9
+> ⬅️ Anterior: [1. Conhecer o legado](../01_legado/README.md) · [README principal](../../README.md) · Etapa 2 de 10
 
 Nesta etapa você ainda **não digita nenhum comando**. Você lê. Modelagem é,
 antes de tudo, entender o negócio: uma tabela mal pensada custa muito mais
