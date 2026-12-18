@@ -236,10 +236,15 @@ def conferir_validacao(cur):
     except psycopg2.Error:
         return True, None
 
+    viewdef = um(cur, "SELECT pg_get_viewdef('validacao.regras')")
+
     resultados = []
     for regra, (sql_esp, sql_enc) in REGRAS_VALIDACAO.items():
         if regra not in gravado:
             resultados.append((regra, False, "falta esta regra na view"))
+            continue
+        if "itens_pedidos" in sql_enc and "itens_pedidos" not in viewdef:
+            resultados.append((regra, False, "a regra 3 precisa contar a partir dos itens"))
             continue
         esp, enc = um(cur, sql_esp), um(cur, sql_enc)
         g_esp, g_enc, g_ok = gravado[regra]
@@ -250,7 +255,9 @@ def conferir_validacao(cur):
         elif g_ok != (enc == esp):
             resultados.append((regra, False, "a coluna ok está errada (ok é encontrado = esperado)"))
         elif enc != esp:
-            resultados.append((regra, False, "não passou: esperado=%s, encontrado=%s" % (esp, enc)))
+            resultados.append((regra, None,
+                               "a sua regra achou um problema nos dados: esperado=%s, encontrado=%s; "
+                               "se há um chamado aberto, é ele" % (esp, enc)))
         else:
             resultados.append((regra, True, None))
     return True, resultados
@@ -624,8 +631,10 @@ def etapa9():
         return
 
     for regra, ok, msg in resultados:
-        if ok:
+        if ok is True:
             passou("regra \"%s\"" % regra)
+        elif ok is None:
+            lembrete("regra \"%s\": %s" % (regra, msg))
         else:
             falhou("regra \"%s\": %s (revise validacao/regras.sql)" % (regra, msg))
 
@@ -789,22 +798,19 @@ def cmd_status():
         feita[9] = False
         linhas[9] = item(False, "a view validacao.regras está ilegível")
     else:
-        passaram = sum(1 for _, ok, _ in res_v if ok)
-        feita[9] = passaram == len(res_v)
+        erros = sum(1 for _, ok, _ in res_v if ok is False)
+        passaram = sum(1 for _, ok, _ in res_v if ok is not False)
+        feita[9] = erros == 0
         linhas[9] = item(feita[9], "%d de %d regras de validação ok" % (passaram, len(res_v)))
 
     for e, nome, _, _ in ETAPAS:
         print("  %s%d %-12s%s  %s" % (N, e, nome, F, linhas[e]))
     print()
 
-    # a proxima etapa a fazer = a primeira, na ordem, que ainda nao esta pronta
-    proxima = next((e for e in sorted(feita) if not feita[e]), None)
+    # a proxima etapa a fazer = a primeira das que contam (3, 4, 6, 7 e 9) ainda nao pronta;
+    # as etapas 5 e 8 sao extras (opcionais) e nao prendem a conclusao da trilha
+    proxima = next((e for e in (3, 4, 6, 7, 9) if not feita[e]), None)
     intocado = len(pend_oltp) == len(conferir_do_zero())
-    if proxima == 8 and feita[8] is None:
-        print("  %s➡️  As etapas 3 a 7 estão feitas, mas não deu para olhar a 8: o Metabase não respondeu.%s" % (N, F))
-        print("     Rode make subir, espere 1 a 2 minutos e rode make status de novo.")
-        print()
-        return 0
     if proxima is None:
         print("  %s🏁 Trilha guiada concluída.%s Agora são os desafios: %s" % (V, F, DESAFIOS))
     elif proxima == 3 and intocado:
@@ -815,7 +821,7 @@ def cmd_status():
     else:
         print("  %s➡️  Continue na etapa %d - %s:%s %s" % (N, proxima, ETAPAS[proxima][2], F, roteiro(proxima)))
     print("  %sO detalhe de uma etapa, item por item: make conferir e=%d   (de 0 a 9)%s"
-          % (C, proxima if proxima is not None else 8, F))
+          % (C, proxima if proxima is not None else 9, F))
     print()
     return 0
 
