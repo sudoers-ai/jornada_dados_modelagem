@@ -38,7 +38,7 @@ def main():
     exigir_modelagem(conn, "oltp")
 
     cursor = conn.cursor()
-    universo = gerar_universo(semente=SEMENTE, n_pedidos=total_pedidos)
+    universo = obter_universo(semente=SEMENTE, n_pedidos=total_pedidos)
     conferir_cadastro_base(cursor, universo)
 
     # 2) Ja existe historico?
