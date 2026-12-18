@@ -234,6 +234,7 @@ make status
   6 dimensional   ⬜ modelagem igual ao modelo (31 pendências)
   7 ETL novo      ⬜ ponte   ⬜ staging   ⬜ 7 dimensões   ⬜ 4 fatos
   8 dashboards    ⬜ Metabase sincronizado   ⬜ antigos consertados   ⬜ Antifraude   ⬜ Logística   ⬜ Ciclo do pedido
+  9 validação     ⬜ a consulta sugerida ainda não foi revisada
 
   ➡️  Você está no começo da trilha. As etapas 1 e 2 são de leitura e não deixam rastro:
      se ainda não fez, comece por modelagem/01_legado/README.md
@@ -365,6 +366,7 @@ make conferir e=4    # fiz certo?      uma etapa (aqui, a 4), item por item
   6 dimensional   ⬜ modelagem igual ao modelo (31 pendências)
   7 ETL novo      ⬜ ponte   ⬜ staging   ⬜ 7 dimensões   ⬜ 4 fatos
   8 dashboards    ⬜ Metabase sincronizado   ⬜ antigos consertados   ⬜ Antifraude   ⬜ Logística   ⬜ Ciclo do pedido
+  9 validação     ⬜ a consulta sugerida ainda não foi revisada
 
   ➡️  Continue na etapa 6 - Evoluir o dimensional: modelagem/05_evolucao_dw/README.md
   O detalhe de uma etapa, item por item: make conferir e=6   (de 0 a 9)

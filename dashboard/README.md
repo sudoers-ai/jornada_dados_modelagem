@@ -1018,7 +1018,7 @@ Conferindo a etapa 8 - Dashboards (dashboard/README.md)
   ✅ gráficos antigos consertados: nenhum carrega mais o erro de antes
   ✅ dashboard renomeado para Data Warehouse, gráfico novo no Transacional e os 3 dashboards novos no ar (Antifraude, Logística, Ciclo do pedido)
 
-✅ Etapa 8 conferida. Roteiro seguinte: desafios/desafios.md
+✅ Etapa 8 conferida. Roteiro seguinte: validacao/README.md
 ```
 
 Ela roda os mesmos gráficos do `make conferir-dashboards` e resume o
