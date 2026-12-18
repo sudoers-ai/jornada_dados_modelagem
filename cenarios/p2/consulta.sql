@@ -1,5 +1,5 @@
 -- ==========================================================================
--- Chamado p2: a taxa de recusa por forma de pagamento (Financeiro)
+-- Chamado p2: a taxa de recusa por forma de pagamento (Controladoria)
 --
 -- Este arquivo cria a view chamados.recusa_por_forma, no DW. Corrija AQUI
 -- (e crie o que faltar) e rode:

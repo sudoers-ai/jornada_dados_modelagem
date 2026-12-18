@@ -1,6 +1,6 @@
 # Qual forma de pagamento mais recusa?
 
-**De:** Patrícia, do Financeiro
+**De:** Rafaela, da Controladoria
 
 > Vamos renegociar as taxas com o banco e com a operadora de cartão, e preciso saber, por
 > forma de pagamento, quantas tentativas de pagamento fizemos, quantas foram recusadas e a
