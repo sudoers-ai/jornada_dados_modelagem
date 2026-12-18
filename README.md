@@ -104,7 +104,7 @@ que a disciplina começa.
 
 * [ ] **Docker** e **Docker Compose v2** (o comando é `docker compose`, com espaço)
 * [ ] **`make`** — todos os comandos da trilha começam com ele
-* [ ] ~3 GB de RAM livres e ~3 GB de disco para as imagens
+* [ ] ~4 GB de RAM livres e ~5 GB de disco para as imagens
 
 > **Você não precisa instalar Python, PostgreSQL nem biblioteca nenhuma.**
 > Tudo roda dentro de containers.
@@ -195,15 +195,27 @@ Tudo certo. Próximo passo: make subir
 > Se alguma porta estiver ocupada, a mensagem diz qual linha do arquivo `.env`
 > trocar. Não precisa mexer em mais nada.
 
-### 4. Suba o ambiente
+### 4. Instale e suba o ambiente
+
+Você vai precisar do Docker aberto. Só isso.
+
+<!-- rodar: shell -->
+```bash
+make instalar
+```
+
+O `make instalar` baixa as ferramentas prontas da Jornada (as imagens da
+família 2027.1 e os dados da Liga). Só na primeira vez — depois ficam guardadas
+no seu computador.
 
 <!-- rodar: shell -->
 ```bash
 make subir
 ```
 
-Na primeira vez ele baixa as imagens (uns 2 GB) e leva alguns minutos. Você
-verá o Docker criando a rede, os volumes e os containers, e no fim:
+O `make subir` liga os bancos e o Metabase e deixa tudo pronto com os dados da
+Liga. Na primeira vez leva alguns minutos. Você verá o Docker criando a rede,
+os volumes e os containers, e no fim:
 
 ```
 ...
@@ -216,6 +228,16 @@ verá o Docker criando a rede, os volumes e os containers, e no fim:
 
 O Metabase é o último a ficar pronto (de 15 segundos a 2 minutos, conforme a
 máquina). O comando espera por ele.
+
+> **Dica:** se um dia aparecer «há versão nova», é porque a Jornada melhorou as
+> ferramentas. Enquanto você estiver no meio de um desafio, nada muda. Quando
+> quiser atualizar, feche os desafios abertos e rode `make atualizar`.
+
+> **Já tinha este curso de antes?** O banco interno do Metabase passou do
+> PostgreSQL 14 para o 16, e o volume antigo não abre nele. Por isso o ambiente
+> sobe com um Metabase novo, com os dashboards do curso, e os dashboards que você
+> criou antes não são reaproveitados. O volume antigo fica sem uso até você rodar
+> `make limpar`, que apaga os dois. O transacional e o dimensional continuam os mesmos.
 
 ### 5. Confira que subiu
 
@@ -468,44 +490,69 @@ o próximo caso (um registro ruim novo, um reajuste novo, um pedido novo), e des
 
 > Quem é da Liga Sudoers (Os escolhidos) abre os chamados pela **Jornada**, na tela
 > **Meu trabalho**. Lá o chamado tem relógio, cada dica mostra o preço antes de abrir e
-> cada chamado resolvido vale 🪙 moedas da Liga.
+> cada chamado resolvido vale tokens de conhecimento da Liga.
 
 Para quem mantém o repositório: [como os chamados são feitos](./cenarios/README.md).
 
 ---
 
-## 📺 Recursos complementares
+<!-- videos:inicio apoio -->
+## 🎬 Cortes de apoio
 
-A playlist [Data Modeling - Jornada Engenheiro de Dados](https://www.youtube.com/watch?v=Kc-mmy8eMcA&list=PLD3-a_5KsN3mBrcfHfB8i3erZf_9eqfw8) mostra, em vídeo, o caminho do transacional ao dashboard no ambiente **antigo** do [`liga_sudoers`](https://github.com/sudoers-ai/liga_sudoers). É o ponto de partida desta disciplina: assista para entender o "antes", e use os roteiros para fazer o "depois". Cada etapa da trilha indica os vídeos que combinam com ela.
+Cortes rápidos sobre modelagem, qualidade e relatórios.
 
-- [Data Modeling 01 - Introdução ao ambiente](https://www.youtube.com/watch?v=Kc-mmy8eMcA&list=PLD3-a_5KsN3mBrcfHfB8i3erZf_9eqfw8&index=1)  
-- [Mapa Engenharia de Dados 01 - Roadmap de aprendizado](https://www.youtube.com/watch?v=5kRAXMmogT4&list=PLD3-a_5KsN3mBrcfHfB8i3erZf_9eqfw8&index=2)  
-- [Data Modeling 02 - DER e ambiente transacional](https://www.youtube.com/watch?v=_fgJFmmQVaU&list=PLD3-a_5KsN3mBrcfHfB8i3erZf_9eqfw8&index=3)  
-- [Data Modeling 03 - Entendendo o transacional e suas limitações na modelagem analítica](https://www.youtube.com/watch?v=5o1Dxz91rKY&list=PLD3-a_5KsN3mBrcfHfB8i3erZf_9eqfw8&index=4)  
-- [Data Modeling 04 - Dashboards operacionais](https://www.youtube.com/watch?v=ZLtfLNKB3l4&list=PLD3-a_5KsN3mBrcfHfB8i3erZf_9eqfw8&index=5)  
-- [Data Modeling 05 - Avançando para uma modelagem dimensional](https://www.youtube.com/watch?v=DZi_7rLBguk&list=PLD3-a_5KsN3mBrcfHfB8i3erZf_9eqfw8&index=6)  
-- [Data Modeling 06 - Construindo meu Data Warehouse (DW)](https://www.youtube.com/watch?v=7iB8tvWbVpw&list=PLD3-a_5KsN3mBrcfHfB8i3erZf_9eqfw8&index=7)  
-- [Data Modeling 07 - O poder do ETL e do SQL para manipular os dados](https://www.youtube.com/watch?v=DHinno_tFmc&list=PLD3-a_5KsN3mBrcfHfB8i3erZf_9eqfw8&index=8)  
-- [Data Modeling 08 - Movendo dados com ETL](https://www.youtube.com/watch?v=QoO1Q0JsrBs&list=PLD3-a_5KsN3mBrcfHfB8i3erZf_9eqfw8&index=9)  
-- [Data Modeling 09 - Brincando com as ferramentas de BI](https://www.youtube.com/watch?v=BgMohyMNDxo&list=PLD3-a_5KsN3mBrcfHfB8i3erZf_9eqfw8&index=10)  
-- [Data Modeling 10 - Fazendo dashboards analíticos](https://www.youtube.com/watch?v=pW93kToeiUE&list=PLD3-a_5KsN3mBrcfHfB8i3erZf_9eqfw8&index=11)  
+**Contrato e qualidade de dados**
 
-**Para reforçar a base** (opcional)
-- [OLTP vs OLAP](https://www.youtube.com/watch?v=gELwHl7hJEM&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT) (7 min) — por que existem dois bancos (antes da etapa 5)  
-- [Dimensional](https://www.youtube.com/watch?v=xNRn1fO6GHY&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT) (4 min) — como a modelagem transforma dado em informação (antes da etapa 6)  
-- [SQL Básico 15 - Fazendo DDL's](https://www.youtube.com/watch?v=BRz-hU7FLr0&list=PLD3-a_5KsN3nuXukrq8kCYtxnZR4FD2nJ) (14 min) — `CREATE`, `ALTER` e `DROP`, o que você mais usa nas etapas 3 e 6  
-- [SQL Básico 17 - Usando SEQUENCES](https://www.youtube.com/watch?v=5Eu1-3-GqdM&list=PLD3-a_5KsN3nuXukrq8kCYtxnZR4FD2nJ) (6 min) — o que há por trás do `serial` das chaves `sk_` (antes da etapa 6)  
-- [SQL Básico 19 - Fazendo Join's](https://www.youtube.com/watch?v=HuS5hTzjzTI&list=PLD3-a_5KsN3nuXukrq8kCYtxnZR4FD2nJ) (10 min) — o ETL inteiro é feito de junções (antes da etapa 7)  
-- [SQL Básico 21 - Usando GROUP BY e HAVING](https://www.youtube.com/watch?v=OqJ2-qvVWQk&list=PLD3-a_5KsN3nuXukrq8kCYtxnZR4FD2nJ) (6 min) — para os agregados da etapa 7 e os gráficos da etapa 8  
-- [A História do Bit, capítulo 4 - Da Tábua de Argila ao Data Vault](https://www.youtube.com/watch?v=N4nfVag-UWY&list=PLN6BLxkzCZuM) (2 min) — por curiosidade: como a humanidade organiza o conhecimento  
+- [Contrato de Dados  Evite Problemas e Colabore Melhor](https://www.youtube.com/shorts/34VocKcma38)
 
-**📖 Artigos**
+**Relatórios e dashboards com propósito**
 
-Para ler com calma, no Medium, ou assistir na playlist
-[A História do Bit](https://www.youtube.com/playlist?list=PLN6BLxkzCZuM) (opcional):
+- [A VERDADE sobre Visualizações e Modelos de Dados!](https://www.youtube.com/shorts/ewjuzvpufPY)
+- [A Verdade sobre Ciência de Dados e Relatórios!](https://www.youtube.com/shorts/KFOzX4FDQ5M)
 
-- [A importância da modelagem](https://medium.com/@aquino.vale/a-import%C3%A2ncia-da-modelagem-359a7df80d80): Star Schema, Snowflake e Data Vault
-- [Da Tábua de Argila ao Data Vault](https://medium.com/@aquino.vale/cap%C3%ADtulo-4-a-forma-do-conhecimento-da-t%C3%A1bua-de-argila-ao-data-vault-7ab29ea18c50): do registro transacional ao dimensional · [📺 vídeo](https://www.youtube.com/watch?v=N4nfVag-UWY&list=PLN6BLxkzCZuM)
+**Streaming de dados**
+
+- [Streaming de Dados](https://www.youtube.com/shorts/4Sd3pMO16Ak)
+
+**Do transacional ao analítico**
+
+- [A Revolução dos Dados  O Modelo Relacional de Edgar Francod](https://www.youtube.com/shorts/5RAxQiVBPfY)
+<!-- videos:fim apoio -->
+
+<!-- videos:inicio aprofundar -->
+## Para aprofundar
+
+A playlist [Data Modeling - Jornada Engenheiro de Dados](https://www.youtube.com/playlist?list=PLD3-a_5KsN3mBrcfHfB8i3erZf_9eqfw8) mostra, em vídeo, o caminho do transacional ao dashboard no ambiente **antigo** do [`liga_sudoers`](https://github.com/sudoers-ai/liga_sudoers). É o ponto de partida desta disciplina: assista para entender o antes, e use os roteiros para fazer o depois. Aulas que ainda não estão numa etapa gerada:
+
+**Ambiente e ponto de partida**
+
+- [Aula 03 -  Rodando Docker](https://www.youtube.com/watch?v=JjW6LEd0ExM)
+- [Mapa Engenharia de Dados 01 - Roadmap de aprendizado](https://www.youtube.com/watch?v=5kRAXMmogT4)
+
+**A História do Bit**
+
+- [Capítulo 04 — A Forma do Conhecimento: Da Tábua de Argila ao Data Vault](https://www.youtube.com/watch?v=N4nfVag-UWY)
+- [Capítulo 4 — A Forma do Conhecimento: Da Tábua de Argila ao Data Vault](https://medium.com/@aquino.vale/cap%C3%ADtulo-4-a-forma-do-conhecimento-da-t%C3%A1bua-de-argila-ao-data-vault-7ab29ea18c50) — artigo
+
+**Dos dados brutos à análise**
+
+- [Capítulo 05 — A Indústria da Transformação: Do Petróleo ao SQL](https://medium.com/@aquino.vale/cap%C3%ADtulo-05-a-ind%C3%BAstria-da-transforma%C3%A7%C3%A3o-do-petr%C3%B3leo-ao-sql-fce91374c7b0) — artigo
+- [Transformando dados em informação](https://medium.com/@aquino.vale/transformando-dados-em-informa%C3%A7%C3%A3o-393c8cb8298d) — artigo
+- [Capítulo 06 — A Era da Análise: Quando os Dados se Tornaram Território](https://medium.com/@aquino.vale/cap%C3%ADtulo-06-a-era-da-an%C3%A1lise-quando-os-dados-se-tornaram-territ%C3%B3rio-30b7c5f8585e) — artigo
+
+**Por que modelar**
+
+- [A importância da modelagem](https://medium.com/@aquino.vale/a-import%C3%A2ncia-da-modelagem-359a7df80d80) — artigo
+
+🇬🇧 Desafio Bilíngue: leia este artigo em inglês e converse sobre ele com o Cogno, em inglês, para ganhar a insígnia Bilíngue.
+
+- [The Importance of Modeling](https://medium.com/@aquino.vale/the-importance-of-modeling-da045d46822)
+- [Why a Data Mart?](https://medium.com/@aquino.vale/why-a-data-mart-9fc79c5e6d60)
+<!-- videos:fim aprofundar -->
+
+## 📺 Playlist
+
+Para assistir em vídeo, a playlist [A História do Bit](https://www.youtube.com/playlist?list=PLN6BLxkzCZuM) (opcional).
 
 Deixe seu like e comentário nos vídeos do YouTube, isso ajuda e incentiva nosso trabalho.
 

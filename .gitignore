@@ -9,3 +9,6 @@ saida/
 # chamados do dia a dia: o estado e os arquivos do aluno
 .cenarios/
 chamados/
+
+# familia/momento instalados (proteje quem esta no meio do curso)
+.liga.lock

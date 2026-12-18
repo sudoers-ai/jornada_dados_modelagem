@@ -1,6 +1,6 @@
 # Entrou um pedido com status "banana"
 
-**De:** Sueli, do Atendimento
+**De:** Carla, do Atendimento
 
 > Apareceu no painel um pedido com status **banana**. O cliente pagou: o atendente
 > digitou errado, e o certo é **pago**. Corrija esse pedido. E não pode acontecer de
@@ -17,3 +17,11 @@
 4. Confira: `make conferir c=j3`
 
 Não apague o pedido: ele é de verdade.
+
+<!-- videos:inicio -->
+## 💡 Dica de apoio (grátis)
+
+Esta dica é grátis: o material explica o conceito por trás do chamado, não a resposta.
+
+- [Qualidade de Dados  Negócio Define, Você Executa!](https://www.youtube.com/shorts/Hg0D4-jEIWA) — corte rápido
+<!-- videos:fim -->

@@ -1,0 +1,5 @@
+# Versao da familia de imagens e do momento de dados da Liga Sudoers.
+# A sentinela (make testar-docs) confere que o compose usa estas versoes.
+# NAO troque a mao: use "make atualizar" (ele protege quem tem chamado aberto).
+FAMILIA=2027.1
+MOMENTO=v1-padrao-2026-09

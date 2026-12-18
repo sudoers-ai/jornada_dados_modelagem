@@ -1,6 +1,6 @@
 # O cliente mudou de cidade, e as vendas antigas foram junto
 
-**De:** Marcos, do Comercial
+**De:** Eduardo, da Diretoria Comercial
 
 > No relatório de vendas por cidade (a view `chamados.vendas_por_cidade`, no DW), as compras
 > que a **Lívia Montenegro** fez quando morava em **Campinas (SP)** agora aparecem em

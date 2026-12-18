@@ -31,7 +31,7 @@ transação desfeita. O estado do aluno fica em
 * **A conferência não usa número fixo:** o histórico muda com o dia da carga, então a conta certa é
   feita na hora, a partir das tabelas.
 * **A última linha diz o que falta**, em português: é ela que a Jornada mostra.
-* **O repositório não sabe de moedas.** O relógio, o preço das dicas e as moedas são da Jornada.
+* **O repositório não sabe do placar.** O relógio, o preço das dicas e o placar são da Jornada.
 * **Sem solução aqui:** o repositório é público. As soluções ficam num lugar privado.
 
 ## Os três do Júnior
@@ -91,4 +91,5 @@ make testar-cenarios s=PASTA    # e roda PASTA/<c>.sh (a solução) e confere qu
 Com `s=PASTA`, cada `PASTA/<c>.errada*.sh` (uma solução errada ou pela metade) roda antes da certa e
 precisa ser **recusada**; depois de cada uma, o chamado é aberto de novo. Se existir
 `PASTA/<c>.limpar.sh`, ele roda depois de cada solução (no `j3`, apaga a regra). O teste guarda e
-devolve o estado do aluno.
+devolve o estado do aluno, mas esvazia `chamados/` e `.cenarios/` enquanto roda; por isso só roda
+com `SIM=1` (no GitHub, o `CI=true` já basta). Uma pasta `s=PASTA` que não existe para o teste com erro.

@@ -18,7 +18,8 @@ fi
 
 containers=$(docker ps -a --filter "label=com.docker.compose.project=$projeto" --format '{{.Names}}' 2>/dev/null | sort)
 volumes=""
-for v in $(docker compose $PERFIS config --volumes 2>/dev/null | sort); do
+# metabase_db_data: volume de antes da versão nova (Postgres 14), já sem uso
+for v in $(docker compose $PERFIS config --volumes 2>/dev/null | sort) metabase_db_data; do
   volumes="$volumes $(docker volume ls -q --filter "label=com.docker.compose.project=$projeto" --filter "label=com.docker.compose.volume=$v" 2>/dev/null)"
 done
 volumes=$(echo $volumes)
@@ -34,7 +35,8 @@ for v in $volumes; do
   case "$v" in
     *_pgdata_oltp) o="o transacional" ;;
     *_pgdata_dw) o="o Data Warehouse" ;;
-    *_metabase_db_data) o="os seus dashboards do Metabase" ;;
+    *_metabase_db_data_pg16) o="os seus dashboards do Metabase" ;;
+    *_metabase_db_data) o="Metabase de antes da versão nova (já sem uso)" ;;
     *) o="" ;;
   esac
   printf "  volume     %-40s %s\n" "$v" "$o"
@@ -53,6 +55,12 @@ fi
 if ! docker compose $PERFIS down -v; then
   echo; echo -e "  ${R}❌${F} o Docker não conseguiu apagar tudo: leia a mensagem acima e rode make limpar de novo."; echo; exit 1
 fi
+# o down -v só apaga os volumes do compose atual: sobram os de antes da versão nova
+for v in $volumes; do
+  if docker volume inspect "$v" >/dev/null 2>&1 && ! docker volume rm "$v" >/dev/null; then
+    echo; echo -e "  ${R}❌${F} o Docker não conseguiu apagar o volume antigo $v: rode make limpar de novo."; echo; exit 1
+  fi
+done
 echo
 echo -e "  ${V}✅${F} ambiente apagado. Para recomeçar: make subir"
 echo

@@ -1,5 +1,5 @@
 -- ==========================================================================
--- Chamado j2: o relatorio de clientes (Relacionamento)
+-- Chamado j2: o relatorio de clientes (CRM)
 --
 -- Este arquivo cria a view chamados.clientes_compras. Corrija AQUI e rode:
 --     make sql-oltp f=chamados/j2.sql

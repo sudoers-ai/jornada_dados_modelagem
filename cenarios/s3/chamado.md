@@ -1,6 +1,6 @@
 # A carga copia tudo, todo dia
 
-**De:** Renata, DBA do transacional
+**De:** Diego, da Engenharia de Dados
 
 > A réplica de pedidos do time de BI (a tabela `chamados.pedidos`, no DW) é refeita do zero
 > toda noite pelo `chamados/s3.sql`: ele apaga tudo e copia de novo todos os pedidos do

@@ -17,7 +17,7 @@ from datetime import datetime
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from gerador.liga_sudoers_gen import gerar_universo  # noqa: E402
+from gerador.momento_loader import obter_universo  # noqa: E402
 
 HOJE_GERADOR = datetime(2026, 9, 1, 12, 0, 0)   # o "hoje" fixo do gerador
 SAIDA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
@@ -29,7 +29,7 @@ def q(v):
 
 
 def main():
-    u = gerar_universo()   # sempre o universo padrao: semente 42
+    u = obter_universo()   # o momento congelado (semente 42), ou gera se nao montado
     with open(SAIDA, "w", encoding="utf-8") as fh:
         w = fh.write
         w("-- ==========================================================================\n")

@@ -1,6 +1,6 @@
 # O ETL para toda noite no mesmo ponto
 
-**De:** Paulo, do plantão de dados
+**De:** Diego, da Engenharia de Dados
 
 > Há três noites a carga do DW (`make etl`) para no mesmo lugar, e o painel da diretoria
 > amanhece com os números de anteontem. De manhã eu rodo de novo, e ela para no mesmo ponto.

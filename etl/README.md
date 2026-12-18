@@ -23,10 +23,17 @@ o que acontece com o dado no caminho do transacional até o dimensional.
 | **T** — *Transform* | Mudar a forma do dado | Dentro de cada passo, de 02 a 12 |
 | **L** — *Load* | Gravar no destino | O `INSERT` ou `MERGE` no fim de cada passo |
 
-> 📺 **Para assistir antes** (opcional, ~17 min). Os vídeos mostram o ambiente **antigo** do `liga_sudoers` (6 tabelas, ETL no Apache Hop): é o ponto de partida desta disciplina, não o passo a passo desta etapa.
->
-> - [Data Modeling 07 - O poder do ETL e do SQL para manipular os dados](https://www.youtube.com/watch?v=DHinno_tFmc&list=PLD3-a_5KsN3mBrcfHfB8i3erZf_9eqfw8&index=8)
-> - [Data Modeling 08 - Movendo dados com ETL](https://www.youtube.com/watch?v=QoO1Q0JsrBs&list=PLD3-a_5KsN3mBrcfHfB8i3erZf_9eqfw8&index=9)
+> Os vídeos desta etapa mostram o ambiente **antigo** do `liga_sudoers` (6 tabelas, ETL no Apache Hop): são o ponto de partida desta disciplina, não o passo a passo desta etapa.
+
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [ETL ou ELT? A escolha certa faz diferença!](https://www.youtube.com/shorts/mx1U1QcI9pk) — corte rápido
+- [Data Modeling 07 - O Poder do ETL e do SQL para manipular os dados.](https://www.youtube.com/watch?v=DHinno_tFmc)
+- [Data Modeling 08 - Movendo Dados com ETL](https://www.youtube.com/watch?v=QoO1Q0JsrBs)
+- [Curso de SQL Básico 19 - Fazendo Join's](https://www.youtube.com/watch?v=HuS5hTzjzTI)
+- [Curso de SQL Básico 21 - Usando GROUP BY e HAVING](https://www.youtube.com/watch?v=OqJ2-qvVWQk)
+<!-- videos:fim -->
 
 ---
 

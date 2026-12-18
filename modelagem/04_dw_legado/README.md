@@ -9,10 +9,16 @@ e olha os dashboards funcionando. Depois, com três consultas, descobre que
 eles estão errados há muito tempo — e que o erro não é de SQL. É de
 **modelagem**.
 
-> 📺 **Para assistir antes** (opcional, ~9 min). Os vídeos mostram o ambiente **antigo** do `liga_sudoers` (6 tabelas, ETL no Apache Hop): é o ponto de partida desta disciplina, não o passo a passo desta etapa.
->
-> - [Data Modeling 05 - Avançando para uma modelagem dimensional](https://www.youtube.com/watch?v=DZi_7rLBguk&list=PLD3-a_5KsN3mBrcfHfB8i3erZf_9eqfw8&index=6)
-> - [Data Modeling 06 - Construindo meu Data Warehouse (DW)](https://www.youtube.com/watch?v=7iB8tvWbVpw&list=PLD3-a_5KsN3mBrcfHfB8i3erZf_9eqfw8&index=7)
+> Os vídeos desta etapa mostram o ambiente **antigo** do `liga_sudoers` (6 tabelas, ETL no Apache Hop): são o ponto de partida desta disciplina, não o passo a passo desta etapa.
+
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [ETL ou ELT? A escolha certa faz diferença!](https://www.youtube.com/shorts/mx1U1QcI9pk) — corte rápido
+- [Aula 09 -  OLTP vs OLAP](https://www.youtube.com/watch?v=gELwHl7hJEM)
+- [Data Modeling 07 - O Poder do ETL e do SQL para manipular os dados.](https://www.youtube.com/watch?v=DHinno_tFmc)
+- [Data Modeling 08 - Movendo Dados com ETL](https://www.youtube.com/watch?v=QoO1Q0JsrBs)
+<!-- videos:fim -->
 
 ---
 
@@ -46,6 +52,8 @@ LIMIT 4;
  Brinquedos | 2026-04-01 |   640642.10
 (4 rows)
 ```
+
+(Os valores e o mês dependem da janela de 180 dias — mudam conforme o dia em que você rodou. O que importa é a forma da consulta: na seção 5.3 o DW dá exatamente a mesma resposta.)
 
 Funciona. Mas repare no que foi preciso:
 
@@ -191,6 +199,8 @@ SELECT (SELECT sum(total) FROM fato_pedidos)       AS faturamento_no_dashboard,
 (1 row)
 ```
 
+(Os dois totais dependem do volume de dados e do streaming; o que importa é a proporção — cerca de 3,67× — e ela se mantém.)
+
 **O dashboard mostra quase quatro vezes o faturamento real.** A diretoria toma
 decisões com esse número.
 
@@ -292,6 +302,8 @@ ORDER BY sk_produto;
         201 |  1 | Tempore Automotivo 1 | 2026-10-13 18:28:00.122675
 (2 rows)
 ```
+
+(As `sk_produto` e os horários de `updated_at` serão outros no seu banco; o que importa é que o produto 1 passou a ter duas linhas.)
 
 O produto 1 agora tem **duas linhas** na dimensão. O ETL antigo percebeu que
 o produto mudou e inseriu uma versão nova — o que seria uma boa ideia, se ele

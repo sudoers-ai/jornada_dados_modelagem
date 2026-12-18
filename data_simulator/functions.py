@@ -27,6 +27,7 @@ from gerador.liga_sudoers_gen import (                     # noqa: E402
     MODELOS_DISPOSITIVO, UF_LEGITIMAS, UF_SUSPEITAS, _device_id, _geo_da_uf,
     _so_do_modelo, _telefone, gerar_universo)
 from verificador import config_conexao, exigir_modelagem   # noqa: E402,F401
+from gerador.momento_loader import obter_universo          # noqa: E402
 
 V, A, R, C, N, F = "\033[92m", "\033[93m", "\033[91m", "\033[90m", "\033[1m", "\033[0m"
 

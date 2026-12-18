@@ -218,6 +218,15 @@ transacional é quase sempre **acrescentar**, raramente trocar.
 > o que conferir). A prova é a lista acima. A partir da etapa 3, cada etapa
 > termina com um `make conferir e=N`.
 
+> Os vídeos desta etapa mostram o ambiente **antigo** do `liga_sudoers` (6 tabelas, ETL no Apache Hop): são o ponto de partida desta disciplina, não o passo a passo desta etapa.
+
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Relatórios ou Dashboards  A Verdade Sobre Dados!](https://www.youtube.com/shorts/Ps6pYTzwkXc) — corte rápido
+- [Data Modeling 01 - Introdução ao ambiente](https://www.youtube.com/watch?v=Kc-mmy8eMcA)
+<!-- videos:fim -->
+
 ---
 
 # ➡️ Continue em [modelagem/03_evolucao_oltp/README.md](../03_evolucao_oltp/README.md)

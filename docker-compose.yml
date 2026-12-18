@@ -22,7 +22,7 @@ services:
 
 #### Banco TRANSACIONAL (OLTP) - nasce com a modelagem LEGADA (6 tabelas)
   postgres_oltp:
-    image: postgres:16
+    image: pgvector/pgvector:pg16
     container_name: modelagem_oltp
     environment:
       <<: *fuso
@@ -45,7 +45,7 @@ services:
 
 #### Banco DIMENSIONAL (DW) - nasce com o star schema LEGADO (vazio)
   postgres_dw:
-    image: postgres:16
+    image: pgvector/pgvector:pg16
     container_name: modelagem_dw
     environment:
       <<: *fuso
@@ -100,7 +100,7 @@ services:
     networks: [modelagem_net]
 
   metabase_db:
-    image: postgres:14
+    image: pgvector/pgvector:pg16
     container_name: modelagem_metabase_db
     environment:
       <<: *fuso
@@ -108,7 +108,7 @@ services:
       POSTGRES_PASSWORD: metabase
       POSTGRES_DB: metabase
     volumes:
-      - metabase_db_data:/var/lib/postgresql/data
+      - metabase_db_data_pg16:/var/lib/postgresql/data
       - ./dashboard/metabase_db/01_metabase_backup.sql:/docker-entrypoint-initdb.d/01_metabase_backup.sql:ro
       - ./dashboard/metabase_db/02_ajustes_modelagem.sql:/docker-entrypoint-initdb.d/02_ajustes_modelagem.sql:ro
     healthcheck:
@@ -118,11 +118,22 @@ services:
       retries: 30
     networks: [modelagem_net]
 
+#### Dados da Liga: o MOMENTO congelado (unificacao 2027.1). Entrega os CSV
+#### do universo num volume; o gerador do curso le deles (ver gerador/momento_loader.py).
+#### NAO sobe no `docker compose up`: so quando a caixa de ferramentas o pede.
+  liga-dados:
+    image: ghcr.io/sudoers-ai/liga-dados:${MOMENTO:-v1-padrao-2026-09}
+    container_name: modelagem_dados
+    profiles: ["ferramentas", "streaming"]
+    command: ["true"]
+    volumes:
+      - momento:/momento
+    networks: [modelagem_net]
+
 #### Caixa de ferramentas: historico, streaming, conferencia e validacao.
 #### Tem `profiles`, entao NAO sobe no `docker compose up`. So quando chamada.
   ferramentas: &ferramentas
-    build: ./ferramentas
-    image: jornada_dados_modelagem/ferramentas
+    image: ghcr.io/sudoers-ai/liga-base:${FAMILIA:-2027.1}
     profiles: ["ferramentas"]
     environment:
       <<: *fuso
@@ -131,14 +142,20 @@ services:
       METABASE_URL: http://metabase:3000
       SEMENTE: "${SEMENTE:-42}"
       N_PEDIDOS: "${N_PEDIDOS:-5000}"
+      LIGA_MOMENTO_DIR: /momento/${MOMENTO:-v1-padrao-2026-09}
     volumes:
       - ./:/app
+      - momento:/momento:ro
     working_dir: /app
+    depends_on:
+      liga-dados:
+        condition: service_completed_successfully
     networks: [modelagem_net]
 
 #### O mesmo streaming, mas em segundo plano (`make streaming-fundo`)
   streaming:
     <<: *ferramentas
+    image: ghcr.io/sudoers-ai/liga-base:${FAMILIA:-2027.1}
     container_name: modelagem_streaming
     profiles: ["streaming"]
     command: ["python", "data_simulator/liga_sudoers_streaming.py"]
@@ -151,4 +168,7 @@ networks:
 volumes:
   pgdata_oltp:
   pgdata_dw:
-  metabase_db_data:
+  # _pg16: nome novo de proposito. O volume antigo (Postgres 14) nao sobe com o
+  # Postgres 16; com o nome novo, quem ja tinha o curso ganha um Metabase novo.
+  metabase_db_data_pg16:
+  momento:

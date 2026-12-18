@@ -1,6 +1,6 @@
 # Faltam clientes no relatório
 
-**De:** Bruno, do Relacionamento
+**De:** Clara, do CRM
 
 > Hoje entraram 3 clientes novos, e eles não aparecem no relatório de clientes, a view
 > `chamados.clientes_compras`. Vou mandar a campanha de boas-vindas justamente para

@@ -1,6 +1,6 @@
 # O painel leva uma eternidade para abrir
 
-**De:** Rafael, da Logística
+**De:** Paulo, da Logística
 
 > Desde que a integração com as transportadoras entrou, o painel da Logística demora um
 > tempão para abrir, e a equipe fica olhando para a tela. O painel são as quatro views

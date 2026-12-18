@@ -677,6 +677,17 @@ Mais em [docs/faq.md](../../docs/faq.md).
 
 Você tem um modelo. Falta a prova de que ele funciona com dado de verdade.
 
+> Os vídeos desta etapa mostram o ambiente **antigo** do `liga_sudoers` (6 tabelas, ETL no Apache Hop): são o ponto de partida desta disciplina, não o passo a passo desta etapa.
+
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Revolucionando o mundo dos bancos de dados A evolução do modelo relacional](https://www.youtube.com/shorts/fdaLBW1Mcv8) — corte rápido
+- [Data Modeling 02 - DER e ambiente transacional](https://www.youtube.com/watch?v=_fgJFmmQVaU)
+- [Aula 02 - Transacional](https://www.youtube.com/watch?v=e5jm15ui1T0)
+- [Curso de SQL Básico 15 - Fazendo DDL's](https://www.youtube.com/watch?v=BRz-hU7FLr0)
+<!-- videos:fim -->
+
 ---
 
 # ➡️ Continue em [data_simulator/README.md](../../data_simulator/README.md)

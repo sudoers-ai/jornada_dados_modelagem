@@ -12,7 +12,27 @@
 # ==========================================================================
 .DEFAULT_GOAL := ajuda
 SHELL := /bin/bash
+
 DC    := docker compose
+
+# Familia de imagens e momento de dados (peca comum: NAO edite liga.mk).
+# liga.mk le liga.versao (FAMILIA e MOMENTO) e exporta as duas para o compose.
+# Alvos de familia/momento: instalar, atualizar, restaurar-momento,
+# conferir-momento, liga-momento-instalado. O "banco" cujo momento o liga.mk
+# cuida e o transacional; o momento congelado (os CSV do universo) e lido
+# pelo gerador do curso (ver gerador/momento_loader.py).
+LIGA_SERVICO_BANCO := postgres_oltp
+LIGA_VOLUME_BANCO  := pgdata_oltp
+LIGA_DB_USER       := sudoers
+LIGA_DB_NAME       := liga_sudoers
+LIGA_CMD_MOMENTO    = $(DC) --progress quiet run --rm -T ferramentas sh -lc 'ls /momento 2>/dev/null | head -1'
+# Aqui o momento nao vem de uma tabela do banco: vem da pasta /momento da caixa de
+# ferramentas. Nao existe "base de antes do momento"; se a leitura veio vazia, o
+# problema e Docker fechado ou imagem ausente. Por isso este comando sempre falha, e o
+# conferir-momento diz "Ele esta no ar? (make subir)". Acompanha o LIGA_CMD_MOMENTO.
+LIGA_CMD_BANCO_RESPONDE := false
+include liga.mk
+
 FERR  := $(DC) --progress quiet run --rm ferramentas
 PSQL_OLTP := psql -P pager=off -v ON_ERROR_STOP=1 -U sudoers -d liga_sudoers
 PSQL_DW   := psql -P pager=off -v ON_ERROR_STOP=1 -U sudoers -d liga_sudoers_dw
@@ -26,13 +46,14 @@ $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
         psql-oltp psql-dw sql-oltp sql-dw conferir-oltp conferir-dw cenario dica cenarios testar-cenarios \
         historico streaming streaming-fundo streaming-parar streaming-logs \
         etl-legado etl etl-passo validar metabase-sync conferir-dashboards \
-        gabarito-oltp gabarito-dw gabarito-dashboards reset-oltp reset-dw
+        gabarito-oltp gabarito-dw gabarito-dashboards reset-oltp reset-dw \
+        testar-docs testar-sem-solucao testar-com-solucao atualizar guarda-prova solucoes-existem
 
 ajuda:  ## mostra esta ajuda
 	@echo ""
 	@echo "  Liga Sudoers - Modelagem de Dados"
 	@echo "  ---------------------------------------------------------------"
-	@grep -E '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
+	@grep -hE '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
 	  | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[1m%-22s\033[0m %s\n", $$1, $$2}'
 	@echo ""
 	@echo "  Etapas do make conferir: 0 ambiente, 1 legado, 2 demandas, 3 transacional,"
@@ -44,9 +65,8 @@ ajuda:  ## mostra esta ajuda
 verificar:   ## confere Docker, portas e memoria ANTES de subir
 	@bash scripts/verificar.sh
 
-subir:       ## sobe os bancos e o Metabase e espera ficarem prontos
-	$(DC) up -d --build
-	@$(DC) build -q ferramentas
+subir: .liga.lock liga-aviso  ## sobe os bancos e o Metabase e espera ficarem prontos
+	$(DC) up -d
 	@echo "aguardando os containers ficarem prontos (o Metabase leva 1 a 2 minutos)..."
 	@bash scripts/esperar.sh tudo
 	@echo ""
@@ -203,3 +223,54 @@ cenarios:    ## os chamados do dia a dia: abertos, resolvidos e as dicas vistas
 
 testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA testa tambem as solucoes
 	@bash scripts/testar_cenarios.sh $(s)
+
+# ---- atualizar: recusa com chamado aberto (.cenarios/<c>.aberto) ----
+# Sobrescreve o alvo do liga.mk, que procura o estado em .cenarios.json; aqui o
+# estado dos chamados fica em .cenarios/ (um arquivo <c>.aberto por chamado,
+# escrito por scripts/cenario.sh). O liga.mk e copia fiel e nao pode ser editado.
+atualizar:   ## troca para a versao nova do liga.versao (recusa com chamado aberto)
+	@if ls .cenarios/*.aberto >/dev/null 2>&1; then \
+	  echo "  Feche ou desfaca os chamados abertos antes de atualizar."; exit 1; \
+	fi
+	@printf 'FAMILIA=%s\nMOMENTO=%s\n' '$(FAMILIA_DECL)' '$(MOMENTO_DECL)' > .liga.lock
+	@echo "  Versao fixada: familia $(FAMILIA_DECL), momento $(MOMENTO_DECL)."
+	@FAMILIA='$(FAMILIA_DECL)' MOMENTO='$(MOMENTO_DECL)' $(DC) pull
+	@$(MAKE) --no-print-directory restaurar-momento SIM=1
+
+# -------------------------------------------------------- provas (publico/privado)
+# Contrato comum da familia 2027.1 (ver comum/README.md):
+#   testar-sem-solucao  = as etapas que contam reprovam sem nada feito +
+#                         a trilha de referencia aplicada (o gabarito PUBLICO das
+#                         etapas, que os chamados exigem so para abrir) e sobre
+#                         ela os chamados reprovam sem solucao + testar-docs.
+#   testar-com-solucao  = a trilha inteira passa + as solucoes privadas aprovam
+#                         (e as erradas reprovam). So o repositorio privado usa.
+# Nenhum dos dois imprime solucao, gabarito ou saida de consulta.
+# Guarda: as provas abaixo mexem no que e do aluno (chamados/, .cenarios/, tabelas
+# dos bancos). So rodam com CI=true (o GitHub ja define) ou SIM=1; sem isso o
+# scripts/guarda_prova.sh explica e sai com erro sem apagar nada.
+guarda-prova:
+	@SIM='$(SIM)' bash scripts/guarda_prova.sh
+
+# A pasta das solucoes tem de existir: antes, uma pasta errada saia 0 sem testar nada.
+solucoes-existem:
+	@test -n "$(SOLUCOES)" || { echo "uso: make testar-com-solucao SOLUCOES=<pasta das solucoes>"; exit 1; }
+	@test -d "$(SOLUCOES)" || { echo "  A pasta de soluções não existe: $(SOLUCOES)"; echo "  Use: make testar-com-solucao SOLUCOES=<pasta das solucoes>"; exit 1; }
+
+testar-docs: ## (manutencao) sentinela da familia + coerencia da documentacao (sem banco)
+	@python3 checar_familia.py
+	@python3 tests/conferir_docs.py
+	@bash scripts/testar_guardas.sh
+	@$(MAKE) --no-print-directory conferir-videos
+
+testar-sem-solucao: guarda-prova subir ## (prova publica) etapas reprovam sem nada feito + chamados sem solucao + docs
+	@bash scripts/esperar.sh tudo
+	@python3 tests/seguir_trilha.py --so-reprova
+	@python3 tests/seguir_trilha.py
+	@bash scripts/testar_cenarios.sh
+	@$(MAKE) --no-print-directory testar-docs
+
+testar-com-solucao: guarda-prova solucoes-existem subir ## (prova privada) a trilha inteira passa e as solucoes aprovam (SOLUCOES=<pasta>)
+	@bash scripts/esperar.sh tudo
+	@python3 tests/seguir_trilha.py
+	@bash scripts/testar_cenarios.sh "$(SOLUCOES)"
