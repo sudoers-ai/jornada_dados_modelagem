@@ -122,7 +122,7 @@ services:
 #### do universo num volume; o gerador do curso le deles (ver gerador/momento_loader.py).
 #### NAO sobe no `docker compose up`: so quando a caixa de ferramentas o pede.
   liga-dados:
-    image: ghcr.io/sudoers-ai/liga-dados:${MOMENTO}
+    image: ghcr.io/sudoers-ai/liga-dados:${MOMENTO:-v1-padrao-2026-09}
     container_name: modelagem_dados
     profiles: ["ferramentas", "streaming"]
     command: ["true"]
@@ -133,7 +133,7 @@ services:
 #### Caixa de ferramentas: historico, streaming, conferencia e validacao.
 #### Tem `profiles`, entao NAO sobe no `docker compose up`. So quando chamada.
   ferramentas: &ferramentas
-    image: ghcr.io/sudoers-ai/liga-base:${FAMILIA}
+    image: ghcr.io/sudoers-ai/liga-base:${FAMILIA:-2027.1}
     profiles: ["ferramentas"]
     environment:
       <<: *fuso
@@ -142,7 +142,7 @@ services:
       METABASE_URL: http://metabase:3000
       SEMENTE: "${SEMENTE:-42}"
       N_PEDIDOS: "${N_PEDIDOS:-5000}"
-      LIGA_MOMENTO_DIR: /momento/${MOMENTO}
+      LIGA_MOMENTO_DIR: /momento/${MOMENTO:-v1-padrao-2026-09}
     volumes:
       - ./:/app
       - momento:/momento:ro
@@ -155,7 +155,7 @@ services:
 #### O mesmo streaming, mas em segundo plano (`make streaming-fundo`)
   streaming:
     <<: *ferramentas
-    image: ghcr.io/sudoers-ai/liga-base:${FAMILIA}
+    image: ghcr.io/sudoers-ai/liga-base:${FAMILIA:-2027.1}
     container_name: modelagem_streaming
     profiles: ["streaming"]
     command: ["python", "data_simulator/liga_sudoers_streaming.py"]
