@@ -104,7 +104,7 @@ que a disciplina começa.
 
 * [ ] **Docker** e **Docker Compose v2** (o comando é `docker compose`, com espaço)
 * [ ] **`make`** — todos os comandos da trilha começam com ele
-* [ ] ~3 GB de RAM livres e ~3 GB de disco para as imagens
+* [ ] ~4 GB de RAM livres e ~5 GB de disco para as imagens
 
 > **Você não precisa instalar Python, PostgreSQL nem biblioteca nenhuma.**
 > Tudo roda dentro de containers.
@@ -195,15 +195,27 @@ Tudo certo. Próximo passo: make subir
 > Se alguma porta estiver ocupada, a mensagem diz qual linha do arquivo `.env`
 > trocar. Não precisa mexer em mais nada.
 
-### 4. Suba o ambiente
+### 4. Instale e suba o ambiente
+
+Você vai precisar do Docker aberto. Só isso.
+
+<!-- rodar: shell -->
+```bash
+make instalar
+```
+
+O `make instalar` baixa as ferramentas prontas da Jornada (as imagens da
+família 2027.1 e os dados da Liga). Só na primeira vez — depois ficam guardadas
+no seu computador.
 
 <!-- rodar: shell -->
 ```bash
 make subir
 ```
 
-Na primeira vez ele baixa as imagens (uns 2 GB) e leva alguns minutos. Você
-verá o Docker criando a rede, os volumes e os containers, e no fim:
+O `make subir` liga os bancos e o Metabase e deixa tudo pronto com os dados da
+Liga. Na primeira vez leva alguns minutos. Você verá o Docker criando a rede,
+os volumes e os containers, e no fim:
 
 ```
 ...
@@ -216,6 +228,10 @@ verá o Docker criando a rede, os volumes e os containers, e no fim:
 
 O Metabase é o último a ficar pronto (de 15 segundos a 2 minutos, conforme a
 máquina). O comando espera por ele.
+
+> **Dica:** se um dia aparecer «há versão nova», é porque a Jornada melhorou as
+> ferramentas. Enquanto você estiver no meio de um desafio, nada muda. Quando
+> quiser atualizar, feche os desafios abertos e rode `make atualizar`.
 
 ### 5. Confira que subiu
 

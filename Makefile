@@ -13,12 +13,21 @@
 .DEFAULT_GOAL := ajuda
 SHELL := /bin/bash
 
-# Versao da familia de imagens e do momento de dados (ver liga.versao).
-# O docker compose usa ${FAMILIA} para escolher a imagem da Liga.
-include liga.versao
-export FAMILIA MOMENTO
-
 DC    := docker compose
+
+# Familia de imagens e momento de dados (peca comum: NAO edite liga.mk).
+# liga.mk le liga.versao (FAMILIA e MOMENTO) e exporta as duas para o compose.
+# Alvos de familia/momento: instalar, atualizar, restaurar-momento,
+# conferir-momento, liga-momento-instalado. O "banco" cujo momento o liga.mk
+# cuida e o transacional; o momento congelado (os CSV do universo) e lido
+# pelo gerador do curso (ver gerador/momento_loader.py).
+LIGA_SERVICO_BANCO := postgres_oltp
+LIGA_VOLUME_BANCO  := pgdata_oltp
+LIGA_DB_USER       := sudoers
+LIGA_DB_NAME       := liga_sudoers
+LIGA_CMD_MOMENTO    = $(DC) --progress quiet run --rm -T ferramentas sh -lc 'ls /momento 2>/dev/null | head -1'
+include liga.mk
+
 FERR  := $(DC) --progress quiet run --rm ferramentas
 PSQL_OLTP := psql -P pager=off -v ON_ERROR_STOP=1 -U sudoers -d liga_sudoers
 PSQL_DW   := psql -P pager=off -v ON_ERROR_STOP=1 -U sudoers -d liga_sudoers_dw
@@ -32,13 +41,14 @@ $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
         psql-oltp psql-dw sql-oltp sql-dw conferir-oltp conferir-dw cenario dica cenarios testar-cenarios \
         historico streaming streaming-fundo streaming-parar streaming-logs \
         etl-legado etl etl-passo validar metabase-sync conferir-dashboards \
-        gabarito-oltp gabarito-dw gabarito-dashboards reset-oltp reset-dw
+        gabarito-oltp gabarito-dw gabarito-dashboards reset-oltp reset-dw \
+        testar-docs testar-sem-solucao testar-com-solucao
 
 ajuda:  ## mostra esta ajuda
 	@echo ""
 	@echo "  Liga Sudoers - Modelagem de Dados"
 	@echo "  ---------------------------------------------------------------"
-	@grep -E '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
+	@grep -hE '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
 	  | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[1m%-22s\033[0m %s\n", $$1, $$2}'
 	@echo ""
 	@echo "  Etapas do make conferir: 0 ambiente, 1 legado, 2 demandas, 3 transacional,"
@@ -50,7 +60,7 @@ ajuda:  ## mostra esta ajuda
 verificar:   ## confere Docker, portas e memoria ANTES de subir
 	@bash scripts/verificar.sh
 
-subir:       ## sobe os bancos e o Metabase e espera ficarem prontos
+subir: .liga.lock liga-aviso  ## sobe os bancos e o Metabase e espera ficarem prontos
 	$(DC) up -d
 	@echo "aguardando os containers ficarem prontos (o Metabase leva 1 a 2 minutos)..."
 	@bash scripts/esperar.sh tudo
@@ -208,3 +218,26 @@ cenarios:    ## os chamados do dia a dia: abertos, resolvidos e as dicas vistas
 
 testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA testa tambem as solucoes
 	@bash scripts/testar_cenarios.sh $(s)
+
+# -------------------------------------------------------- provas (publico/privado)
+# Contrato comum da familia 2027.1 (ver comum/README.md):
+#   testar-sem-solucao  = as etapas que contam reprovam sem nada feito +
+#                         os chamados reprovam sem solucao + testar-docs.
+#   testar-com-solucao  = a trilha inteira passa + as solucoes privadas aprovam
+#                         (e as erradas reprovam). So o repositorio privado usa.
+# Nenhum dos dois imprime solucao, gabarito ou saida de consulta.
+testar-docs: ## (manutencao) sentinela da familia + coerencia da documentacao (sem banco)
+	@python3 checar_familia.py
+	@python3 tests/conferir_docs.py
+
+testar-sem-solucao: ## (prova publica) etapas reprovam sem nada feito + chamados sem solucao + docs
+	@bash scripts/esperar.sh tudo
+	@python3 tests/seguir_trilha.py --so-reprova
+	@bash scripts/testar_cenarios.sh
+	@$(MAKE) --no-print-directory testar-docs
+
+testar-com-solucao: ## (prova privada) a trilha inteira passa e as solucoes aprovam (SOLUCOES=<pasta>)
+	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=<pasta das solucoes>" && exit 1)
+	@bash scripts/esperar.sh tudo
+	@python3 tests/seguir_trilha.py
+	@bash scripts/testar_cenarios.sh "$(SOLUCOES)"

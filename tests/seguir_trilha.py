@@ -127,6 +127,8 @@ def main():
     ap.add_argument("--de", type=int, default=0)
     ap.add_argument("--ate", type=int, default=99)
     ap.add_argument("--listar", action="store_true")
+    ap.add_argument("--so-reprova", action="store_true",
+                    help="roda so os blocos falha-esperada: as etapas que contam reprovam sem nada feito")
     ap.add_argument("--mostrar", type=int, default=0, help="mostra as ultimas N linhas da saida de cada bloco")
     ap.add_argument("--comparar", action="store_true",
                     help="avisa quando a saida real difere da 'saida esperada' escrita no roteiro")
@@ -142,6 +144,8 @@ def main():
         print()
         print("%s== etapa %d: %s%s" % (N, etapa, arquivo, F))
         for b in blocos_de(arquivo):
+            if args.so_reprova and "falha-esperada" not in b["opcoes"]:
+                continue
             total += 1
             resumo = b["codigo"].strip().splitlines()[0][:90]
             rotulo = "%s:%d [%s%s]" % (arquivo, b["linha"], b["tipo"],

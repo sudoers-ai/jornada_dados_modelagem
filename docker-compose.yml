@@ -118,6 +118,18 @@ services:
       retries: 30
     networks: [modelagem_net]
 
+#### Dados da Liga: o MOMENTO congelado (unificacao 2027.1). Entrega os CSV
+#### do universo num volume; o gerador do curso le deles (ver gerador/momento_loader.py).
+#### NAO sobe no `docker compose up`: so quando a caixa de ferramentas o pede.
+  liga-dados:
+    image: ghcr.io/sudoers-ai/liga-dados:${MOMENTO}
+    container_name: modelagem_dados
+    profiles: ["ferramentas", "streaming"]
+    command: ["true"]
+    volumes:
+      - momento:/momento
+    networks: [modelagem_net]
+
 #### Caixa de ferramentas: historico, streaming, conferencia e validacao.
 #### Tem `profiles`, entao NAO sobe no `docker compose up`. So quando chamada.
   ferramentas: &ferramentas
@@ -130,14 +142,20 @@ services:
       METABASE_URL: http://metabase:3000
       SEMENTE: "${SEMENTE:-42}"
       N_PEDIDOS: "${N_PEDIDOS:-5000}"
+      LIGA_MOMENTO_DIR: /momento/${MOMENTO}
     volumes:
       - ./:/app
+      - momento:/momento:ro
     working_dir: /app
+    depends_on:
+      liga-dados:
+        condition: service_completed_successfully
     networks: [modelagem_net]
 
 #### O mesmo streaming, mas em segundo plano (`make streaming-fundo`)
   streaming:
     <<: *ferramentas
+    image: ghcr.io/sudoers-ai/liga-base:${FAMILIA}
     container_name: modelagem_streaming
     profiles: ["streaming"]
     command: ["python", "data_simulator/liga_sudoers_streaming.py"]
@@ -151,3 +169,4 @@ volumes:
   pgdata_oltp:
   pgdata_dw:
   metabase_db_data:
+  momento:
