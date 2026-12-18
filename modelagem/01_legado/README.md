@@ -225,6 +225,13 @@ make psql-dw
 | `dim_pessoas`, `dim_produtos` | as **dimensões**: o "quem" e o "o quê" de cada venda |
 | `stg_*` | *staging*: área de passagem onde o ETL descarrega o dado antes de transformar |
 
+As tabelas `stg_*` são a área de passagem (*staging*). O ETL apaga e recarrega
+essas tabelas a cada carga, só para montar o DW. Ninguém faz relatório em cima
+delas: durante a carga ficam vazias. Um ODS (*Operational Data Store*) é outra
+coisa. É o retrato atual e integrado da operação, atualizado aos poucos, que o
+atendimento e a operação consultam durante o dia. Você constrói um no chamado
+Sênior s3.
+
 <!-- rodar: dw -->
 ```sql
 \d dim_produtos
