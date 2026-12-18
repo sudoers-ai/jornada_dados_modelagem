@@ -25,6 +25,11 @@ fluxo ([..], {..}), ancoras, multilinha nem tipos. Exemplo de videos.yml:
     catalogo: ferramentas/familia/videos/canal_2026-12-18.tsv
     curso_readme: README.md
     etapas_glob: trilha/*/README.md  # ordenado por nome
+                                     # ou uma lista de padroes (etapas em
+                                     # pastas diferentes):
+                                     #   etapas_glob:
+                                     #     - modelagem/*/README.md
+                                     #     - etl/README.md
     chamados_path: cenarios/{c}/chamado.md   # {c} = a chave do chamado
     etapas:                          # chave: nome da pasta (recomendado) ou N
       05_proveniencia:
@@ -32,10 +37,12 @@ fluxo ([..], {..}), ancoras, multilinha nem tipos. Exemplo de videos.yml:
     chamados:
       j1:
         - Hg0D4-jEIWA
+    apoio_titulo: "## 🎬 Cortes de apoio"    # opcional; padrao: "## 📚 Material de apoio"
     apoio_intro: "Texto opcional da secao de apoio."   # sem o campo, generico
     apoio:
       Tema do dia a dia:
         - YoMq30qhiK8
+    aprofundar_titulo: "## Aulas para ir além"  # opcional; padrao: "## Para aprofundar"
     aprofundar_intro: "Texto opcional de aprofundar."  # sem o campo, generico
     aprofundar:
       Tema para ir alem:
@@ -161,6 +168,8 @@ def secao_chamado(ids, cat):
 
 # Introducoes genericas das secoes de video; o videos.yml pode trocar cada uma
 # pelos campos opcionais apoio_intro / aprofundar_intro.
+APOIO_TITULO_PADRAO = "## 📚 Material de apoio"
+APROFUNDAR_TITULO_PADRAO = "## Para aprofundar"
 APOIO_INTRO_PADRAO = "Cortes rápidos que ajudam no dia a dia."
 APROFUNDAR_INTRO_PADRAO = "Aulas mais longas, para quem quer ir além da trilha."
 
@@ -172,16 +181,16 @@ def _secao_temas(titulo, intro, temas, cat):
     return "\n".join(partes)
 
 
-def secao_apoio(temas, cat, intro=None):
+def secao_apoio(temas, cat, intro=None, titulo=None):
     return _secao_temas(
-        "## 📚 Material de apoio",
+        titulo or APOIO_TITULO_PADRAO,
         intro or APOIO_INTRO_PADRAO,
         temas, cat)
 
 
-def secao_aprofundar(temas, cat, intro=None):
+def secao_aprofundar(temas, cat, intro=None, titulo=None):
     return _secao_temas(
-        "## Para aprofundar",
+        titulo or APROFUNDAR_TITULO_PADRAO,
         intro or APROFUNDAR_INTRO_PADRAO,
         temas, cat)
 
@@ -204,6 +213,16 @@ def _ids_de(mapa):
     for ids in (mapa or {}).values():
         for v in (ids or []):
             yield v
+
+
+def _padroes_etapas(dados):
+    """etapas_glob pode ser um padrao (texto) ou uma lista de padroes."""
+    bruto = dados.get("etapas_glob") or "trilha/*/README.md"
+    if isinstance(bruto, str):
+        return [bruto]
+    if isinstance(bruto, list):
+        return bruto
+    raise ValueError("videos.yml: etapas_glob deve ser um padrao ou uma lista de padroes")
 
 
 def processar(pasta, conferir):
@@ -234,10 +253,24 @@ def processar(pasta, conferir):
 
     # 2) monta as edicoes: caminho -> [(rotulo, body)]
     edicoes = {}
-    arquivos_etapa = sorted(glob.glob(os.path.join(pasta, dados.get("etapas_glob", "trilha/*/README.md"))))
+    padroes = _padroes_etapas(dados)
+    # cada padrao e ordenado por nome; os padroes seguem a ordem do videos.yml
+    # e um arquivo que casa com dois padroes conta uma vez so.
+    arquivos_etapa = []
+    for padrao in padroes:
+        for a in sorted(glob.glob(os.path.join(pasta, padrao))):
+            if a not in arquivos_etapa:
+                arquivos_etapa.append(a)
     # chave da etapa: o nome da pasta (ex.: 05_proveniencia, recomendado) ou,
-    # como antes, a posicao N do N-esimo README ordenado.
-    etapa_por_nome = {os.path.basename(os.path.dirname(a)): a for a in arquivos_etapa}
+    # como antes, a posicao N do N-esimo README ordenado (so com um padrao).
+    etapa_por_nome = {}
+    for a in arquivos_etapa:
+        nome = os.path.basename(os.path.dirname(a))
+        if nome in etapa_por_nome:
+            print("  X duas etapas com o mesmo nome de pasta '%s' (%s e %s)"
+                  % (nome, os.path.relpath(etapa_por_nome[nome], pasta), os.path.relpath(a, pasta)))
+            return 1
+        etapa_por_nome[nome] = a
     for chave, ids in (dados.get("etapas") or {}).items():
         schave = str(chave)
         if schave in etapa_por_nome:
@@ -247,6 +280,9 @@ def processar(pasta, conferir):
                 n = int(schave)
             except ValueError:
                 print("  X etapa '%s' nao e um numero nem nome de pasta de etapa" % chave)
+                return 1
+            if len(padroes) > 1:
+                print("  X etapa '%s': com mais de um padrao em etapas_glob so vale o nome da pasta" % chave)
                 return 1
             if not 1 <= n <= len(arquivos_etapa):
                 print("  X etapa %s nao existe (ha %d etapas)" % (chave, len(arquivos_etapa)))
@@ -266,10 +302,10 @@ def processar(pasta, conferir):
     curso_readme = os.path.join(pasta, dados.get("curso_readme", "README.md"))
     if dados.get("apoio"):
         edicoes.setdefault(curso_readme, []).append(
-            ("apoio", secao_apoio(dados["apoio"], cat, dados.get("apoio_intro"))))
+            ("apoio", secao_apoio(dados["apoio"], cat, dados.get("apoio_intro"), dados.get("apoio_titulo"))))
     if dados.get("aprofundar"):
         edicoes.setdefault(curso_readme, []).append(
-            ("aprofundar", secao_aprofundar(dados["aprofundar"], cat, dados.get("aprofundar_intro"))))
+            ("aprofundar", secao_aprofundar(dados["aprofundar"], cat, dados.get("aprofundar_intro"), dados.get("aprofundar_titulo"))))
 
     # 3) aplica (ou confere)
     desatualizados = []

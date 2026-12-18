@@ -20,6 +20,17 @@ dentro de um container.
 
 ---
 
+> Os vídeos desta etapa mostram o ambiente **antigo** do `liga_sudoers` (6 tabelas, ETL no Apache Hop): são o ponto de partida desta disciplina, não o passo a passo desta etapa.
+
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Streaming de Dados](https://www.youtube.com/shorts/4Sd3pMO16Ak) — corte rápido
+- [Aula 13 - Streaming](https://www.youtube.com/watch?v=gnHJrsGMIQc)
+<!-- videos:fim -->
+
+---
+
 ## Estrutura desta pasta
 
 ```

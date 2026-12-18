@@ -491,7 +491,7 @@ Para quem mantém o repositório: [como os chamados são feitos](./cenarios/READ
 ---
 
 <!-- videos:inicio apoio -->
-## 📚 Material de apoio
+## 🎬 Cortes de apoio
 
 Cortes rápidos sobre modelagem, qualidade e relatórios.
 
@@ -522,26 +522,6 @@ A playlist [Data Modeling - Jornada Engenheiro de Dados](https://www.youtube.com
 
 - [Aula 03 -  Rodando Docker](https://www.youtube.com/watch?v=JjW6LEd0ExM)
 - [Mapa Engenharia de Dados 01 - Roadmap de aprendizado](https://www.youtube.com/watch?v=5kRAXMmogT4)
-
-**Dashboards e ferramentas de BI (etapa 8)**
-
-- [Data Modeling 09 - Brincando com as ferramentas de BI](https://www.youtube.com/watch?v=BgMohyMNDxo)
-- [Data Modeling 10 - Fazendo Dashboards Analíticos](https://www.youtube.com/watch?v=pW93kToeiUE)
-- [Aula 10-  Dashboard](https://www.youtube.com/watch?v=abdkaZMI46U)
-
-**SQL para o ETL e os gráficos (etapas 7 e 8)**
-
-- [Curso de SQL Básico 19 - Fazendo Join's](https://www.youtube.com/watch?v=HuS5hTzjzTI)
-- [Curso de SQL Básico 21 - Usando GROUP BY e HAVING](https://www.youtube.com/watch?v=OqJ2-qvVWQk)
-
-**Histórico e streaming (etapa 4)**
-
-- [Aula 13 - Streaming](https://www.youtube.com/watch?v=gnHJrsGMIQc)
-
-**Qualidade e validação com SQL (etapa 9)**
-
-- [Aula 01 - Qualidade em Dados](https://www.youtube.com/watch?v=FdxxQfWHMeQ)
-- [Texto para SQL usando Inteligência Artificial (LLM)](https://www.youtube.com/watch?v=fPJu9pHw4P8)
 
 **A História do Bit**
 

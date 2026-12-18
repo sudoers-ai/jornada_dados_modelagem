@@ -15,10 +15,18 @@ de modelagem das etapas anteriores, agora visível num gráfico.
 
 A prova, como sempre, é um comando: `make conferir-dashboards`.
 
-> 📺 **Para assistir antes** (opcional, ~8 min). Os vídeos mostram o ambiente **antigo** do `liga_sudoers` (6 tabelas, ETL no Apache Hop): é o ponto de partida desta disciplina, não o passo a passo desta etapa.
->
-> - [Data Modeling 09 - Brincando com as ferramentas de BI](https://www.youtube.com/watch?v=BgMohyMNDxo&list=PLD3-a_5KsN3mBrcfHfB8i3erZf_9eqfw8&index=10)
-> - [Data Modeling 10 - Fazendo dashboards analíticos](https://www.youtube.com/watch?v=pW93kToeiUE&list=PLD3-a_5KsN3mBrcfHfB8i3erZf_9eqfw8&index=11)
+> Os vídeos desta etapa mostram o ambiente **antigo** do `liga_sudoers` (6 tabelas, ETL no Apache Hop): são o ponto de partida desta disciplina, não o passo a passo desta etapa.
+
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Relatórios ou Dashboards  A Verdade Sobre Dados!](https://www.youtube.com/shorts/Ps6pYTzwkXc) — corte rápido
+- [Data Modeling 09 - Brincando com as ferramentas de BI](https://www.youtube.com/watch?v=BgMohyMNDxo)
+- [Data Modeling 10 - Fazendo Dashboards Analíticos](https://www.youtube.com/watch?v=pW93kToeiUE)
+- [Aula 10-  Dashboard](https://www.youtube.com/watch?v=abdkaZMI46U)
+- [Curso de SQL Básico 19 - Fazendo Join's](https://www.youtube.com/watch?v=HuS5hTzjzTI)
+- [Curso de SQL Básico 21 - Usando GROUP BY e HAVING](https://www.youtube.com/watch?v=OqJ2-qvVWQk)
+<!-- videos:fim -->
 
 ---
 

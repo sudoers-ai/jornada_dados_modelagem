@@ -12,6 +12,18 @@ em que se torce para dar certo.
 
 ---
 
+> Os vídeos desta etapa mostram o ambiente **antigo** do `liga_sudoers` (6 tabelas, ETL no Apache Hop): são o ponto de partida desta disciplina, não o passo a passo desta etapa.
+
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Contrato de Dados  Evite Problemas e Colabore Melhor](https://www.youtube.com/shorts/34VocKcma38) — corte rápido
+- [Aula 01 - Qualidade em Dados](https://www.youtube.com/watch?v=FdxxQfWHMeQ)
+- [Texto para SQL usando Inteligência Artificial (LLM)](https://www.youtube.com/watch?v=fPJu9pHw4P8)
+<!-- videos:fim -->
+
+---
+
 ## O que é uma regra de validação
 
 É uma pergunta com resposta conhecida. "Todo pedido tem pagamento?" A resposta
