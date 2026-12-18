@@ -12,7 +12,12 @@ comum/ e copie de novo.
 Em modo --conferir sai com 1 se:
   - algum id do videos.yml nao esta no catalogo; ou
   - alguma secao gerada esta diferente do que o gerador produziria agora
-    (alguem editou a mao entre os marcadores, ou os dados mudaram).
+    (alguem editou a mao entre os marcadores, ou os dados mudaram); ou
+  - ha regiao ORFA: um arquivo (etapa de etapas_glob, chamado de chamados_path,
+    secao apoio/aprofundar do README) tem a regiao gerada mas o videos.yml nao
+    lista mais nenhum item para ele. Sem --conferir, o gerador remove essa regiao
+    (marcadores inclusive, sem deixar linhas em branco sobrando; nada fora dos
+    marcadores muda).
 
 Sem videos.yml na pasta, nao faz nada e sai com 0.
 
@@ -328,9 +333,21 @@ def secao_aprofundar(temas, cat, intro=None, titulo=None, temas_art=None, cmed=N
 
 # ------------------------------------------------------------- marcadores
 def aplicar_regiao(texto, rotulo, body):
+    """body=None remove a regiao gerada (marcadores inclusive), sem deixar linhas
+    em branco sobrando e sem tocar em nada fora dos marcadores."""
     suf = (" " + rotulo) if rotulo else ""
     ini = "<!-- videos:inicio%s -->" % suf
     fim = "<!-- videos:fim%s -->" % suf
+    if body is None:
+        m = re.search(re.escape(ini) + r".*?" + re.escape(fim), texto, flags=re.S)
+        if not m:
+            return texto
+        antes, depois = texto[:m.start()], texto[m.end():]
+        if not antes.strip():
+            return depois.lstrip("\n")
+        if not depois.strip():
+            return antes.rstrip("\n") + "\n"
+        return antes.rstrip("\n") + "\n\n" + depois.lstrip("\n")
     bloco = ini + "\n" + body + "\n" + fim
     if ini in texto and fim in texto:
         padrao = re.escape(ini) + r".*?" + re.escape(fim)
@@ -464,7 +481,12 @@ def processar(pasta, conferir):
             alvo = arquivos_etapa[n - 1]
         por_alvo.setdefault(alvo, [[], []])[tipo].extend(ids or [])
     for alvo, (ids, arts) in por_alvo.items():
-        edicoes.setdefault(alvo, []).append(("", secao_etapa(ids, cat, arts, cmed)))
+        corpo = secao_etapa(ids, cat, arts, cmed) if (ids or arts) else None
+        edicoes.setdefault(alvo, []).append(("", corpo))
+    # etapa sem itens no videos.yml: a regiao gerada antes (se houver) e removida
+    for alvo in arquivos_etapa:
+        if alvo not in por_alvo:
+            edicoes.setdefault(alvo, []).append(("", None))
 
     cham_path = dados.get("chamados_path", "cenarios/{c}/chamado.md")
     chamados_ids = {str(k): (v, art_chamados.get(k)) for k, v in (dados.get("chamados") or {}).items()}
@@ -473,42 +495,74 @@ def processar(pasta, conferir):
     for chave, (ids, arts) in chamados_ids.items():
         rel = cham_path.replace("{c}", str(chave))
         caminho = os.path.join(pasta, rel)
+        tem_itens = bool(ids or arts)
         if not os.path.isfile(caminho):
+            if not tem_itens:
+                continue  # chave vazia e sem arquivo: nada a gerar nem a remover
             print("  X chamado %s: arquivo nao existe (%s)" % (chave, rel))
             return 1
-        edicoes.setdefault(caminho, []).append(("", secao_dica_apoio(ids, cat, arts, cmed)))
+        corpo = secao_dica_apoio(ids, cat, arts, cmed) if tem_itens else None
+        edicoes.setdefault(caminho, []).append(("", corpo))
+    # chamado que existe no curso mas nao tem itens (ou nem esta no videos.yml):
+    # a regiao gerada antes (se houver) e removida
+    if "{c}" in cham_path:
+        varrer = os.path.join(glob.escape(pasta), cham_path.replace("{c}", "*"))
+        feitos = {os.path.normpath(c) for c in edicoes}
+        for caminho in sorted(glob.glob(varrer)):
+            if os.path.isfile(caminho) and os.path.normpath(caminho) not in feitos:
+                edicoes.setdefault(caminho, []).append(("", None))
 
     curso_readme = os.path.join(pasta, dados.get("curso_readme", "README.md"))
-    if dados.get("apoio"):
+    tem_apoio = bool(dados.get("apoio"))
+    tem_aprof = bool(dados.get("aprofundar") or art_aprof or desafio)
+    if tem_apoio:
         edicoes.setdefault(curso_readme, []).append(
             ("apoio", secao_apoio(dados["apoio"], cat, dados.get("apoio_intro"), dados.get("apoio_titulo"))))
-    if dados.get("aprofundar") or art_aprof or desafio:
+    elif os.path.isfile(curso_readme):
+        edicoes.setdefault(curso_readme, []).append(("apoio", None))
+    if tem_aprof:
         edicoes.setdefault(curso_readme, []).append(
             ("aprofundar", secao_aprofundar(dados.get("aprofundar") or {}, cat, dados.get("aprofundar_intro"),
                                             dados.get("aprofundar_titulo"), art_aprof or None, cmed,
                                             desafio or None)))
+    elif os.path.isfile(curso_readme):
+        edicoes.setdefault(curso_readme, []).append(("aprofundar", None))
 
     # 3) aplica (ou confere)
     desatualizados = []
+    orfas = []  # (arquivo, rotulo): regiao gerada que ficou sem itens no videos.yml
     for caminho, regioes in edicoes.items():
         with open(caminho, encoding="utf-8") as f:
             original = f.read()
         novo = original
+        rel = os.path.relpath(caminho, pasta)
+        defasado = False
         for rotulo, body in regioes:
+            antes_da_regiao = novo
             novo = aplicar_regiao(novo, rotulo, body)
+            if novo != antes_da_regiao:
+                if body is None:
+                    orfas.append((rel, rotulo))
+                else:
+                    defasado = True
         if novo == original:
             continue
         if conferir:
-            desatualizados.append(os.path.relpath(caminho, pasta))
+            if defasado:
+                desatualizados.append(rel)
         else:
             with open(caminho, "w", encoding="utf-8") as f:
                 f.write(novo)
 
     if conferir:
-        if desatualizados:
+        if desatualizados or orfas:
             for p in desatualizados:
                 print("  X secao de video desatualizada: %s" % p)
-            print("gerar_videos: REPROVADO (%d arquivo(s); rode 'python3 gerar_videos.py')" % len(desatualizados))
+            for p, rotulo in orfas:
+                print("  X regiao de video orfa em %s%s: o videos.yml nao tem mais itens para ela"
+                      % (p, (" (secao " + rotulo + ")") if rotulo else ""))
+            print("gerar_videos: REPROVADO (%d arquivo(s); rode 'python3 gerar_videos.py')"
+                  % len({p for p in desatualizados} | {p for p, _ in orfas}))
             return 1
         print("gerar_videos: aprovado (secoes de video conferem com o catalogo)")
         return 0
