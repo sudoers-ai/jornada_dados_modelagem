@@ -31,7 +31,7 @@ transação desfeita. O estado do aluno fica em
 * **A conferência não usa número fixo:** o histórico muda com o dia da carga, então a conta certa é
   feita na hora, a partir das tabelas.
 * **A última linha diz o que falta**, em português: é ela que a Jornada mostra.
-* **O repositório não sabe de moedas.** O relógio, o preço das dicas e as moedas são da Jornada.
+* **O repositório não sabe do placar.** O relógio, o preço das dicas e o placar são da Jornada.
 * **Sem solução aqui:** o repositório é público. As soluções ficam num lugar privado.
 
 ## Os três do Júnior
