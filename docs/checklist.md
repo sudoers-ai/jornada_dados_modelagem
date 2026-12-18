@@ -9,6 +9,11 @@ evidência está em [validacao_evidencia.md](./validacao_evidencia.md).
 Dois comandos ajudam a preencher esta lista: `make status` mostra onde você
 parou, e `make conferir e=N` confere a etapa `N`, item por item.
 
+> **O que conta para a disciplina:** as etapas marcadas **✅ conta** (3, 4, 6,
+> 7 e 9) são o núcleo e cabem nas 8 horas de prática. As marcadas **extra** (5
+> e 8) continuam na trilha e são **opcionais**: aprofundam o assunto, mas não
+> são exigidas.
+
 ### 0) Preparação do ambiente
 
 * [ ] **Windows:** segui o guia [Preparando o Windows](./windows.md) e estou no terminal do Ubuntu (WSL)
@@ -35,7 +40,7 @@ parou, e `make conferir e=N` confere a etapa `N`, item por item.
 * [ ] Sei por que `enderecos` e `carga_pedidos` são tabelas
 * [ ] Sei ler `pk`, `not null`, `default` e `Ref:` no modelo
 
-### 3) Evoluir o transacional
+### 3) Evoluir o transacional — ✅ conta para a disciplina
 
 * [ ] Demanda 1 aplicada: `make conferir-oltp` caiu de 15 para 9 pendências
 * [ ] Demanda 2 aplicada: caiu para 3
@@ -44,7 +49,7 @@ parou, e `make conferir e=N` confere a etapa `N`, item por item.
 * [ ] Vi a chave estrangeira recusar um `INSERT` inválido
 * [ ] `make conferir e=3`: **Etapa 3 conferida**
 
-### 4) Histórico e streaming
+### 4) Histórico e streaming — ✅ conta para a disciplina
 
 * [ ] `make historico` terminou com **Histórico carregado com sucesso**
 * [ ] Contagens conferidas: 5000 pedidos, 14976 itens, 590 transportes, 234 fraudes
@@ -54,7 +59,7 @@ parou, e `make conferir e=N` confere a etapa `N`, item por item.
 * [ ] Anotei "Qtde vendas" e "Ticket médio" do dashboard Transacional
 * [ ] `make conferir e=4`: **Etapa 4 conferida**
 
-### 5) O DW de hoje
+### 5) O DW de hoje — extra (opcional)
 
 * [ ] `make etl-legado` carregou o DW antigo
 * [ ] Vi o dashboard **Datawehoure** com dados
@@ -63,7 +68,7 @@ parou, e `make conferir e=N` confere a etapa `N`, item por item.
 * [ ] Sei explicar o que é **grão**
 * [ ] `make conferir e=5`: **Etapa 5 conferida** (rode **antes** de começar a etapa 6)
 
-### 6) Evoluir o dimensional
+### 6) Evoluir o dimensional — ✅ conta para a disciplina
 
 * [ ] Legado esvaziado (`TRUNCATE`) e `stg_*` removidas
 * [ ] 7 dimensões criadas ou evoluídas: `make conferir-dw` caiu de 31 para 19
@@ -72,7 +77,7 @@ parou, e `make conferir e=N` confere a etapa `N`, item por item.
 * [ ] Sei por que o preço fica na fato
 * [ ] `make conferir e=6`: **Etapa 6 conferida**
 
-### 7) O ETL novo
+### 7) O ETL novo — ✅ conta para a disciplina
 
 * [ ] Rodei os 13 passos (`make etl-passo p=00` até `p=12`) e li cada prova
 * [ ] Vi o Ravi Rios com duas linhas em `dim_pessoas`
@@ -82,7 +87,7 @@ parou, e `make conferir e=N` confere a etapa `N`, item por item.
 * [ ] `make validar`: **41 passaram, 0 falharam**
 * [ ] `make conferir e=7`: **Etapa 7 conferida**
 
-### 8) Dashboards
+### 8) Dashboards — extra (opcional)
 
 * [ ] `make metabase-sync` rodou
 * [ ] Dashboard renomeado para **Data Warehouse**
@@ -93,7 +98,7 @@ parou, e `make conferir e=N` confere a etapa `N`, item por item.
 * [ ] `make conferir-dashboards`: **Dashboards conferidos**
 * [ ] `make conferir e=8`: **Etapa 8 conferida**
 
-### 9) Regras de validação em SQL
+### 9) Regras de validação em SQL — ✅ conta para a disciplina
 
 * [ ] Li a consulta sugerida por IA em `validacao/regras.sql` e entendi as quatro regras
 * [ ] `make sql-oltp f=validacao/regras.sql` criou a view `validacao.regras`
