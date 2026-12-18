@@ -152,6 +152,8 @@ WHERE p.id = 1;
 (1 row)
 ```
 
+(A data da venda será outra: o histórico termina sempre no dia em que você rodou. O valor e os demais campos são fixos.)
+
 **O ciclo de vida desse pedido** (Demanda 3):
 
 <!-- rodar: oltp -->
@@ -196,6 +198,8 @@ WHERE c.id_pedido = 1;
 (1 row)
 ```
 
+(As datas de saída, previsão e entrega serão outras no seu banco; a transportadora, a placa e o resto são fixos.)
+
 **Uma pessoa que se mudou.** O endereço antigo não foi apagado:
 
 <!-- rodar: oltp -->
@@ -215,6 +219,8 @@ ORDER BY e.id;
   8 |         7 | Ravi Rios | Souza              | MG | t            | 2026-08-13
 (2 rows)
 ```
+
+(As datas da coluna `desde` dependem do dia em que você rodou; o resto é fixo.)
 
 Guarde o nome do **Ravi Rios**. Ele reaparece na etapa 7, quando você tiver
 que decidir a qual cidade pertencem as compras que ele fez **antes** de se

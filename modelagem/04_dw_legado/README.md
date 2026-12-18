@@ -47,6 +47,8 @@ LIMIT 4;
 (4 rows)
 ```
 
+(Os valores e o mês dependem da janela de 180 dias — mudam conforme o dia em que você rodou. O que importa é a forma da consulta: na seção 5.3 o DW dá exatamente a mesma resposta.)
+
 Funciona. Mas repare no que foi preciso:
 
 * **Quatro tabelas e três `JOIN`s** para uma pergunta simples. Quem escreve
@@ -191,6 +193,8 @@ SELECT (SELECT sum(total) FROM fato_pedidos)       AS faturamento_no_dashboard,
 (1 row)
 ```
 
+(Os dois totais dependem do volume de dados e do streaming; o que importa é a proporção — cerca de 3,67× — e ela se mantém.)
+
 **O dashboard mostra quase quatro vezes o faturamento real.** A diretoria toma
 decisões com esse número.
 
@@ -292,6 +296,8 @@ ORDER BY sk_produto;
         201 |  1 | Tempore Automotivo 1 | 2026-10-13 18:28:00.122675
 (2 rows)
 ```
+
+(As `sk_produto` e os horários de `updated_at` serão outros no seu banco; o que importa é que o produto 1 passou a ter duas linhas.)
 
 O produto 1 agora tem **duas linhas** na dimensão. O ETL antigo percebeu que
 o produto mudou e inseriu uma versão nova — o que seria uma boa ideia, se ele

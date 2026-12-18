@@ -114,9 +114,9 @@ SELECT id, nome, sexo, dt_nasc FROM pessoas ORDER BY id LIMIT 3;
 ```
  id |        nome        | sexo |  dt_nasc
 ----+--------------------+------+------------
-  1 | Thomas Camargo     | M    | 1970-01-18
-  2 | Sra. Luara Ribeiro | F    | 1999-03-17
-  3 | Mateus Rocha       | M    | 1992-11-30
+  1 | Thomas Camargo     | M    | 1970-03-25
+  2 | Sra. Luara Ribeiro | F    | 1999-05-22
+  3 | Mateus Rocha       | M    | 1993-02-04
 (3 rows)
 ```
 
