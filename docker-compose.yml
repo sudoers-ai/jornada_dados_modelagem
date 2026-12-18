@@ -22,7 +22,7 @@ services:
 
 #### Banco TRANSACIONAL (OLTP) - nasce com a modelagem LEGADA (6 tabelas)
   postgres_oltp:
-    image: postgres:16
+    image: pgvector/pgvector:pg16
     container_name: modelagem_oltp
     environment:
       <<: *fuso
@@ -45,7 +45,7 @@ services:
 
 #### Banco DIMENSIONAL (DW) - nasce com o star schema LEGADO (vazio)
   postgres_dw:
-    image: postgres:16
+    image: pgvector/pgvector:pg16
     container_name: modelagem_dw
     environment:
       <<: *fuso
@@ -100,7 +100,7 @@ services:
     networks: [modelagem_net]
 
   metabase_db:
-    image: postgres:14
+    image: pgvector/pgvector:pg16
     container_name: modelagem_metabase_db
     environment:
       <<: *fuso
@@ -121,8 +121,7 @@ services:
 #### Caixa de ferramentas: historico, streaming, conferencia e validacao.
 #### Tem `profiles`, entao NAO sobe no `docker compose up`. So quando chamada.
   ferramentas: &ferramentas
-    build: ./ferramentas
-    image: jornada_dados_modelagem/ferramentas
+    image: ghcr.io/sudoers-ai/liga-base:${FAMILIA}
     profiles: ["ferramentas"]
     environment:
       <<: *fuso

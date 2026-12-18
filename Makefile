@@ -12,6 +12,12 @@
 # ==========================================================================
 .DEFAULT_GOAL := ajuda
 SHELL := /bin/bash
+
+# Versao da familia de imagens e do momento de dados (ver liga.versao).
+# O docker compose usa ${FAMILIA} para escolher a imagem da Liga.
+include liga.versao
+export FAMILIA MOMENTO
+
 DC    := docker compose
 FERR  := $(DC) --progress quiet run --rm ferramentas
 PSQL_OLTP := psql -P pager=off -v ON_ERROR_STOP=1 -U sudoers -d liga_sudoers
@@ -45,8 +51,7 @@ verificar:   ## confere Docker, portas e memoria ANTES de subir
 	@bash scripts/verificar.sh
 
 subir:       ## sobe os bancos e o Metabase e espera ficarem prontos
-	$(DC) up -d --build
-	@$(DC) build -q ferramentas
+	$(DC) up -d
 	@echo "aguardando os containers ficarem prontos (o Metabase leva 1 a 2 minutos)..."
 	@bash scripts/esperar.sh tudo
 	@echo ""
