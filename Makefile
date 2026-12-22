@@ -269,6 +269,7 @@ testar-docs: ## (manutencao) sentinela da familia + coerencia da documentacao (s
 	@python3 checar_familia.py
 	@python3 tests/conferir_docs.py
 	@bash scripts/testar_guardas.sh
+	@python3 tests/conferir_plano_b.py
 	@$(MAKE) --no-print-directory conferir-videos
 
 testar-sem-solucao: guarda-prova subir ## (prova publica) etapas reprovam sem nada feito + chamados sem solucao + docs
