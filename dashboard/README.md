@@ -994,7 +994,7 @@ gráficos → **Salvar**.
 
 ## 8.12 A prova
 
-<!-- teste: make gabarito-dashboards -->
+<!-- teste: bash scripts/aplicar_dashboards.sh -->
 <!-- rodar: shell -->
 ```bash
 make conferir-dashboards
@@ -1010,9 +1010,7 @@ Antifraude  (6 gráficos)
 
 Se ainda houver pendências, a lista diz qual gráfico e por quê.
 
-> **Travou?** `make gabarito-dashboards` aplica todos os consertos e cria os
-> três dashboards. Os SQLs são os mesmos deste roteiro e estão em
-> [`dashboard/cards/`](./cards/).
+> 🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=8` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 E, como em toda etapa, feche com a conferência da trilha:
 

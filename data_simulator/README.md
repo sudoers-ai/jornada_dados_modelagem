@@ -475,11 +475,13 @@ Você vai ligá-lo em segundo plano na etapa 7, para ver o DW reagir.
 
 | O que apareceu | O que fazer |
 |---|---|
-| `❌ Modelagem do TRANSACIONAL (OLTP) incompleta` | A etapa 3 não terminou. Corrija o que a lista aponta, ou rode `make gabarito-oltp` |
-| `❌ O banco recusou a carga. Nada foi gravado.` | Existe uma restrição no seu banco que o modelo não tem (um `CHECK`, um `UNIQUE` a mais, um `varchar` menor). A mensagem mostra o erro do PostgreSQL. Na dúvida: `make reset-oltp` e `make gabarito-oltp` |
+| `❌ Modelagem do TRANSACIONAL (OLTP) incompleta` | A etapa 3 não terminou. Corrija o que a lista aponta |
+| `❌ O banco recusou a carga. Nada foi gravado.` | Existe uma restrição no seu banco que o modelo não tem (um `CHECK`, um `UNIQUE` a mais, um `varchar` menor). A mensagem mostra o erro do PostgreSQL. Na dúvida: `make reset-oltp` e refaça a etapa 3 |
 | `❌ O cadastro base do transacional não é o esperado` | Alguém apagou ou alterou pessoas, produtos ou categorias. `make reset-oltp` e refaça a etapa 3 |
 | `❌ Ainda não existe histórico` (no streaming) | Rode `make historico` antes |
 | `❌ Não consegui conectar` | Os containers estão parados. `make subir` |
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=4` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 Mais em [docs/faq.md](../docs/faq.md).
 

@@ -155,24 +155,15 @@ ALTER TABLE nome_da_tabela ALTER COLUMN nome_da_coluna DROP NOT NULL;
 Faltou o `CREATE OR REPLACE TRIGGER ...` daquela tabela. Ele está no mesmo
 bloco do `CREATE TABLE`, logo abaixo.
 
-### Rodei `make gabarito-oltp` e ainda há pendências
-
-O gabarito só **acrescenta** o que falta (tabela, coluna, chave estrangeira,
-trigger). Ele não desfaz uma coluna que você criou com o tipo errado, com
-`NOT NULL` a mais ou sem `DEFAULT`. Corrija as linhas que sobraram na lista
-(as três perguntas acima mostram como) ou recomece do zero:
-
-```bash
-make reset-oltp && make gabarito-oltp && make historico
-```
-
 ### Baguncei tudo
 
 ```bash
 make reset-oltp       # volta às 6 tabelas do legado (apaga os pedidos)
 ```
 
-E refaça a etapa 3. Ou, para ir direto à resposta: `make gabarito-oltp`.
+E refaça a etapa 3.
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=3` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ---
 
@@ -187,11 +178,7 @@ falta.
 
 O seu banco tem uma restrição que o modelo não tem: um `CHECK`, um `UNIQUE` a
 mais, um `varchar` menor que o do modelo. A mensagem mostra o erro do
-PostgreSQL com o nome da tabela. Corrija a restrição ou, na dúvida:
-
-```bash
-make reset-oltp && make gabarito-oltp && make historico
-```
+PostgreSQL com o nome da tabela. Corrija a restrição ou, na dúvida, `make reset-oltp` e refaça a etapa 3.
 
 ### `✅ O histórico já está carregado. Nada foi alterado.`
 
@@ -326,7 +313,6 @@ e atualize a página. O dashboard **Transacional** é o único que muda sozinho.
 
 ### Estraguei os dashboards
 
-`make gabarito-dashboards` conserta os gráficos antigos e recria os novos.
 Para voltar o Metabase inteiro ao estado inicial, só com `make limpar` (que
 apaga também os bancos).
 

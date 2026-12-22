@@ -10,10 +10,6 @@ Conversa com o Metabase pela API. Tres usos:
         A prova da etapa 8: roda todos os graficos dos dashboards e diz
         quais estao quebrados, quais ainda carregam o erro antigo e quais
         dashboards novos ainda faltam.
-
-    python dashboard/metabase.py gabarito   -> make gabarito-dashboards
-        Aplica a resposta pronta: conserta os graficos antigos e cria os
-        tres dashboards novos, com os mesmos SQLs de dashboard/cards/.
 """
 import json
 import os
@@ -35,11 +31,10 @@ SENHA = "*liga01"
 
 BANCO_OLTP = "Liga Sudoers"
 BANCO_DW = "Liga DW"
-PASTA_CARDS = os.path.join(RAIZ, "dashboard", "cards")
 
 # --------------------------------------------------------------------------
-# O GABARITO da etapa 8. E a mesma coisa que o dashboard/README.md ensina a
-# fazer na mao; os SQLs sao os arquivos de dashboard/cards/.
+# O que a etapa 8 espera: e o que o dashboard/README.md ensina a fazer na mao.
+# A chave "arquivo" e o nome do SQL na prova privada.
 # --------------------------------------------------------------------------
 
 # Graficos ANTIGOS que precisam de conserto (id e nome vem do backup herdado).
@@ -180,11 +175,6 @@ def simples(texto):
     """minusculas e sem acento: 'Logística' == 'logistica'."""
     sem = unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode("ascii")
     return re.sub(r"\s+", " ", sem).strip().lower()
-
-
-def ler_sql(arquivo):
-    with open(os.path.join(PASTA_CARDS, arquivo), encoding="utf-8") as fh:
-        return fh.read().strip()
 
 
 def rodar_card(sessao, id_card):
@@ -365,7 +355,7 @@ def cmd_conferir():
             print("       %s" % problema)
         print()
         print("   %d pendência(s). Passo a passo: dashboard/README.md" % len(pend))
-        print("   %sTravou? `make gabarito-dashboards` aplica a resposta pronta.%s" % (C, F))
+        print("🧭 Travou? Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=8` para ver o que falta e peça ajuda na Recepção da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.")
     else:
         print("%s✅ Dashboards conferidos:%s %d gráficos rodando, antigos consertados, %d dashboards novos no ar."
               % (V, F, ok, len(DASHBOARDS_NOVOS)))
@@ -376,122 +366,11 @@ def cmd_conferir():
     return 1 if pend else 0
 
 
-# --------------------------------------------------------------------------
-# gabarito
-# --------------------------------------------------------------------------
-def consulta_nativa(id_banco, sql):
-    return {"type": "native", "database": id_banco, "native": {"query": sql, "template-tags": {}}}
-
-
-def garantir_card(sessao, existentes, id_banco, spec):
-    corpo = {
-        "name": spec["nome"], "display": spec["display"],
-        "dataset_query": consulta_nativa(id_banco, ler_sql(spec["arquivo"])),
-        "visualization_settings": spec.get("viz", {}), "collection_id": None,
-    }
-    atual = existentes.get(simples(spec["nome"]))
-    if atual:
-        api("PUT", "/api/card/%d" % atual["id"], corpo, sessao=sessao)
-        return atual["id"]
-    return api("POST", "/api/card", corpo, sessao=sessao)["id"]
-
-
-def montar_grade(ids_e_tamanhos, linha_inicial=0, primeiro_id=-1):
-    """Distribui os graficos da esquerda para a direita numa grade de 24 colunas."""
-    dashcards, col, linha, altura_da_linha, n = [], 0, linha_inicial, 0, primeiro_id
-    for id_card, (largura, altura) in ids_e_tamanhos:
-        if col + largura > 24:
-            col, linha, altura_da_linha = 0, linha + altura_da_linha, 0
-        dashcards.append({"id": n, "card_id": id_card, "row": linha, "col": col,
-                          "size_x": largura, "size_y": altura,
-                          "parameter_mappings": [], "visualization_settings": {}})
-        col += largura
-        altura_da_linha = max(altura_da_linha, altura)
-        n -= 1
-    return dashcards
-
-
-def cmd_gabarito():
-    sessao = entrar()
-    ids = bancos(sessao)
-    print("Aplicando o gabarito dos dashboards...")
-    cmd_sync_silencioso(sessao, ids)
-
-    # 1) consertos
-    for c in CONSERTOS:
-        try:
-            card = api("GET", "/api/card/%d" % c["id"], sessao=sessao)
-        except ErroMetabase:
-            continue
-        corpo = {"dataset_query": consulta_nativa(card["database_id"], ler_sql(c["arquivo"]))}
-        if c.get("nome"):
-            corpo["name"] = c["nome"]
-        if c.get("viz"):
-            corpo["visualization_settings"] = c["viz"]
-        api("PUT", "/api/card/%d" % c["id"], corpo, sessao=sessao)
-        print("  %s✅%s consertado: %s" % (V, F, c.get("nome") or card["name"]))
-
-    dashboards = {simples(d["name"]): d for d in api("GET", "/api/dashboard", sessao=sessao)
-                  if not d.get("archived")}
-
-    # 2) nome com erro de digitacao
-    for errado, certo in RENOMEAR_DASHBOARD.items():
-        d = dashboards.pop(simples(errado), None)
-        if d:
-            api("PUT", "/api/dashboard/%d" % d["id"], {"name": certo}, sessao=sessao)
-            dashboards[simples(certo)] = d
-            print("  %s✅%s dashboard renomeado: %s -> %s" % (V, F, errado, certo))
-
-    existentes = {simples(c["name"]): c for c in api("GET", "/api/card", sessao=sessao)
-                  if not c.get("archived")}
-
-    # 3) grafico novo em dashboard antigo
-    for a in ACRESCIMOS:
-        d = dashboards.get(simples(a["dashboard"]))
-        if not d:
-            continue
-        id_card = garantir_card(sessao, existentes, ids[a["banco"]], a)
-        completo = api("GET", "/api/dashboard/%d" % d["id"], sessao=sessao)
-        atuais = completo.get("dashcards", [])
-        if id_card not in [dc.get("card_id") for dc in atuais]:
-            fim = max([dc["row"] + dc["size_y"] for dc in atuais] or [0])
-            mantidos = [{k: dc[k] for k in ("id", "card_id", "row", "col", "size_x", "size_y",
-                                            "parameter_mappings", "visualization_settings")}
-                        for dc in atuais]
-            api("PUT", "/api/dashboard/%d" % d["id"],
-                {"dashcards": mantidos + montar_grade([(id_card, a["tamanho"])], fim)}, sessao=sessao)
-        print("  %s✅%s gráfico novo em %s: %s" % (V, F, a["dashboard"], a["nome"]))
-
-    # 4) dashboards novos
-    for esperado in DASHBOARDS_NOVOS:
-        d = dashboards.get(simples(esperado["nome"]))
-        if not d:
-            d = api("POST", "/api/dashboard",
-                    {"name": esperado["nome"], "description": esperado["descricao"],
-                     "collection_id": None}, sessao=sessao)
-        pares = [(garantir_card(sessao, existentes, ids[BANCO_DW], c), c["tamanho"])
-                 for c in esperado["cards"]]
-        api("PUT", "/api/dashboard/%d" % d["id"], {"dashcards": montar_grade(pares)}, sessao=sessao)
-        print("  %s✅%s dashboard %s: %d gráficos" % (V, F, esperado["nome"], len(pares)))
-
-    print()
-    return cmd_conferir()
-
-
-def cmd_sync_silencioso(sessao, ids):
-    for nome, chave in ((BANCO_OLTP, "oltp"), (BANCO_DW, "dw")):
-        real = tabelas_reais(chave)
-        api("POST", "/api/database/%d/sync_schema" % ids[nome], sessao=sessao)
-        inicio = time.time()
-        while tabelas_no_metabase(sessao, ids[nome]) != real and time.time() - inicio < 120:
-            time.sleep(2)
-
-
 def main():
-    comandos = {"sync": cmd_sync, "conferir": cmd_conferir, "gabarito": cmd_gabarito}
+    comandos = {"sync": cmd_sync, "conferir": cmd_conferir}
     comando = sys.argv[1] if len(sys.argv) > 1 else ""
     if comando not in comandos:
-        print("uso: python dashboard/metabase.py [sync|conferir|gabarito]")
+        print("uso: python dashboard/metabase.py [sync|conferir]")
         return 2
     try:
         return comandos[comando]()

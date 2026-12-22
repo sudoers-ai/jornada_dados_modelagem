@@ -53,7 +53,7 @@ $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
         psql-oltp psql-dw sql-oltp sql-dw conferir-oltp conferir-dw cenario dica cenarios testar-cenarios \
         historico streaming streaming-fundo streaming-parar streaming-logs \
         etl-legado etl etl-passo validar metabase-sync conferir-dashboards \
-        gabarito-oltp gabarito-dw gabarito-dashboards reset-oltp reset-dw \
+        reset-oltp reset-dw \
         testar-docs testar-sem-solucao testar-com-solucao atualizar guarda-prova solucoes-existem
 
 ajuda:  ## mostra esta ajuda
@@ -180,28 +180,7 @@ metabase-sync: ## pede ao Metabase para reler as tabelas dos dois bancos
 conferir-dashboards: ## roda todos os graficos e diz o que falta nos dashboards
 	@$(FERR) python dashboard/metabase.py conferir
 
-# ----------------------------------------------------------------- gabaritos
-gabarito-oltp: ## aplica a RESPOSTA da evolucao do transacional
-	@docker exec -i $(QUIETO) modelagem_oltp $(PSQL_OLTP) -q -f /repo/modelagem/ddl/gabarito/oltp_evolucao.sql
-	@$(FERR) python data_simulator/verificador.py oltp || { \
-	  echo "   O gabarito so ACRESCENTA o que falta: ele nao desfaz uma coluna criada com"; \
-	  echo "   tipo ou obrigatoriedade diferente do modelo. Corrija as linhas acima, ou"; \
-	  echo "   recomece o transacional do zero (APAGA os pedidos):"; \
-	  echo "       make reset-oltp && make gabarito-oltp && make historico"; \
-	  echo ""; exit 1; }
-
-gabarito-dw:   ## aplica a RESPOSTA da evolucao do dimensional
-	@docker exec -i $(QUIETO) modelagem_dw $(PSQL_DW) -q -f /repo/modelagem/ddl/gabarito/dw_evolucao.sql
-	@$(FERR) python data_simulator/verificador.py dw || { \
-	  echo "   O gabarito so ACRESCENTA o que falta: ele nao desfaz uma coluna criada com"; \
-	  echo "   tipo ou obrigatoriedade diferente do modelo. Corrija as linhas acima, ou"; \
-	  echo "   recomece o dimensional do zero (ele e reconstruido pelo ETL):"; \
-	  echo "       make reset-dw && make gabarito-dw && make etl"; \
-	  echo ""; exit 1; }
-
-gabarito-dashboards: ## aplica a RESPOSTA dos dashboards no Metabase
-	@$(FERR) python dashboard/metabase.py gabarito
-
+# ----------------------------------------------------------------- recomecos
 reset-oltp:  ## volta o TRANSACIONAL ao legado (APAGA os dados dele)
 	@echo "Voltando o transacional para a modelagem legada..."
 	@$(MAKE) --no-print-directory streaming-parar
@@ -247,9 +226,10 @@ atualizar:   ## troca para a versao nova do liga.versao (recusa com chamado aber
 # -------------------------------------------------------- provas (publico/privado)
 # Contrato comum da familia 2027.1 (ver comum/README.md):
 #   testar-sem-solucao  = as etapas que contam reprovam sem nada feito +
-#                         a trilha de referencia aplicada (o gabarito PUBLICO das
-#                         etapas, que os chamados exigem so para abrir) e sobre
-#                         ela os chamados reprovam sem solucao + testar-docs.
+#                         a trilha seguida pelos roteiros (menos a etapa 8, que
+#                         se faz com cliques), porque os chamados a exigem so
+#                         para abrir, e sobre ela os chamados reprovam sem
+#                         solucao + testar-docs.
 #   testar-com-solucao  = a trilha inteira passa + as solucoes privadas aprovam
 #                         (e as erradas reprovam). So o repositorio privado usa.
 # Nenhum dos dois imprime solucao, gabarito ou saida de consulta.
@@ -273,11 +253,12 @@ testar-docs: ## (manutencao) sentinela da familia + coerencia da documentacao (s
 testar-sem-solucao: guarda-prova subir ## (prova publica) etapas reprovam sem nada feito + chamados sem solucao + docs
 	@bash scripts/esperar.sh tudo
 	@python3 tests/seguir_trilha.py --so-reprova
-	@python3 tests/seguir_trilha.py
+	@python3 tests/seguir_trilha.py --ate 7
+	@python3 tests/seguir_trilha.py --de 9
 	@bash scripts/testar_cenarios.sh
 	@$(MAKE) --no-print-directory testar-docs
 
 testar-com-solucao: guarda-prova solucoes-existem subir ## (prova privada) a trilha inteira passa e as solucoes aprovam (SOLUCOES=<pasta>)
 	@bash scripts/esperar.sh tudo
-	@python3 tests/seguir_trilha.py
+	@bash scripts/trilha_privada.sh "$(SOLUCOES)" bash -c 'python3 tests/conferir_respostas.py && python3 tests/seguir_trilha.py'
 	@bash scripts/testar_cenarios.sh "$(SOLUCOES)"
