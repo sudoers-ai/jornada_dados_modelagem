@@ -257,7 +257,7 @@ O transacional e o dimensional continuam os mesmos, com o que você fez neles, e
 seus arquivos também. O volume antigo do Metabase fica sem uso até você rodar
 `make limpar`, que apaga tudo, inclusive ele.
 
-Já baixou em outra pasta? Mova a pasta do curso para `~/jornada` e recarregue a página.
+Já baixou em outra pasta e ainda não clicou em **Instalar**? Mova a pasta do curso para `~/jornada` e recarregue a página. Se já clicou, peça ajuda na Recepção da Liga antes de mover.
 
 ### 5. Confira que subiu
 
