@@ -82,7 +82,9 @@ vao nas chaves artigos_etapas, artigos_chamados e artigos_aprofundar (a mesma
 forma das chaves sem o prefixo). Id de artigo fora do catalogo do Medium, ou com uso diferente de curso, reprova.
 Este script NAO acessa a rede (o Medium devolve 403 a curl: nao ha teste de link).
 
-Desafio Bilingue: a chave desafio_bilingue (ids de artigo) poe, no fim da secao
+Desafio Bilingue: o convite so sai quando BILINGUE_ABERTA = True (hoje False: a
+insignia ainda esta "Em breve"; os ids do videos.yml continuam sendo conferidos).
+Aberta, a chave desafio_bilingue (ids de artigo) poe, no fim da secao
 "Para aprofundar" do README do curso (criada se nao houver), o convite do desafio
 e o link de cada artigo em ingles. So aceita artigo com uso=ingles-duplicado, mais
 "Why a Data Mart?" (9fc79c5e6d60, uso=curso, escrito em ingles); outro uso reprova.
@@ -292,6 +294,10 @@ def _secao_temas(titulo, intro, temas, cat, temas_art=None, cmed=None):
     return "\n".join(partes)
 
 
+# O interruptor do convite, o par do BILINGUE_ABERTA do app: enquanto a insignia
+# Bilingue estiver "Em breve", nenhum curso convida para ela. No dia em que abrir:
+# True aqui, copiar a familia para os cursos e rodar o gerador.
+BILINGUE_ABERTA = False
 DESAFIO_BILINGUE_TEXTO = ("🇬🇧 Desafio Bilíngue: leia este artigo em inglês e converse sobre ele com o Cogno, "
                           "em inglês, para ganhar a insígnia Bilíngue.")
 USO_INGLES = "ingles-duplicado"
@@ -436,6 +442,10 @@ def processar(pasta, conferir):
               "%d artigo(s) que nao servem ao desafio_bilingue)"
               % (len(faltando) + len(art_faltando), len(art_uso), len(desafio_uso)))
         return 1
+
+    # com a insignia fechada o convite nao sai (e o que ja saiu e removido)
+    if not BILINGUE_ABERTA:
+        desafio = []
 
     # 2) monta as edicoes: caminho -> [(rotulo, body)]
     edicoes = {}
