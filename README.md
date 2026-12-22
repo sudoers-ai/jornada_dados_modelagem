@@ -238,14 +238,18 @@ máquina). O comando espera por ele.
 
 O banco interno do Metabase passou do PostgreSQL 14 para o 16, e o volume antigo
 não abre nele. Por isso o ambiente sobe com um Metabase novo, com os dashboards do
-curso, e as perguntas e os dashboards que você criou antes não aparecem nele.
+curso, e as perguntas, os dashboards e os consertos nos painéis que você fez antes
+não aparecem nele.
 
 Antes de atualizar, copie o SQL das suas perguntas: abra cada uma no Metabase e
 salve o texto num arquivo na pasta do curso.
 
+Atualize com `git pull` (no app da Jornada, **Atualizar (git pull)**), e não com
+`make atualizar`, que apaga o transacional. Depois, rode `make subir`.
+
 O transacional e o dimensional continuam os mesmos, com o que você fez neles, e os
-seus arquivos também. Depois de atualizar, rode `make subir`. O volume antigo fica
-sem uso até você rodar `make limpar`, que apaga os dois.
+seus arquivos também. O volume antigo do Metabase fica sem uso até você rodar
+`make limpar`, que apaga tudo, inclusive ele.
 
 ### 5. Confira que subiu
 

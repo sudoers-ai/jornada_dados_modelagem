@@ -78,6 +78,12 @@ ordem testar-com-solucao "guarda_prova.sh" "up -d" SOLUCOES=/alguma/pasta
 grep -qE '^#{1,6} .*[Ll]eia antes' README.md && ok "o aviso de atualizacao e um titulo que o app mostra" \
   || fal "o README precisa de um titulo com 'Leia antes' para o app avisar antes de atualizar"
 
+# --- "make atualizar" apaga o transacional: a nota de atualizacao tem de dizer
+#     para quem vem da versao anterior nao usa-lo no lugar do git pull
+awk '/^### .*[Ll]eia antes/{s=1;print;next} s && /^#{1,3} /{exit} s' README.md | tr '\n' ' ' \
+  | grep -qE 'não com +`make atualizar`' && ok "a nota manda atualizar por git pull, e nao por make atualizar" \
+  || fal "a nota precisa dizer para nao atualizar com make atualizar"
+
 echo
 [ "$falhas" -eq 0 ] || { echo "  testar_guardas: REPROVADO ($falhas)"; exit 1; }
 echo "  testar_guardas: aprovado"
