@@ -33,13 +33,12 @@ LIGA_CMD_MOMENTO    = $(DC) --progress quiet run --rm -T ferramentas sh -lc 'ls 
 LIGA_CMD_BANCO_RESPONDE := false
 include liga.mk
 
-# o "docker compose pull" do liga.mk pula os serviços com profile: o instalar
-# baixa também a caixa de ferramentas e os dados da Liga, como o README diz. Com o
-# registro fora do ar, o scripts/plano_b.sh avisa e usa o que ja existe aqui ou constroi
-instalar: baixar-ferramentas
-.PHONY: baixar-ferramentas
-baixar-ferramentas:
-	@$(DC) --profile ferramentas pull liga-dados ferramentas || bash scripts/plano_b.sh
+# Sobrescreve o instalar do liga.mk: o "docker compose pull" de lá pula os serviços com
+# profile, e aqui o instalar baixa também a caixa de ferramentas e os dados da Liga, como o
+# README diz. Se o download falhar, o scripts/plano_b.sh diz o motivo; ele só segue quando
+# todas as imagens do curso já estão no computador. Nada é construído localmente.
+instalar:
+	@$(DC) --profile ferramentas pull || bash scripts/plano_b.sh
 
 FERR  := $(DC) --progress quiet run --rm ferramentas
 PSQL_OLTP := psql -P pager=off -v ON_ERROR_STOP=1 -U sudoers -d liga_sudoers
