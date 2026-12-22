@@ -148,6 +148,9 @@ Transacional  (7 gráficos)
    14 pendência(s). Passo a passo: dashboard/README.md
 ```
 
+> Os números entre parênteses são os de um exemplo: os seus podem ser outros, porque mudam com
+> o dia da carga e com o que o streaming já gerou.
+
 Leia a lista em três grupos:
 
 | Grupo | Quantos | O que é |

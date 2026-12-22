@@ -33,6 +33,13 @@ LIGA_CMD_MOMENTO    = $(DC) --progress quiet run --rm -T ferramentas sh -lc 'ls 
 LIGA_CMD_BANCO_RESPONDE := false
 include liga.mk
 
+# o "docker compose pull" do liga.mk pula os serviços com profile: o instalar
+# baixa também a caixa de ferramentas e os dados da Liga, como o README diz
+instalar: baixar-ferramentas
+.PHONY: baixar-ferramentas
+baixar-ferramentas:
+	@$(DC) --profile ferramentas pull liga-dados ferramentas
+
 FERR  := $(DC) --progress quiet run --rm ferramentas
 PSQL_OLTP := psql -P pager=off -v ON_ERROR_STOP=1 -U sudoers -d liga_sudoers
 PSQL_DW   := psql -P pager=off -v ON_ERROR_STOP=1 -U sudoers -d liga_sudoers_dw
