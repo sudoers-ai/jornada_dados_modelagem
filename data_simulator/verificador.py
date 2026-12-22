@@ -355,7 +355,7 @@ def imprimir_relatorio(banco, pend, avisos, resumo):
         print()
         print("   %d pendência(s). O modelo de referência é %s%s%s" % (len(pend), N, rel_dbml, F))
         print("   Passo a passo: %s" % b["guia"])
-        print("🧭 Travou? Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=%d` para ver o que falta e peça ajuda na Recepção da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta." % b["etapa"])
+        print("🧭 Travou? Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se algo deu errado» da etapa, rode `make conferir e=%d` para ver o que falta e peça ajuda na Recepção da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta." % b["etapa"])
         print()
     else:
         print("%s✅ Modelagem do %s conferida:%s %d tabelas, %d colunas, %d FKs, 0 pendências."

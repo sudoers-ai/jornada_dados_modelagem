@@ -687,7 +687,7 @@ repetido quantas vezes você quiser.
 | A conferência aponta coluna "que não existe no modelo novo" | Ficou uma coluna do legado para trás | `ALTER TABLE tabela DROP COLUMN coluna;` |
 | Bagunçou tudo e quer recomeçar | — | `make reset-dw` volta o DW ao legado (vazio) |
 
-🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=6` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se algo deu errado» da etapa, rode `make conferir e=6` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 Mais em [docs/faq.md](../../docs/faq.md).
 

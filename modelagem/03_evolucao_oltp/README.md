@@ -661,7 +661,7 @@ repetido quantas vezes você quiser.
 | A conferência reclama de tipo ou de `NOT NULL` | Uma coluna foi criada diferente do modelo | Apague só ela (`ALTER TABLE x DROP COLUMN y;`) e cole o bloco de novo |
 | Bagunçou tudo e quer recomeçar | — | `make reset-oltp` volta o banco às 6 tabelas do legado |
 
-🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=3` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se algo deu errado» da etapa, rode `make conferir e=3` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 Mais em [docs/faq.md](../../docs/faq.md).
 

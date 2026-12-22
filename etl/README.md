@@ -949,7 +949,7 @@ repetido quantas vezes você quiser.
 | `ERROR: null value in column "..." violates not-null constraint` | Sobrou uma coluna `NOT NULL` do legado na fato | `make conferir-dw` mostra qual; remova com `DROP COLUMN` |
 | A prova 1 do passo 09 não bate | A fato tem linhas de uma carga antiga | No DW: `TRUNCATE fato_pedidos;` e rode `make etl` |
 
-🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=7` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se algo deu errado» da etapa, rode `make conferir e=7` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 Mais em [docs/faq.md](../docs/faq.md).
 
