@@ -73,6 +73,11 @@ ordem testar-sem-solucao "guarda_prova.sh" "up -d"
 ordem testar-com-solucao "test -d" "up -d" SOLUCOES=/alguma/pasta
 ordem testar-com-solucao "guarda_prova.sh" "up -d" SOLUCOES=/alguma/pasta
 
+# --- quem tinha a versao anterior: o app so mostra o aviso antes do git pull
+#     se ele estiver num TITULO com "leia antes"
+grep -qE '^#{1,6} .*[Ll]eia antes' README.md && ok "o aviso de atualizacao e um titulo que o app mostra" \
+  || fal "o README precisa de um titulo com 'Leia antes' para o app avisar antes de atualizar"
+
 echo
 [ "$falhas" -eq 0 ] || { echo "  testar_guardas: REPROVADO ($falhas)"; exit 1; }
 echo "  testar_guardas: aprovado"

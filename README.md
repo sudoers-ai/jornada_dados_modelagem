@@ -231,13 +231,21 @@ máquina). O comando espera por ele.
 
 > **Dica:** se um dia aparecer «há versão nova», é porque a Jornada melhorou as
 > ferramentas. Enquanto você estiver no meio de um desafio, nada muda. Quando
-> quiser atualizar, feche os desafios abertos e rode `make atualizar`.
+> quiser atualizar, feche os desafios abertos e rode `make atualizar`. Ele
+> recarrega o banco transacional sem perguntar: o que você fez nele é apagado.
 
-> **Já tinha este curso de antes?** O banco interno do Metabase passou do
-> PostgreSQL 14 para o 16, e o volume antigo não abre nele. Por isso o ambiente
-> sobe com um Metabase novo, com os dashboards do curso, e os dashboards que você
-> criou antes não são reaproveitados. O volume antigo fica sem uso até você rodar
-> `make limpar`, que apaga os dois. O transacional e o dimensional continuam os mesmos.
+### Já tinha este curso de antes? Leia antes de atualizar
+
+O banco interno do Metabase passou do PostgreSQL 14 para o 16, e o volume antigo
+não abre nele. Por isso o ambiente sobe com um Metabase novo, com os dashboards do
+curso, e as perguntas e os dashboards que você criou antes não aparecem nele.
+
+Antes de atualizar, copie o SQL das suas perguntas: abra cada uma no Metabase e
+salve o texto num arquivo na pasta do curso.
+
+O transacional e o dimensional continuam os mesmos, com o que você fez neles, e os
+seus arquivos também. Depois de atualizar, rode `make subir`. O volume antigo fica
+sem uso até você rodar `make limpar`, que apaga os dois.
 
 ### 5. Confira que subiu
 
