@@ -136,6 +136,7 @@ def main():
         return rc != 0 and SEGUE not in s and "Construindo" not in s and "nao deveria usar" not in s
 
     rc, s, ficou = instalar("ok")
+    caso("o make nao mostra avisos tecnicos (receita sobrescrita)", "warning" not in s, s)
     caso("tudo no ar: baixa todas as imagens do curso", rc == 0 and set(ficou) == set(CATALOGO) and "❌" not in s, s)
 
     rc, s, _ = instalar("fora", CATALOGO)

@@ -8,8 +8,8 @@ rede. A peca comum liga.mk oferece o alvo 'atualizar', que troca as imagens
 e recarrega o momento (APAGA o banco) e por isso deve recusar quando ha um
 chamado em andamento. O liga.mk procura o estado em .cenarios.json, mas este
 curso guarda os chamados abertos em .cenarios/<c>.aberto (scripts/cenario.sh);
-logo o Makefile do curso precisa sobrescrever 'atualizar' para olhar o estado
-que o curso realmente usa.
+logo o Makefile do curso poe antes do 'atualizar' o guarda-chamados, que olha o
+estado que o curso realmente usa.
 
 Este teste monta um Makefile isolado (copia do curso), finge um chamado
 aberto (.cenarios/j1.aberto), neutraliza o docker com um stub que nao faz
