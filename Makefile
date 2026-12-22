@@ -243,7 +243,8 @@ atualizar: guarda-chamados
 .PHONY: guarda-chamados
 guarda-chamados:
 	@if ls .cenarios/*.aberto >/dev/null 2>&1; then \
-	  echo "  Feche ou desfaca os chamados abertos antes de atualizar."; exit 1; \
+	  echo "  Feche o chamado antes: make cenario c=0"; \
+	  echo "  Os arquivos em chamados/ ficam; o que foi feito no banco para o chamado pode ser apagado."; exit 1; \
 	fi
 
 # -------------------------------------------------------- provas (publico/privado)
@@ -271,6 +272,7 @@ testar-docs: ## (manutencao) sentinela da familia + coerencia da documentacao (s
 	@python3 tests/conferir_docs.py
 	@bash scripts/testar_guardas.sh
 	@python3 tests/conferir_plano_b.py
+	@python3 tests/conferir_atualizar.py
 	@$(MAKE) --no-print-directory conferir-videos
 
 testar-sem-solucao: guarda-prova subir ## (prova publica) etapas reprovam sem nada feito + chamados sem solucao + docs

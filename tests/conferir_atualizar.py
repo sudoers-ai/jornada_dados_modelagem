@@ -27,7 +27,8 @@ import sys
 import tempfile
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-AVISO = "Feche ou desfaca os chamados abertos antes de atualizar"
+AVISO = "Feche o chamado antes: make cenario c=0"      # ensina a sair
+RESSALVA = "o que foi feito no banco para o chamado pode ser apagado"
 
 
 def montar(tmp):
@@ -65,8 +66,8 @@ def main():
         with open(os.path.join(tmp, ".cenarios", "j1.aberto"), "w") as f:
             f.write("2026-01-01T00:00:00\n")
         rc, saida = rodar_atualizar(tmp, binn)
-        if rc == 0 or AVISO not in saida:
-            print("  X make atualizar NAO recusou com um chamado aberto (.cenarios/j1.aberto)")
+        if rc == 0 or AVISO not in saida or RESSALVA not in saida:
+            print("  X com um chamado aberto (.cenarios/j1.aberto), make atualizar nao recusou ou nao ensinou a sair")
             print("conferir_atualizar: REPROVADO")
             return 1
 
