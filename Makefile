@@ -33,12 +33,16 @@ LIGA_CMD_MOMENTO    = $(DC) --progress quiet run --rm -T ferramentas sh -lc 'ls 
 LIGA_CMD_BANCO_RESPONDE := false
 include liga.mk
 
-# o "docker compose pull" do liga.mk pula os serviços com profile: o instalar
-# baixa também a caixa de ferramentas e os dados da Liga, como o README diz
-instalar: baixar-ferramentas
-.PHONY: baixar-ferramentas
-baixar-ferramentas:
-	@$(DC) --profile ferramentas pull liga-dados ferramentas
+# O "docker compose pull" do instalar do liga.mk pula os serviços com profile, e aqui o
+# instalar baixa também a caixa de ferramentas e os dados da Liga, como o README diz. Quem
+# baixa é o baixar-tudo; o DC := true faz o pull do liga.mk virar um "true pull", que não
+# faz nada (por isso o baixar-tudo escreve docker compose por extenso). Se o download falhar,
+# o scripts/plano_b.sh diz o motivo e só segue com todas as imagens já no computador.
+instalar: DC := true
+instalar: baixar-tudo
+.PHONY: baixar-tudo
+baixar-tudo:
+	@docker compose --profile ferramentas pull || bash scripts/plano_b.sh
 
 FERR  := $(DC) --progress quiet run --rm ferramentas
 PSQL_OLTP := psql -P pager=off -v ON_ERROR_STOP=1 -U sudoers -d liga_sudoers
@@ -211,17 +215,16 @@ testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA te
 	@bash scripts/testar_cenarios.sh $(s)
 
 # ---- atualizar: recusa com chamado aberto (.cenarios/<c>.aberto) ----
-# Sobrescreve o alvo do liga.mk, que procura o estado em .cenarios.json; aqui o
-# estado dos chamados fica em .cenarios/ (um arquivo <c>.aberto por chamado,
-# escrito por scripts/cenario.sh). O liga.mk e copia fiel e nao pode ser editado.
-atualizar:   ## troca para a versao nova do liga.versao (recusa com chamado aberto)
+# A receita e a do liga.mk, que procura o estado em .cenarios.json; aqui o estado dos
+# chamados fica em .cenarios/ (um arquivo <c>.aberto por chamado, escrito por
+# scripts/cenario.sh), e este pre-requisito confere isso antes dela.
+atualizar: guarda-chamados
+.PHONY: guarda-chamados
+guarda-chamados:
 	@if ls .cenarios/*.aberto >/dev/null 2>&1; then \
-	  echo "  Feche ou desfaca os chamados abertos antes de atualizar."; exit 1; \
+	  echo "  Feche o chamado antes: make cenario c=0"; \
+	  echo "  Os arquivos em chamados/ ficam; o que foi feito no banco para o chamado pode ser apagado."; exit 1; \
 	fi
-	@printf 'FAMILIA=%s\nMOMENTO=%s\n' '$(FAMILIA_DECL)' '$(MOMENTO_DECL)' > .liga.lock
-	@echo "  Versao fixada: familia $(FAMILIA_DECL), momento $(MOMENTO_DECL)."
-	@FAMILIA='$(FAMILIA_DECL)' MOMENTO='$(MOMENTO_DECL)' $(DC) pull
-	@$(MAKE) --no-print-directory restaurar-momento SIM=1
 
 # -------------------------------------------------------- provas (publico/privado)
 # Contrato comum da familia 2027.1 (ver comum/README.md):
@@ -248,6 +251,8 @@ testar-docs: ## (manutencao) sentinela da familia + coerencia da documentacao (s
 	@python3 checar_familia.py
 	@python3 tests/conferir_docs.py
 	@bash scripts/testar_guardas.sh
+	@python3 tests/conferir_plano_b.py
+	@python3 tests/conferir_atualizar.py
 	@$(MAKE) --no-print-directory conferir-videos
 
 testar-sem-solucao: guarda-prova subir ## (prova publica) etapas reprovam sem nada feito + chamados sem solucao + docs
