@@ -30,7 +30,7 @@ Com o `jornada_dados` no ar, aplique a evolução no transacional **dele**:
 
 ```bash
 docker exec -i postgres_oltp psql -U sudoers -d liga_sudoers \
-  < modelagem/ddl/gabarito/oltp_evolucao.sql
+  < entregas/oltp_evolucao.sql
 ```
 
 O arquivo só acrescenta tabelas e colunas, então os pipelines que já existem

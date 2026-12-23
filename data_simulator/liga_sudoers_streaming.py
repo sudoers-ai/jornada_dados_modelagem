@@ -180,7 +180,7 @@ def main():
         print("%s❌ O streaming parou no ciclo %d: o banco recusou uma operação.%s" % (R, numero, F))
         print("   Erro do PostgreSQL: %s" % str(e).strip().splitlines()[0])
         print("   Compare a sua modelagem com modelagem/dbml/02_oltp_evoluido.dbml")
-        print("   ou aplique a resposta pronta: make gabarito-oltp")
+        print("🧭 Travou? Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se algo deu errado» da etapa, rode `make conferir e=3` para ver o que falta e peça ajuda na Recepção da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.")
         conn.close()
         return 1
 

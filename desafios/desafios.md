@@ -29,7 +29,7 @@ transformação.
 
 ### Tarefas
 
-1. Concluir as etapas 1 a 8 **sem usar nenhum gabarito**.
+1. Concluir as etapas 1 a 8.
 2. Rodar os três comandos de prova e guardar a saída:
    `make conferir-oltp`, `make validar` e `make conferir-dashboards`.
 3. Preencher, com as suas palavras, a tabela de transformação: para **cada
@@ -69,8 +69,8 @@ transformação.
 **1. Refaça a etapa 3 só com o modelo.**
 Rode `make reset-oltp`. Escreva o DDL inteiro da evolução do transacional em
 `entregas/oltp_evolucao.sql`, consultando **apenas** o
-`02_oltp_evoluido.dbml` — sem o roteiro da etapa 3 e sem o gabarito. Aplique e
-rode `make conferir-oltp` até zerar. Depois compare com o gabarito e anote o
+`02_oltp_evoluido.dbml` — sem o roteiro da etapa 3. Aplique e
+rode `make conferir-oltp` até zerar. Depois compare com o roteiro e anote o
 que você fez diferente e por quê.
 
 **2. Regras de domínio.**
@@ -130,7 +130,7 @@ Crie o dashboard **Financeiro**, com pelo menos quatro gráficos sobre a
 * `entregas/modelo_pleno.dbml` — o `04_dw_evoluido.dbml` com as suas mudanças.
 * `entregas/RELATORIO_PLENO.md` com:
   * o grão e a justificativa da `fato_pagamentos`;
-  * o que mudou entre o seu DDL e o gabarito (tarefa 1);
+  * o que mudou entre o seu DDL e o do roteiro (tarefa 1);
   * 3 riscos da mudança da tarefa 5 e como você os trataria em produção.
 
 ---

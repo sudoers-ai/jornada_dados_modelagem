@@ -26,7 +26,7 @@ transação desfeita. O estado do aluno fica em
 
 ## As regras
 
-* **Nenhum atalho resolve.** Gabarito, reset ou reiniciar os serviços não fecham chamado.
+* **Nenhum atalho resolve.** Reset ou reiniciar os serviços não fecham chamado.
 * **Só vale com o chamado aberto:** sem o `make cenario`, o `make conferir c=` reprova.
 * **A conferência não usa número fixo:** o histórico muda com o dia da carga, então a conta certa é
   feita na hora, a partir das tabelas.

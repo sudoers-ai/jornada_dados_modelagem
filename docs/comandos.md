@@ -86,13 +86,10 @@ Dentro do `psql`:
 | `make etl-passo p=08` | `docker exec -i modelagem_dw psql -v ON_ERROR_STOP=1 -U sudoers -d liga_sudoers_dw -f /repo/etl/sql/08_dim_pessoas.sql` |
 | `make etl` | confere o DW e roda todos os arquivos de `etl/sql/`, em ordem |
 
-## Gabaritos e recomeços
+## Recomeços
 
 | `make` | O que faz |
 |---|---|
-| `make gabarito-oltp` | Aplica `modelagem/ddl/gabarito/oltp_evolucao.sql` no transacional |
-| `make gabarito-dw` | Aplica `modelagem/ddl/gabarito/dw_evolucao.sql` no DW |
-| `make gabarito-dashboards` | Conserta os gráficos antigos e cria os dashboards novos pela API do Metabase |
 | `make reset-oltp` | Volta o transacional ao legado (6 tabelas, sem pedidos). **Apaga os dados dele** |
 | `make reset-dw` | Volta o DW ao legado (vazio). **Apaga os dados dele** |
 | `make limpar` | Apaga **tudo**, inclusive o Metabase. Depois, `make subir` recomeça do zero |

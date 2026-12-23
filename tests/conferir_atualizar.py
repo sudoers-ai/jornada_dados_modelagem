@@ -8,8 +8,8 @@ rede. A peca comum liga.mk oferece o alvo 'atualizar', que troca as imagens
 e recarrega o momento (APAGA o banco) e por isso deve recusar quando ha um
 chamado em andamento. O liga.mk procura o estado em .cenarios.json, mas este
 curso guarda os chamados abertos em .cenarios/<c>.aberto (scripts/cenario.sh);
-logo o Makefile do curso precisa sobrescrever 'atualizar' para olhar o estado
-que o curso realmente usa.
+logo o Makefile do curso poe antes do 'atualizar' o guarda-chamados, que olha o
+estado que o curso realmente usa.
 
 Este teste monta um Makefile isolado (copia do curso), finge um chamado
 aberto (.cenarios/j1.aberto), neutraliza o docker com um stub que nao faz
@@ -27,7 +27,8 @@ import sys
 import tempfile
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-AVISO = "Feche ou desfaca os chamados abertos antes de atualizar"
+AVISO = "Feche o chamado antes: make cenario c=0"      # ensina a sair
+RESSALVA = "o que foi feito no banco para o chamado pode ser apagado"
 
 
 def montar(tmp):
@@ -65,8 +66,8 @@ def main():
         with open(os.path.join(tmp, ".cenarios", "j1.aberto"), "w") as f:
             f.write("2026-01-01T00:00:00\n")
         rc, saida = rodar_atualizar(tmp, binn)
-        if rc == 0 or AVISO not in saida:
-            print("  X make atualizar NAO recusou com um chamado aberto (.cenarios/j1.aberto)")
+        if rc == 0 or AVISO not in saida or RESSALVA not in saida:
+            print("  X com um chamado aberto (.cenarios/j1.aberto), make atualizar nao recusou ou nao ensinou a sair")
             print("conferir_atualizar: REPROVADO")
             return 1
 

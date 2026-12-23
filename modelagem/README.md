@@ -42,7 +42,6 @@ Em [`ddl/`](./ddl/):
 | Pasta | Conteúdo | Quem roda |
 |---|---|---|
 | `ddl/legado/` | O ponto de partida dos dois bancos | O Docker, sozinho, na primeira subida |
-| `ddl/gabarito/` | A resposta das etapas 3 e 6 | Você, com `make gabarito-oltp` ou `make gabarito-dw`, se travar |
 
 ## Para quem mantém o repositório
 
@@ -52,12 +51,12 @@ Depois de alterar um `.dbml`, regenere as imagens:
 bash scripts/gerar_diagramas.sh
 ```
 
-E confira se os roteiros e os gabaritos continuam dizendo a mesma coisa:
+E confira a documentação:
 
 ```bash
-python3 tests/conferir_docs.py       # roteiros x gabaritos x links
+python3 tests/conferir_docs.py       # links
 make limpar SIM=1
-python3 tests/seguir_trilha.py       # executa a trilha inteira, como está escrita
+python3 tests/seguir_trilha.py --ate 7   # executa a trilha até a etapa 7, como está escrita
 ```
 
 O `seguir_trilha.py` também roda o `make conferir e=N` do fim de cada
